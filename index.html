@@ -361,7 +361,8 @@ footer.foot .sep{margin-inline-start:auto}
   .sheetInfo h2{font-size:26px}
   .sheet{padding-bottom:8px}
   .sheetClose{top:10px;inset-inline-end:10px}
-  .pyrRow{grid-template-columns:84px 1fr}
+  .pyrRow{grid-template-columns:1fr;gap:4px}
+  .pyrLab{padding-top:0}
   .wearGrid{grid-template-columns:repeat(3,1fr);padding:14px 20px 0}
   .sheetDesc,.sheetActions,.sheetSrc{padding-inline:20px}
   .pyramid{padding:0 20px 8px}
@@ -748,7 +749,7 @@ function renderGrid(){
   if(!viewList.length){
     g.innerHTML = `<div class="empty" style="grid-column:1/-1">
       <div style="font-size:15px;color:var(--gold);margin-bottom:8px">لا عطر يطابق هذا التجميع</div>
-      <div style="font-size:12.5px">جرّب إزالة أحد الفلاتر، أو ابحث باسم آخر.</div>
+      <div style="font-size:12.5px;line-height:1.9">الفلاتر تُطبَّق معًا (AND)، فاختيار موسمين معًا يضيّق النتيجة.<br>جرّب موسمًا واحدًا أو أزل أحد الفلاتر، أو ابحث باسم آخر.</div>
     </div>`;
     return;
   }
@@ -796,7 +797,7 @@ function openSheet(id){
         <div class="sb">${esc(p.bAr)} · ${esc(p.b)}</div>
         <h2>${esc(p.n)}</h2>
         <div class="sheetMeta">
-          <span>★ <b>${p.r.toFixed(2)}</b> / 5</span>
+          <span><bdi dir="ltr">★ <b>${p.r.toFixed(2)}</b> / 5</bdi></span>
           <span>${fmt(p.v)} تقييم</span>
           <span>${p.y||"—"}</span>
           <span>${esc(p.f||"")}</span>
@@ -976,11 +977,11 @@ function renderBeaker(){
       <stop offset="100%" stop-color="${shade(c,-34)}"/></linearGradient>`;
   });
   let bubbles="";
-  for(let i=0;i<20;i++){
+  for(let i=0;i<28;i++){
     const by = Y_BOTTOM-14-Math.random()*Math.max(20,h-24);
     const bw = halfWidth(by)*0.86;
     const cx = cxp - bw + Math.random()*bw*2;
-    const r = 1.8+Math.random()*4.2;
+    const r = 2.2+Math.random()*5.4;
     bubbles += `<circle class="bubble" cx="${cx.toFixed(0)}" cy="${by.toFixed(0)}" r="${r.toFixed(1)}" fill="rgba(255,255,255,.75)"
       style="--dur:${(1.9+Math.random()*1.9).toFixed(2)}s;--rise:${-(80+Math.random()*130).toFixed(0)}px;animation-delay:${(Math.random()*1.8).toFixed(2)}s"/>`;
   }
@@ -1274,7 +1275,11 @@ function setMode(m){
 /* ================= blends storage ================= */
 const LS="aroma_blends_v1";
 function blends(){ try{ return JSON.parse(localStorage.getItem(LS)||"[]"); }catch(e){ return []; } }
-function saveBlends(list){ localStorage.setItem(LS, JSON.stringify(list)); updateBadge(); }
+function saveBlends(list){
+  try{ localStorage.setItem(LS, JSON.stringify(list)); }
+  catch(e){ toast("تعذّر الحفظ على هذا الجهاز"); }
+  updateBadge();
+}
 function updateBadge(){
   const n = blends().length, b=$("#blendBadge");
   b.hidden = !n; b.textContent = n;
