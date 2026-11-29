@@ -119,6 +119,7 @@ header.top{
 .chip:hover{border-color:var(--line-strong);background:rgba(240,225,196,.06)}
 .chip[aria-pressed="true"]{background:linear-gradient(180deg,#F6EBD3,#DDD0B4);border-color:transparent;color:#00224B;font-weight:700;box-shadow:0 6px 18px rgba(240,225,196,.18)}
 .facetBar{display:flex;align-items:center;gap:14px;margin:6px 0 20px;flex-wrap:wrap}
+.facetToggle{display:none;padding:8px 14px;font-size:12px}
 .resultCount{font-size:12.5px;color:var(--muted)}
 .resultCount b{color:var(--gold);font-weight:700}
 .linkbtn{font-size:12.5px;color:var(--gold-dim);border-bottom:1px solid rgba(240,225,196,.3);padding-bottom:1px}
@@ -417,6 +418,13 @@ footer.foot .sep{margin-inline-start:auto}
   .tabs{position:static;transform:none}
 }
 @media (max-width:640px){
+  .facetToggle{display:inline-flex}
+  #viewCatalog.on{display:flex;flex-direction:column}
+  #viewCatalog .catTop{order:1}
+  #viewCatalog .facetBar{order:2}
+  #facetRows{order:3;display:none}
+  #facetRows.open{display:block}
+  #catGrid{order:4}
   .gGrid{grid-template-columns:1fr}
   .wrap{padding:0 14px}
   .topIn{height:auto;padding:10px 0;flex-wrap:wrap;gap:10px}
@@ -495,6 +503,9 @@ footer.foot .sep{margin-inline-start:auto}
     </div>
     <div id="facetRows"></div>
     <div class="facetBar">
+      <button class="btn ghost facetToggle" id="facetToggle" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg> الفلاتر
+      </button>
       <div class="resultCount">النتائج: <b id="resCount">0</b> عطر</div>
       <button class="linkbtn" id="resetFilters" type="button">إزالة كل الفلاتر</button>
       <button class="linkbtn" id="sortToggle" type="button">الترتيب: الأكثر تقييمًا</button>
@@ -849,6 +860,9 @@ function matchesSearch(p,i,q){
 let viewList = [];
 function applyFilters(){
   const q = S.q.trim();
+  const nAct = Object.values(S.filters).reduce((a,s)=>a+s.size,0);
+  const ft = $("#facetToggle");
+  if(ft) ft.innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg> الفلاتر${nAct?` <span style="color:var(--gold)">(${fmt(nAct)})</span>`:""}`;
   viewList = DATA.filter((p,i)=>{
     if(!matchesSearch(p,i,q)) return false;
     for(const f of FACETS){
@@ -1575,6 +1589,7 @@ document.addEventListener("click",e=>{
     if(set.has(v)) set.delete(v); else set.add(v);
     renderLib(); return;
   }
+  if(t.closest("#facetToggle")){ $("#facetRows").classList.toggle("open"); return; }
   if(t.closest("#libFilterToggle")){ S.libOpen=!S.libOpen; renderLib(); return; }
   if(t.closest("#libFilterReset")){ Object.values(S.lf).forEach(x=>x.clear()); renderLib(); return; }
   if(t.closest("#btnGuide")){ renderGuide(); $("#guideWrap").classList.add("on"); return; }
