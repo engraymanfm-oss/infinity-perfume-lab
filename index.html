@@ -929,7 +929,8 @@ header.top{
   background:linear-gradient(180deg,rgba(11,60,122,.34),rgba(3,10,24,.62));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 30px rgba(0,0,0,.35)}
 .ctrlHead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--sand)}
-.ctrlHead b{font-size:15px;color:var(--gold);font-weight:700;direction:ltr;letter-spacing:.02em}
+.ctrlHead b{font-size:15px;color:var(--gold);font-weight:700;direction:ltr;letter-spacing:.02em;unicode-bidi:isolate}
+.tuneChip b,.dialReadout b,.dialReadout span{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .ctrlHead b small{font-size:9.5px;color:var(--muted);font-weight:400;margin-inline-start:3px;direction:rtl}
 .intRow{display:flex;align-items:center;gap:9px;margin-top:7px}
 .intRow .nsl{flex:1;min-width:0}
@@ -2524,8 +2525,8 @@ function closeSheet(){ $("#sheetWrap").classList.remove("on"); }
 function hideResult(){ $("#resultBox").classList.remove("on"); $("#resultBox").innerHTML=""; $("#beakerPanel").classList.remove("hasResult"); }
 function tuneChipsHTML(){
   return `<div class="tuneRow">
-    <span class="tuneChip">شدة العطر <b>${S.intensity}%</b></span>
-    <span class="tuneChip">التوازن <b>${S.balance>0?"+":""}${S.balance||0}</b> · ${tuneLabel()}</span>
+    <span class="tuneChip">شدة العطر <b class="num">${S.intensity}%</b></span>
+    <span class="tuneChip">التوازن <b class="num">${S.balance>0?"+":""}${S.balance||0}</b> · ${tuneLabel()}</span>
   </div>`;
 }
 function resultHTML(bl){
@@ -2999,7 +3000,7 @@ function updateTuneUI(){
     const bl = computeBlend();
     if(bl){
       const W = bl.layerW, lon = longevity(bl), sil = sillage(bl);
-      rd.innerHTML = `<b>الافتتاحية ${Math.round(W[0])}%</b> · القلب ${Math.round(W[1])}% · القاعدة ${Math.round(W[2])}% · الثبات ~${lon} ساعة · الفوحان ${sil}%`;
+      rd.innerHTML = `<b>الافتتاحية <span class="num">${Math.round(W[0])}%</span></b> · القلب <span class="num">${Math.round(W[1])}%</span> · القاعدة <span class="num">${Math.round(W[2])}%</span> · الثبات <span class="num">~${lon}</span> ساعة · الفوحان <span class="num">${sil}%</span>`;
     } else {
       rd.textContent = "أضف مكوّنًا ثم حرّك المؤشر ليتغيّر التوازن فعليًا";
     }
