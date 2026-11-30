@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Infinity Perfume Lab</string>
+    <string name="app_name">Infinity Perfume</string>
     <string name="offline_title">تعذر الاتصال</string>
     <string name="offline_body">تحقق من اتصال الإنترنت ثم أعد المحاولة. التطبيق يعرض مختبر العطور الحيّ.</string>
     <string name="retry">إعادة المحاولة</string>
