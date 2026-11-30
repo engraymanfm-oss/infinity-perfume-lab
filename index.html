@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-
 <meta name="theme-color" content="#050506">
 <title>The ∞ Engineer — مختبر العطور</title>
 <meta name="description" content="مختبر عطور تفاعلي: كتالوج عطور موثق، تركيب من المكونات، دمج حتى 10 عطور، وبيكر كيميائي يحسب الهرم العطري الناتج.">
@@ -772,6 +769,295 @@ footer.foot .sep{margin-inline-start:auto}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+/* ===== V5 BEGIN ===== */
+/* ================= V5 · ui-moments : Hero Beaker · Notch Slider · Detent Dial · Leaf Tabs · Like Burst ================= */
+:root{
+  --deep:#030A18; --ink2:#061428;
+  --glassEdge:rgba(127,178,229,.18);
+  --glassEdge2:rgba(127,178,229,.30);
+  --spring:cubic-bezier(.3,1.35,.5,1);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+body{
+  background:var(--deep);
+  background-image:
+    radial-gradient(1200px 720px at 76% -14%, rgba(11,60,122,.78) 0%, rgba(3,10,24,0) 62%),
+    radial-gradient(980px 640px at 6% 104%, rgba(0,34,75,.9) 0%, rgba(3,10,24,0) 64%),
+    radial-gradient(780px 520px at 50% 46%, rgba(56,117,176,.13) 0%, rgba(0,0,0,0) 72%),
+    linear-gradient(180deg,#030A18 0%,#050F20 48%,#030A18 100%);
+}
+header.top{
+  background:linear-gradient(180deg,rgba(3,10,24,.94),rgba(3,10,24,.72) 68%,rgba(3,10,24,0));
+  border-bottom:1px solid rgba(127,178,229,.12);
+}
+.panel{
+  background:linear-gradient(180deg,rgba(11,60,122,.26) 0%,rgba(3,10,24,.80) 100%);
+  border:1px solid var(--glassEdge);
+  box-shadow:0 24px 66px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.055);
+}
+.card{background:linear-gradient(180deg,rgba(11,60,122,.24),rgba(3,10,24,.74))}
+.search input,.modal input{background:rgba(3,10,24,.66)}
+.sheet{background:linear-gradient(160deg,rgba(11,60,122,.55),rgba(3,10,24,.97) 46%)}
+
+/* ---------- Leaf Tabs ---------- */
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;padding:4px;
+  border-radius:999px;border:1px solid rgba(127,178,229,.20);
+  background:linear-gradient(180deg,rgba(0,34,75,.68),rgba(3,10,24,.62));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.4);
+  perspective:320px}
+.tabs .tabLeaf{position:absolute;top:4px;left:0;width:100px;height:34px;border-radius:999px;
+  background:linear-gradient(180deg,#F8EED9,#DCCFB2);
+  box-shadow:0 8px 22px rgba(240,225,196,.24), inset 0 1px 0 rgba(255,255,255,.8);
+  pointer-events:none;z-index:0;backface-visibility:hidden;will-change:transform}
+.tabs button{position:relative;z-index:1;padding:10px 26px;border-radius:999px;font-size:14px;font-weight:500;
+  color:var(--sand);background:none!important;box-shadow:none!important;transition:color .25s .06s}
+.tabs button[aria-selected="true"]{background:none!important;box-shadow:none!important;color:#00224B;font-weight:700}
+
+.seg{position:relative;perspective:320px}
+.seg .segLeaf{position:absolute;top:4px;left:0;width:100px;height:32px;border-radius:999px;
+  background:linear-gradient(180deg,#F8EED9,#DCCFB2);
+  box-shadow:0 8px 20px rgba(240,225,196,.22), inset 0 1px 0 rgba(255,255,255,.8);
+  pointer-events:none;z-index:0;backface-visibility:hidden;will-change:transform}
+.seg button{position:relative;z-index:1;background:none!important;box-shadow:none!important}
+.seg button[aria-pressed="true"]{background:none!important;color:#00224B;font-weight:700}
+
+/* ---------- Notch Slider ---------- */
+.nsl{position:relative;height:34px;margin-top:4px;--v:50%;direction:ltr;touch-action:pan-y}
+.nsl .slider{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;z-index:3;
+  cursor:grab;-webkit-appearance:none;appearance:none;background:transparent;touch-action:pan-y}
+.nslTrack{position:absolute;inset:0;border-radius:999px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(2,8,20,.92),rgba(0,34,75,.52));
+  border:1px solid rgba(127,178,229,.20);
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.6), inset 0 -1px 0 rgba(255,255,255,.045)}
+.nslFill{position:absolute;top:0;bottom:0;left:0;border-radius:999px;
+  width:calc(12px + (100% - 24px) * var(--v) / 100);
+  background:linear-gradient(90deg,rgba(11,60,122,.55),rgba(56,117,176,.62));
+  box-shadow:inset 0 0 12px rgba(127,178,229,.35)}
+.nslTicks{position:absolute;inset:0}
+.nslTicks i{position:absolute;top:50%;left:calc(12px + (100% - 24px) * var(--n) / 20);
+  width:2.2px;height:10px;margin:-5px 0 0 -1.1px;border-radius:2px;
+  background:rgba(127,178,229,.26);transition:background .2s,box-shadow .2s}
+.nslTicks i[data-on]{background:rgba(240,225,196,.62);box-shadow:0 0 6px rgba(240,225,196,.35)}
+.nslThumb{position:absolute;top:50%;left:calc(12px + (100% - 24px) * var(--v) / 100);
+  width:24px;height:26px;margin:-13px 0 0 -12px;border-radius:9px;
+  background:linear-gradient(180deg,#E4F2FF 0%,#8FC0EC 42%,#2F6DA8 100%);
+  box-shadow:0 5px 16px rgba(0,0,0,.6),0 0 16px rgba(127,178,229,.7),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 5px rgba(0,10,24,.45);
+  transition:box-shadow .2s,transform .12s var(--spring);pointer-events:none;z-index:2}
+.nslThumb::after{content:'';position:absolute;inset:3px 4px auto 4px;height:6px;border-radius:4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));opacity:.7}
+.nsl[data-drag] .nslThumb{transform:scale(1.07);box-shadow:0 6px 18px rgba(0,0,0,.65),0 0 22px rgba(127,178,229,.95),inset 0 1px 0 rgba(255,255,255,.85)}
+.nsl[data-drag] .slider{cursor:grabbing}
+
+/* ---------- Detent Dial ---------- */
+.dialWrap{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px 0 2px;direction:ltr}
+.dialSide{font-size:11px;color:var(--muted);display:grid;justify-items:center;gap:1px;min-width:32px}
+.dialSide b{font-size:16px;line-height:1;color:var(--gold-dim);font-weight:400}
+.dialSide em{font-style:normal;font-size:9.5px;letter-spacing:.04em;opacity:.7}
+.dial{position:relative;width:136px;height:136px;flex:0 0 auto}
+.dial::before{content:'';position:absolute;inset:7px;border-radius:50%;
+  box-shadow:0 0 0 1px rgba(127,178,229,.28), inset 0 0 26px rgba(127,178,229,.22), 0 0 26px rgba(56,117,176,.32);
+  background:radial-gradient(circle at 50% 50%, rgba(11,60,122,.45), rgba(3,10,24,0) 72%)}
+.dialTicks{position:absolute;inset:0}
+.dialTicks i{position:absolute;left:50%;top:50%;width:2px;height:7px;margin:-3.5px -1px;border-radius:2px;
+  background:rgba(127,178,229,.26);transform:rotate(var(--a)) translateY(-62px);
+  transition:background .25s,height .3s var(--spring),margin .3s var(--spring),box-shadow .25s}
+.dialTicks i[data-on]{background:#F0E1C4;height:11px;margin-top:-5.5px;box-shadow:0 0 7px rgba(240,225,196,.65)}
+.dialKnob{position:absolute;inset:21px;border-radius:50%;cursor:grab;touch-action:pan-y;
+  rotate:var(--turn,0deg);
+  background:
+    radial-gradient(circle at 38% 24%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 42%),
+    radial-gradient(circle at 50% 50%, #FBEFD3 0%, #E3C89A 32%, #B08F58 62%, #6E5632 100%);
+  box-shadow:0 12px 26px rgba(0,0,0,.7), inset 0 2px 3px rgba(255,255,255,.6),
+    inset 0 -7px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(240,225,196,.42), 0 0 22px rgba(240,225,196,.22);
+  transition:transform .12s var(--spring)}
+.dialKnob::before{content:'';position:absolute;inset:7px;border-radius:50%;
+  background:radial-gradient(circle at 42% 30%, rgba(255,255,255,.30), rgba(255,255,255,0) 62%);
+  box-shadow:inset 0 0 0 1px rgba(120,90,45,.35)}
+.dialKnob:focus-visible{outline:2px solid var(--sky);outline-offset:5px}
+.dial[data-dragging] .dialKnob{transform:scale(.965);cursor:grabbing}
+.dialNotch{position:absolute;top:9px;left:50%;width:3px;height:16px;margin-left:-1.5px;border-radius:2px;
+  background:linear-gradient(180deg,#0B3C7A,#00224B);box-shadow:0 0 7px rgba(11,60,122,.95)}
+.dialReadout{text-align:center;font-size:10px;color:rgba(222,214,194,.5);margin:2px 0 0;min-height:14px;line-height:1.6}
+.dialReadout b{color:var(--gold-dim);font-weight:600}
+
+/* ---------- hero beaker panel ---------- */
+.heroTop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;padding:16px 16px 2px}
+.heroFlask{width:44px;height:44px;display:grid;place-items:center;color:var(--gold);
+  filter:drop-shadow(0 0 10px rgba(240,225,196,.35))}
+.heroFlask svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.heroInf{width:44px;height:44px;display:grid;place-items:center;font-family:var(--serif);font-size:26px;
+  color:var(--gold);opacity:.75;line-height:1}
+.heroTitle{text-align:center;min-width:0}
+.heroTitle .kicker{display:block;font-size:9px;letter-spacing:.32em;color:rgba(127,178,229,.75);margin-bottom:4px}
+.heroTitle h2{margin:0;font-family:var(--serif);font-size:27px;font-weight:500;line-height:1.15;letter-spacing:.02em;
+  background:linear-gradient(180deg,#FBF2DE 0%,#EBD9B2 46%,#C9A96A 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(240,225,196,.22))}
+.heroTitle p{margin:5px 0 0;font-size:10.5px;letter-spacing:.14em;color:rgba(222,214,194,.52)}
+.heroExp{text-align:center;font-size:9.5px;letter-spacing:.2em;color:rgba(222,214,194,.38);margin:6px 0 0}
+
+.beakerPanel{position:relative;overflow:hidden}
+.beakerPanel::after{content:'';position:absolute;inset-inline-start:-10%;top:0;width:120%;height:420px;pointer-events:none;
+  background:radial-gradient(58% 46% at 46% 38%, rgba(56,117,176,.24), rgba(3,10,24,0) 70%)}
+.beakerStage{position:relative;min-height:404px;display:grid;place-items:center;
+  padding-block:2px 0;padding-inline-start:calc(118px + 6px);padding-inline-end:8px}
+.beakerStage svg{width:min(100%,430px)}
+.beakerPanel.hasResult .beakerStage svg{width:min(100%,330px)}
+
+/* component badges */
+.badgeStack{position:absolute;inset-inline-start:0;top:14%;display:flex;flex-direction:column;gap:8px;
+  width:118px;z-index:4;pointer-events:none}
+.badge{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:15px;
+  background:linear-gradient(170deg,rgba(11,60,122,.62),rgba(3,10,24,.78));
+  border:1px solid rgba(127,178,229,.26);
+  box-shadow:0 12px 26px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.10);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  animation:badgeIn .5s var(--ease) both}
+@keyframes badgeIn{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
+.bIco{width:26px;height:26px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 0 12px var(--bglow,rgba(240,225,196,.4)), inset 0 1px 0 rgba(255,255,255,.4)}
+.bIco img{width:20px;height:20px;object-fit:contain}
+.bIco svg{width:15px;height:15px;stroke:#04213c;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bTxt{min-width:0;display:grid;gap:1px}
+.bName{font-size:10px;color:rgba(237,230,214,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.bPct{font-size:14px;font-weight:800;color:var(--gold);line-height:1.1;direction:ltr;text-align:start;letter-spacing:.01em}
+.badgeMore{padding:6px 9px;font-size:10px;color:var(--gold-dim);justify-content:center}
+
+/* hero controls */
+.heroCtrls{padding:4px 12px 0}
+.ctrlCard{border-radius:18px;border:1px solid rgba(127,178,229,.18);padding:11px 13px 12px;margin-top:11px;
+  background:linear-gradient(180deg,rgba(11,60,122,.34),rgba(3,10,24,.62));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 30px rgba(0,0,0,.35)}
+.ctrlHead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--sand)}
+.ctrlHead b{font-size:15px;color:var(--gold);font-weight:700;direction:ltr;letter-spacing:.02em}
+.ctrlHead b small{font-size:9.5px;color:var(--muted);font-weight:400;margin-inline-start:3px;direction:rtl}
+.intRow{display:flex;align-items:center;gap:9px;margin-top:7px}
+.intRow .nsl{flex:1;min-width:0}
+.intRow .step{width:26px;height:26px;font-size:15px;flex:0 0 auto}
+.dialHint{text-align:center;font-size:9.5px;color:rgba(222,214,194,.42);margin:6px 0 0}
+
+/* falling drops + tide */
+.srcDrop{pointer-events:none}
+.fallDrop{filter:drop-shadow(0 0 5px rgba(240,225,196,.5))}
+.tideBand{will-change:transform}
+.tideGlow{filter:blur(6px)}
+.tideCrest{filter:drop-shadow(0 0 6px rgba(191,227,255,.85))}
+
+/* ---------- Like Burst ---------- */
+.favBtn{position:absolute;bottom:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;z-index:4;backdrop-filter:blur(6px);
+  background:rgba(3,10,24,.6);border:1px solid rgba(240,225,196,.26);color:rgba(222,214,194,.72);
+  transition:color .22s,border-color .22s,background .22s}
+.favBtn svg{width:15px;height:15px;fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;transition:fill .22s}
+.favBtn:hover{color:#F3C2CE;border-color:rgba(243,194,206,.6)}
+.favBtn[aria-pressed="true"]{color:#F08CA4;border-color:rgba(240,140,164,.65);background:rgba(58,10,26,.55)}
+.favBtn[aria-pressed="true"] svg{fill:currentColor}
+.btnFav{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;
+  border:1px solid rgba(240,225,196,.3);color:var(--sand);font-size:12.5px;transition:.22s}
+.btnFav[aria-pressed="true"]{color:#F08CA4;border-color:rgba(240,140,164,.6);background:rgba(58,10,26,.4)}
+.btnFav svg{width:15px;height:15px;fill:transparent;stroke:currentColor;stroke-width:1.7}
+.btnFav[aria-pressed="true"] svg{fill:currentColor}
+.burst{position:fixed;width:0;height:0;z-index:320;pointer-events:none}
+.burst .ring{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
+  border:2px solid #F0A0B4;box-shadow:0 0 14px rgba(240,160,180,.7);opacity:0}
+.burst i{position:absolute;left:0;top:0;width:6px;height:6px;margin:-3px;border-radius:50%;background:#F0E1C4;opacity:0}
+.burst i:nth-child(even){width:4px;height:4px;margin:-2px;background:#7FB2E5}
+.resBurst .ring{border-color:#7FB2E5;box-shadow:0 0 16px rgba(127,178,229,.8)}
+
+/* ---------- favourites list ---------- */
+.favRow{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1px solid rgba(240,225,196,.08)}
+.favRow:last-child{border-bottom:0}
+.favRow img{width:42px;height:52px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.favRow .fvTxt{min-width:0;flex:1}
+.favRow .fvName{font-size:12.5px;color:var(--txt);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favRow .fvMeta{font-size:10px;color:var(--muted);margin-top:3px}
+.favRow button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#F08CA4;
+  border:1px solid rgba(240,140,164,.35);background:rgba(58,10,26,.35)}
+.favRow button svg{width:14px;height:14px;fill:currentColor;stroke:currentColor;stroke-width:1.4}
+
+/* ---------- formula rows with notch slider ---------- */
+.fRow{grid-template-columns:34px minmax(0,1fr) 24px;gap:9px;align-items:start;padding:10px 0}
+.fNameLine{display:flex;align-items:baseline;gap:7px;min-width:0}
+.fNameLine .fName{flex:1 1 auto;min-width:0}
+.fNameLine .fSub{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
+.fNameLine .fPct{flex:0 0 auto;margin-inline-start:auto}
+.fPct{display:flex;align-items:center;gap:2px}
+.fPct b{font-size:12.5px;min-width:34px;text-align:center;color:var(--gold)}
+.fPct .step{width:21px;height:21px;font-size:12px}
+.fRow .fDel{margin-top:4px}
+
+/* ---------- result polish ---------- */
+#resultBox{scroll-margin-top:110px}
+@media (max-width:640px){#resultBox{scroll-margin-top:200px}}
+.result.on{border-color:rgba(127,178,229,.26);
+  background:linear-gradient(180deg,rgba(11,60,122,.5),rgba(3,10,24,.66) 55%,rgba(3,10,24,.4))}
+.resCard{background:linear-gradient(170deg,rgba(11,60,122,.4),rgba(3,10,24,.46))}
+.btn.primary{background:linear-gradient(180deg,#FBF1D9,#DBCDAF);color:#00224B;
+  box-shadow:0 12px 32px rgba(240,225,196,.24),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 16px 38px rgba(240,225,196,.32),inset 0 1px 0 rgba(255,255,255,.8)}
+.btn.primary:active{transform:scale(.97)}
+#btnReact{position:relative;overflow:hidden}
+#btnReact::after{content:'';position:absolute;inset:0;border-radius:999px;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.7), rgba(255,255,255,0) 60%);
+  opacity:0;transform:scale(.4);transition:opacity .5s,transform .6s}
+#btnReact.pressed::after{opacity:.55;transform:scale(1.5);transition:none}
+.tuneRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:10px;color:rgba(222,214,194,.6)}
+.tuneChip{padding:3px 9px;border-radius:999px;border:1px solid rgba(127,178,229,.25);
+  background:rgba(56,117,176,.14);color:#CBDDF0;font-size:10px}
+.tuneChip b{color:var(--gold);font-weight:700;direction:ltr}
+
+@media (max-width:1180px){
+  .badgeStack{width:106px}
+  .beakerStage{padding-inline-end:calc(106px + 4px)}
+}
+@media (max-width:960px){
+  .beakerStage{min-height:340px;padding-block:0;padding-inline-start:calc(110px + 4px);padding-inline-end:4px}
+  .beakerPanel.hasResult .beakerStage svg{width:min(100%,300px)}
+  .heroTitle h2{font-size:24px}
+  .dial{width:128px;height:128px}
+  .dialTicks i{transform:rotate(var(--a)) translateY(-58px)}
+}
+@media (max-width:640px){
+  .tabs button{padding:9px 8px;font-size:12.5px}
+  .beakerStage{min-height:300px;padding-block:0;padding-inline-start:96px;padding-inline-end:0}
+  .badgeStack{width:92px;top:12%;gap:6px}
+  .badge{padding:6px 7px;border-radius:12px;gap:6px}
+  .bIco{width:22px;height:22px}
+  .bIco img{width:16px;height:16px}
+  .bName{font-size:9px}
+  .bPct{font-size:12.5px}
+  .heroTop{grid-template-columns:36px 1fr 36px;padding:12px 10px 0}
+  .heroFlask,.heroInf{width:36px;height:36px}
+  .heroTitle h2{font-size:22px}
+  .heroTitle p{font-size:9.5px;letter-spacing:.1em}
+  .heroCtrls{padding:2px 8px 0}
+  .ctrlCard{margin-top:9px;padding:10px 11px 11px}
+  .dial{width:120px;height:120px}
+  .dialTicks i{transform:rotate(var(--a)) translateY(-54px)}
+  .dialSide{min-width:26px;font-size:10px}
+  .beakerPanel.hasResult .beakerStage svg{width:min(100%,260px)}
+  .fRow{grid-template-columns:30px minmax(0,1fr) 22px;gap:7px}
+  .fPct b{min-width:30px;font-size:11.5px}
+  .fPct .step{width:23px;height:23px}
+  .nsl{height:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  .badge{animation:none}
+  .tideBand,.srcDrop,.fallDrop{animation:none}
+}
+
+/* لا تحديد نص أثناء سحب الأشرطة والمؤشر */
+header.top,.tabs,.seg,.ctrlCard,.fRow,.beakerStage,.actionBar,.dialWrap,.libTabs,.legend{
+  -webkit-user-select:none;user-select:none}
+.nsl,.dialKnob,.step,.tabs button,.seg button{touch-action:manipulation}
+
+/* بعد ظهور النتيجة: هدوء التوهج حتى يبقى السائل أزرق صافيًا */
+.hasResult .coreGlow{opacity:.1!important;animation:corePulseSoft 5.5s ease-in-out infinite!important}
+@keyframes corePulseSoft{0%,100%{opacity:.05}50%{opacity:.14}}
+.hasResult .swirl{opacity:.08!important}
+.hasResult .sheen{opacity:.22!important}
+
+/* ===== V5 END ===== */
 </style>
 </head>
 <body>
@@ -785,10 +1071,15 @@ footer.foot .sep{margin-inline-start:auto}
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="أقسام المختبر">
+      <span class="tabLeaf" aria-hidden="true"></span>
       <button role="tab" id="tabCatalog" aria-selected="true" data-view="catalog">كتالوج العطور</button>
       <button role="tab" id="tabLab" aria-selected="false" data-view="lab">اصنع عطرك</button>
     </div>
     <div class="tools">
+      <button class="icobtn" id="btnFavs" title="المفضلة" aria-label="المفضلة">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.4 12 20 12 20z"/></svg>
+        <span class="badgeCount" id="favBadge" hidden>0</span>
+      </button>
       <button class="icobtn" id="btnBlends" title="خلطاتي" aria-label="خلطاتي">
         <svg viewBox="0 0 24 24"><path d="M7 4h10v3l-3 3v7a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2V10L7 7V4z"/><path d="M7 7h10"/></svg>
         <span class="badgeCount" id="blendBadge" hidden>0</span>
@@ -837,6 +1128,7 @@ footer.foot .sep{margin-inline-start:auto}
   <section class="view" id="viewLab" aria-labelledby="tabLab">
     <div class="labModes" style="display:flex;justify-content:center;margin-bottom:16px">
       <div class="seg" style="max-width:600px" id="modeSeg">
+        <span class="segLeaf" aria-hidden="true"></span>
         <button data-mode="ing" aria-pressed="true">تركيب من المكوّنات</button>
         <button data-mode="mix" aria-pressed="false">دمج العطور</button>
         <button data-mode="dna" aria-pressed="false" class="dnaModeBtn">
@@ -913,12 +1205,44 @@ footer.foot .sep{margin-inline-start:auto}
 
       <!-- beaker -->
       <div class="panel beakerPanel" id="beakerPanel">
-        <div class="labHead">
-          <span class="kicker">LABORATORY</span>
-          <h2>بيكر التفاعل</h2>
-          <div class="exp" id="expNo">EXPERIMENT · 01</div>
+        <div class="heroTop">
+          <span class="heroFlask" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9.3 2.8h5.4M10.3 2.8v5.4L5.5 17.1A2.9 2.9 0 0 0 8 21.3h8a2.9 2.9 0 0 0 2.5-4.2L13.7 8.2V2.8"/><path d="M7.5 14.5h9"/><circle cx="12" cy="17.7" r=".85"/></svg>
+          </span>
+          <div class="heroTitle">
+            <span class="kicker">INFINITY PERFUME</span>
+            <h2>إنفينيتي للعطور</h2>
+            <p>فن المزج … علم الإحساس</p>
+          </div>
+          <span class="heroInf" aria-hidden="true">∞</span>
         </div>
+        <div class="heroExp" id="expNo">EXPERIMENT · 01</div>
         <div class="beakerStage" id="beakerStage"></div>
+        <div class="heroCtrls">
+          <div class="ctrlCard">
+            <div class="ctrlHead"><span>شدة العطر</span><b id="intVal">68<small>%</small></b></div>
+            <div class="intRow">
+              <button class="step" type="button" data-int="-5" aria-label="إنقاص شدة العطر" tabindex="-1">−</button>
+              <div class="nsl" id="intSlider" style="--v:68">
+                <div class="nslTrack" aria-hidden="true"><span class="nslFill"></span><span class="nslTicks"></span><span class="nslThumb"></span></div>
+                <input class="slider" id="intRange" type="range" min="0" max="100" step="1" value="68" aria-label="شدة العطر" aria-valuetext="68%">
+              </div>
+              <button class="step" type="button" data-int="5" aria-label="زيادة شدة العطر" tabindex="-1">+</button>
+            </div>
+          </div>
+          <div class="ctrlCard">
+            <div class="ctrlHead"><span>توازن المكوّنات</span><b id="balVal">متوازن</b></div>
+            <div class="dialWrap">
+              <span class="dialSide"><b>−</b><em>خفيف</em></span>
+              <div class="dial" id="balDial" style="--turn:0deg">
+                <div class="dialTicks" id="balTicks" aria-hidden="true"></div>
+                <div class="dialKnob" id="balKnob" role="slider" tabindex="0" aria-label="توازن المكوّنات" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="متوازن"><span class="dialNotch" aria-hidden="true"></span></div>
+              </div>
+              <span class="dialSide"><b>+</b><em>ثقيل</em></span>
+            </div>
+            <p class="dialReadout" id="balRead"></p>
+          </div>
+        </div>
         <div class="actionBar">
           <button class="btn primary" id="btnReact" type="button">
             <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5.5L5.2 17A3 3 0 0 0 7.8 21h8.4a3 3 0 0 0 2.6-4L14 8.5V3"/><path d="M7.5 15h9"/></svg>
@@ -976,6 +1300,15 @@ footer.foot .sep{margin-inline-start:auto}
     <h3>خلطاتي</h3>
     <div id="blendsList"></div>
     <div class="modalBtns"><button class="btn ghost" data-close="blendsWrap" type="button">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- favourites -->
+<div class="modalWrap" id="favWrap" role="dialog" aria-modal="true" aria-label="المفضلة">
+  <div class="modal" style="width:min(560px,100%);max-height:82vh;overflow:auto">
+    <h3>المفضلة</h3>
+    <div id="favList"></div>
+    <div class="modalBtns"><button class="btn ghost" data-close="favWrap" type="button">إغلاق</button></div>
   </div>
 </div>
 
@@ -1311,7 +1644,8 @@ const S = {
   filters:{gender:new Set(),season:new Set(),time:new Set(),occ:new Set(),fam:new Set(),src:new Set()},
   lf:{gender:new Set(),season:new Set(),time:new Set(),occ:new Set(),fam:new Set(),src:new Set()},
   libOpen:false,
-  items:[], result:null, editing:null
+  items:[], result:null, editing:null,
+  intensity:68, balance:0
 };
 const $ = s=>document.querySelector(s);
 const $$ = s=>[...document.querySelectorAll(s)];
@@ -1443,6 +1777,9 @@ function renderGrid(){
         <button class="addMini" data-add="${p.id}" title="أضف إلى البيكر" aria-label="أضف ${esc(p.n)} إلى البيكر">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         </button>
+        <button class="favBtn" data-fav="${p.id}" aria-pressed="${isFav(p.id)}" aria-label="أضف ${esc(p.n)} إلى المفضلة" title="المفضلة">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.4 12 20 12 20z"/></svg>
+        </button>
       </div>
       <div class="cardBody">
         <div class="cardBrand">${esc(p.bAr)}</div>
@@ -1501,6 +1838,10 @@ function openSheet(id){
         <button class="btn primary" data-add="${p.id}">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> أضف إلى البيكر للدمج
         </button>
+        <button class="btnFav" data-fav="${p.id}" aria-pressed="${isFav(p.id)}">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.4 12 20 12 20z"/></svg>
+          المفضلة
+        </button>
         <button class="btn ghost" data-close-sheet>إغلاق</button>
       </div>
       <div class="sheetSrc">المصدر: Fragrantica · بيانات النوتات والتقييم</div>
@@ -1556,6 +1897,16 @@ function itemColor(it){
   const m = MATS.find(x=>x.id===it.id);
   return m ? mix(m.col,"#E8B44A",0.12) : "#8A8A8A";
 }
+function tuneValues(){
+  const inten = Math.max(0, Math.min(100, S.intensity==null?68:S.intensity)) / 100;
+  const bal = Math.max(-100, Math.min(100, S.balance||0)) / 100;
+  return {inten, bal};
+}
+/* توازن المكوّنات: «ثقيل» يرجّح وزن طبقة القاعدة، و«خفيف» يرجّح الافتتاحية */
+function layerBias(l){
+  const {bal} = tuneValues();
+  return l===2 ? 1 + 0.58*bal : (l===0 ? 1 - 0.52*bal : 1);
+}
 function computeBlend(){
   const items = S.items.filter(it=>it.pct>0);
   if(!items.length) return null;
@@ -1565,7 +1916,7 @@ function computeBlend(){
     const per={0:0,1:0,2:0};
     notes.forEach(n=>per[n[1]]++);
     notes.forEach(n=>{
-      const w = it.pct/(per[n[1]]||1);
+      const w = it.pct/(per[n[1]]||1) * layerBias(n[1]);
       noteAgg[n[1]].push([n[0],w,n[2]]);
       famw[n[2]] = (famw[n[2]]||0)+w;
     });
@@ -1649,14 +2000,16 @@ function longevity(bl){
   const g={}; bl.fams.forEach(x=>g[x.f]=x.share);
   const base = bl.agg[2].reduce((a,x)=>a+x.p,0)/100;
   const heavy = (g[5]||0)+(g[6]||0)+(g[7]||0)+(g[11]||0);
-  const h = Math.max(4, Math.min(12, 4 + base*5 + heavy*4));
-  return Math.round(h*10)/10;
+  const {inten} = tuneValues();
+  const h = Math.max(4, Math.min(12, 4 + base*5 + heavy*4)) * (0.74 + inten*0.62);
+  return Math.round(Math.max(3, Math.min(14, h))*10)/10;
 }
 function sillage(bl){
   const g={}; bl.fams.forEach(x=>g[x.f]=x.share);
   const top = bl.agg[0].reduce((a,x)=>a+x.p,0)/100;
   const spicy = (g[3]||0)+(g[5]||0)+(g[11]||0);
-  return Math.max(25, Math.min(95, Math.round(30+top*30+spicy*60)));
+  const {inten} = tuneValues();
+  return Math.max(18, Math.min(99, Math.round((30+top*30+spicy*60) * (0.70 + inten*0.62))));
 }
 
 /* ================= beaker ================= */
@@ -1703,21 +2056,26 @@ function renderBeaker(){
     const to2=v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0");
     finalC = "#"+to2(rr/w)+to2(gg/w)+to2(bb/w);
   }
+  /* موجة المدّ: أزرق ملكي مضيء يتحرك ويتغيّر لونه مع النسب */
+  const washC = mix(finalC, "#1E5EA6", .58);
+  const tideC = mix(finalC, "#1E5EA6", .72);
+  const tideHi = mix(finalC, "#CFE8FF", .88);
   let y = Y_BOTTOM, layers="", seams="", defs="";
   items.forEach((it,i)=>{
     const lh = h*it.pct/100;
     const top = y-lh;
-    const c = mix(itemColor(it), i%2 ? "#FFF6E2" : "#1A0F06", 0.05);
+    const c = mix("#0B3C7A", itemColor(it), 0.22);
+    const c2 = mix(c, i%2 ? "#FFF6E2" : "#1A0F06", 0.05);
     const amp = Math.min(7, 2.6+lh*0.09);
     const d = wavePath(32,388,top,y+1.2,amp*(i%2?1:-1));
     layers += `<path d="${d}" fill="url(#g${i})"/>`;
-    layers += `<path d="${d}" fill="url(#liqGloss)" opacity=".55"/>`;
+    layers += `<path d="${d}" fill="url(#liqGloss)" opacity=".38"/>`;
     if(i<items.length-1) seams += `<path d="${wavePath(32,388,top,top+1.3,amp*(i%2?1:-1))}" fill="#FFFFFF" opacity=".20"/>`;
     defs += `<linearGradient id="g${i}" x1="0" y1="0" x2="0.28" y2="1">
-      <stop offset="0%" stop-color="${shade(c,44)}"/>
-      <stop offset="30%" stop-color="${shade(c,12)}"/>
-      <stop offset="78%" stop-color="${c}"/>
-      <stop offset="100%" stop-color="${shade(c,-40)}"/></linearGradient>`;
+      <stop offset="0%" stop-color="${shade(c2,24)}"/>
+      <stop offset="26%" stop-color="${shade(c2,4)}"/>
+      <stop offset="74%" stop-color="${shade(c2,-12)}"/>
+      <stop offset="100%" stop-color="${shade(c2,-50)}"/></linearGradient>`;
     y = top;
   });
   // bubbles (deterministic so drag re-renders do not flicker)
@@ -1763,6 +2121,43 @@ function renderBeaker(){
             <animate attributeName="stroke-opacity" values=".8;0" dur="2.6s" begin="${(k*0.85).toFixed(2)}s" repeatCount="indefinite"/>
           </ellipse>`).join("")}
         </g>` : "";
+  /* ---- Tide Progress: موجة سطح مضيئة تتحرك أفقياً (طولها 105 وحدة = دورة كاملة) ---- */
+  const wAmp = Math.min(9, Math.max(4, 2.6 + h*0.022));
+  const bandH = Math.max(14, Math.min(h, 96));
+  const tide = items.length ? `
+        <ellipse cx="${cxp}" cy="${level.toFixed(1)}" rx="${(hwLevel*0.98).toFixed(1)}" ry="8" fill="url(#tideBloom)" class="tideGlow"/>
+        <g class="tideBand">
+          <animateTransform attributeName="transform" type="translate" values="0 0;-105 0" dur="7.5s" repeatCount="indefinite"/>
+          <path d="${tidePath(level+1.2, wAmp, -210, 630)} L 630 ${(level+bandH).toFixed(1)} L -210 ${(level+bandH).toFixed(1)} Z" fill="url(#tideGrad)"/>
+          <path class="tideCrest" d="${tidePath(level+1.2, wAmp, -210, 630)}" fill="none" stroke="${tideHi}" stroke-width="9" opacity=".42" filter="url(#soft2)"/>
+          <path class="tideCrest" d="${tidePath(level+1.2, wAmp, -210, 630)}" fill="none" stroke="#EAF6FF" stroke-width="2.6" opacity="1"/>
+          <path d="${tidePath(level+bandH*0.4, wAmp*0.6, -210, 630)}" fill="none" stroke="${tideHi}" stroke-width="1" opacity=".30"/>
+        </g>` : "";
+  /* ---- قطرات ذهبية وزرقاء تتساقط من العنق إلى السائل ---- */
+  const dropShape = "M0 -8 C4 -3 6 .9 6 4.1 A6 6 0 0 1 -6 4.1 C-6 .9 -4 -3 0 -8 Z";
+  let drops = "";
+  if(items.length){
+    for(let i=0;i<6;i++){
+      const dx = (cxp - 21 + R()*42).toFixed(1);
+      const dur = (2.6 + R()*2).toFixed(2);
+      const beg = (R()*4.2).toFixed(2);
+      const gold = i % 2 === 0;
+      const endY = (level + 6).toFixed(1);
+      drops += `<path class="fallDrop" d="${dropShape}" fill="url(#${gold?"dropGold":"dropBlue"})" opacity="0">
+        <animateTransform attributeName="transform" type="translate" values="${dx} 34;${dx} ${endY}" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.95;.95;0" keyTimes="0;.1;.8;1" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/>
+      </path>`;
+    }
+  }
+  const srcDrop = `
+  <g class="srcDrop" aria-hidden="true">
+    <line x1="210" y1="-38" x2="210" y2="4" stroke="rgba(240,225,196,.26)" stroke-width="1" stroke-dasharray="3 6"/>
+    <circle cx="210" cy="-40" r="3" fill="#F0E1C4" opacity=".7"/>
+    <path d="M0 -9 C4.4 -3.4 6.4 .6 6.4 4.2 A6.4 6.4 0 0 1 -6.4 4.2 C-6.4 .6 -4.4 -3.4 0 -9 Z" fill="url(#dropGold)" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="210 -24;210 22" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.82;1" dur="3.4s" repeatCount="indefinite"/>
+    </path>
+  </g>`;
   // graduation ticks + labels
   let ticks="";
   for(let v=0; v<=100; v+=5){
@@ -1784,20 +2179,20 @@ function renderBeaker(){
         stroke="rgba(255,255,255,.42)" stroke-width="1" stroke-dasharray="2 4"/>
     </g>` : "";
   stage.innerHTML = `
-  <svg viewBox="0 0 420 448" role="img" aria-label="بيكر الخلط — مستوى السائل ${Math.round(total)}%">
+  <svg viewBox="-26 -48 472 492" role="img" aria-label="بيكر الخلط — مستوى السائل ${Math.round(total)}%">
     <defs>
       ${defs}
       <clipPath id="glassClip"><path d="${BEAKER_PATH}"/></clipPath>
       <clipPath id="liqClip"><rect x="0" y="${(level-0.5).toFixed(1)}" width="420" height="${Math.max(0,Y_BOTTOM-level+2).toFixed(1)}"/></clipPath>
       <radialGradient id="mixGrad" cx="50%" cy="60%" r="76%">
-        <stop offset="0%" stop-color="${shade(finalC,32)}" stop-opacity=".95"/>
-        <stop offset="58%" stop-color="${finalC}" stop-opacity=".9"/>
-        <stop offset="100%" stop-color="${shade(finalC,-30)}" stop-opacity=".92"/>
+        <stop offset="0%" stop-color="${shade(washC,32)}" stop-opacity=".95"/>
+        <stop offset="58%" stop-color="${washC}" stop-opacity=".9"/>
+        <stop offset="100%" stop-color="${shade(washC,-30)}" stop-opacity=".92"/>
       </radialGradient>
       <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="${shade(finalC,64)}" stop-opacity=".85"/>
-        <stop offset="55%" stop-color="${shade(finalC,26)}" stop-opacity=".4"/>
-        <stop offset="100%" stop-color="${shade(finalC,10)}" stop-opacity="0"/>
+        <stop offset="0%" stop-color="${shade(washC,64)}" stop-opacity=".85"/>
+        <stop offset="55%" stop-color="${shade(washC,26)}" stop-opacity=".4"/>
+        <stop offset="100%" stop-color="${shade(washC,10)}" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="glassFill" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".13"/>
@@ -1824,6 +2219,26 @@ function renderBeaker(){
         <stop offset="45%" stop-color="#BFDDFB" stop-opacity=".18"/>
         <stop offset="100%" stop-color="#8FB6DD" stop-opacity=".30"/>
       </linearGradient>
+      <linearGradient id="tideGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${tideHi}" stop-opacity="1"/>
+        <stop offset="48%" stop-color="${tideC}" stop-opacity=".72"/>
+        <stop offset="100%" stop-color="${tideC}" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="tideBloom" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="${tideHi}" stop-opacity=".85"/>
+        <stop offset="100%" stop-color="${tideC}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="blueVeil" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4E8FCC" stop-opacity=".9"/>
+        <stop offset="60%" stop-color="#1B4E8C" stop-opacity=".55"/>
+        <stop offset="100%" stop-color="#0B3C7A" stop-opacity=".25"/>
+      </linearGradient>
+      <radialGradient id="dropGold" cx="36%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#FFF8E3"/><stop offset="46%" stop-color="#F4CE80"/><stop offset="100%" stop-color="#AE7A2C"/>
+      </radialGradient>
+      <radialGradient id="dropBlue" cx="36%" cy="28%" r="74%">
+        <stop offset="0%" stop-color="#F2FBFF"/><stop offset="46%" stop-color="#8FC0EC"/><stop offset="100%" stop-color="#28649F"/>
+      </radialGradient>
       <radialGradient id="plateGlow"><stop offset="0%" stop-color="#7FB2E5" stop-opacity=".58"/><stop offset="60%" stop-color="#3875B0" stop-opacity=".18"/><stop offset="100%" stop-color="#7FB2E5" stop-opacity="0"/></radialGradient>
       <radialGradient id="baseBloom" cx="50%" cy="50%"><stop offset="0%" stop-color="#F0E1C4" stop-opacity=".55"/><stop offset="100%" stop-color="#F0E1C4" stop-opacity="0"/></radialGradient>
       <radialGradient id="baseBlue" cx="50%" cy="50%"><stop offset="0%" stop-color="#7FB2E5" stop-opacity=".7"/><stop offset="70%" stop-color="#3875B0" stop-opacity=".16"/><stop offset="100%" stop-color="#3875B0" stop-opacity="0"/></radialGradient>
@@ -1843,14 +2258,19 @@ function renderBeaker(){
     <!-- interior -->
     <g clip-path="url(#glassClip)">
       <rect x="60" y="0" width="300" height="440" fill="#08111f" opacity=".62"/>
-      <g class="liquidAll">
+      <g class="liquidAll" style="filter:saturate(1.28)">
         ${layers}${seams}${wash}
-        ${items.length?`<path d="${wavePath(32,388,level,level+3,Math.min(7,3+h*0.02))}" fill="rgba(255,255,255,.30)"/>
-        <ellipse cx="${cxp}" cy="${level.toFixed(1)}" rx="${hwLevel.toFixed(1)}" ry="${Math.max(4,hwLevel*0.08).toFixed(1)}" fill="rgba(255,255,255,.26)"/>
+        ${items.length?`<path d="${wavePath(32,388,level,level+3,Math.min(7,3+h*0.02))}" fill="rgba(255,255,255,.18)"/>
+        <ellipse cx="${cxp}" cy="${level.toFixed(1)}" rx="${hwLevel.toFixed(1)}" ry="${Math.max(4,hwLevel*0.08).toFixed(1)}" fill="rgba(255,255,255,.16)"/>
         <ellipse cx="${cxp}" cy="${(level+2.2).toFixed(1)}" rx="${(hwLevel*0.86).toFixed(1)}" ry="${Math.max(3,hwLevel*0.05).toFixed(1)}" fill="rgba(255,255,255,.10)"/>`:""}
       </g>
+      <g clip-path="url(#liqClip)">${tide}</g>
       <g clip-path="url(#liqClip)" class="liqScene">${overlay}</g>
       <g clip-path="url(#liqClip)">${bubbles}${bubbles2}</g>
+      <g clip-path="url(#glassClip)" opacity=".95">${drops}</g>
+      <g clip-path="url(#liqClip)" style="mix-blend-mode:screen" opacity=".34">
+        <rect x="40" y="${(level).toFixed(1)}" width="340" height="${(h+4).toFixed(1)}" fill="url(#blueVeil)"/>
+      </g>
       <rect x="60" y="10" width="300" height="392" fill="url(#innerShade)"/>
       <rect x="70" y="10" width="16" height="392" fill="url(#edgeGrad)"/>
       <rect x="334" y="10" width="16" height="392" transform="translate(-22,0)" fill="url(#edgeGrad)"/>
@@ -1875,13 +2295,16 @@ function renderBeaker(){
     <rect x="172" y="20" width="76" height="7" rx="3.5" fill="rgba(5,5,6,.45)"/>
     <path d="M165 22 C156 22 154 27 158 31" stroke="rgba(214,236,255,.5)" stroke-width="1.6" fill="none"/>
 
+    ${srcDrop}
     ${ticks}
     ${labels}
     ${levelLbl}
   </svg>
+  ${badgesHTML()}
   <div class="reactTag" aria-hidden="true"><span class="reactDot"></span>تفاعل جارٍ · امتزاج الطبقات</div>
-  ${items.length?"":`<div style="position:absolute;inset-inline:0;bottom:44%;text-align:center;color:rgba(222,214,194,.5);font-size:12px;line-height:1.9">أضف مكوّنًا أو عطرًا<br>ليبدأ التفاعل</div>`}`;
+  ${items.length?"":`<div class="stageEmpty" style="position:absolute;inset-inline:0;bottom:42%;text-align:center;color:rgba(222,214,194,.5);font-size:12px;line-height:1.9;pointer-events:none">أضف مكوّنًا أو عطرًا<br>ليبدأ التفاعل</div>`}`;
 }
+
 /* ================= formula ================= */
 function renderFormula(){
   const list = $("#formulaList");
@@ -1898,14 +2321,19 @@ function renderFormula(){
       return `<div class="fRow" data-key="${esc(it.key)}">
         <div class="fDot">${thumb}</div>
         <div class="fMain">
-          <div class="fName">${esc(it.name)}</div>
-          <div class="fSub">${esc(sub||"")}</div>
-          <input class="slider" type="range" min="0" max="100" step="1" value="${it.pct}" data-i="${i}" style="--p:${it.pct}%" aria-label="نسبة ${esc(it.name)}" aria-valuetext="${it.pct}%">
-        </div>
-        <div class="fPct">
-          <button class="step" type="button" data-step="-1" data-i="${i}" tabindex="-1" aria-label="إنقاص نسبة ${esc(it.name)}">−</button>
-          <b>${it.pct}%</b>
-          <button class="step" type="button" data-step="1" data-i="${i}" tabindex="-1" aria-label="زيادة نسبة ${esc(it.name)}">+</button>
+          <div class="fNameLine">
+            <span class="fName">${esc(it.name)}</span>
+            <span class="fSub">${esc(sub||"")}</span>
+            <span class="fPct">
+              <button class="step" type="button" data-step="-1" data-i="${i}" tabindex="-1" aria-label="إنقاص نسبة ${esc(it.name)}">−</button>
+              <b>${it.pct}%</b>
+              <button class="step" type="button" data-step="1" data-i="${i}" tabindex="-1" aria-label="زيادة نسبة ${esc(it.name)}">+</button>
+            </span>
+          </div>
+          <div class="nsl" style="--v:${it.pct}">
+            <div class="nslTrack" aria-hidden="true"><span class="nslFill"></span><span class="nslTicks">${notchTicksHTML()}</span><span class="nslThumb"></span></div>
+            <input class="slider" type="range" min="0" max="100" step="1" value="${it.pct}" data-i="${i}" aria-label="نسبة ${esc(it.name)}" aria-valuetext="${it.pct}%">
+          </div>
         </div>
         <button class="fDel" data-rm="${esc(it.key)}" title="إزالة" aria-label="إزالة ${esc(it.name)}">
           <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1923,10 +2351,11 @@ function syncFormula(skip){
     const row = rows[i]; if(!row) return;
     const sl = row.querySelector(".slider");
     if(sl){
-      sl.style.setProperty("--p", it.pct+"%");
       sl.setAttribute("aria-valuetext", it.pct+"%");
       if(i!==skip && Number(sl.value)!==it.pct) sl.value = it.pct;
     }
+    const nsl = row.querySelector(".nsl");
+    if(nsl) syncNotch(nsl, it.pct);
     const b = row.querySelector(".fPct b");
     if(b) b.textContent = it.pct+"%";
   });
@@ -2093,32 +2522,26 @@ function closeSheet(){ $("#sheetWrap").classList.remove("on"); }
 
 /* ================= result ================= */
 function hideResult(){ $("#resultBox").classList.remove("on"); $("#resultBox").innerHTML=""; $("#beakerPanel").classList.remove("hasResult"); }
-function showResult(){
-  if(!S.items.length){ toast("أضف مكوّنًا أو عطرًا أولًا"); return; }
-  const perfN = S.items.filter(i=>i.kind==="p"&&i.pct>0).length;
-  if(S.mode==="mix" && perfN<2){ toast("دمج العطور يحتاج عطرين على الأقل"); return; }
-  if(S.items.length<2 && S.mode==="ing"){ toast("أضف مكوّنًا آخر لتبدأ التركيبة"); return; }
-  const bl = computeBlend();
-  S.result = bl;
-  const stage=$("#beakerStage");
-  stage.classList.add("reacting");
-  $("#btnReact").disabled = true;
-  setTimeout(()=>{
-    stage.classList.remove("reacting");
-    $("#btnReact").disabled=false;
-    const cls = classify(bl);
-    const lon = longevity(bl), sil = sillage(bl);
-    const L = bl.agg, W = bl.layerW;
-    const names = (i,n)=> L[i].slice(0,n);
-    const pillRow = (i)=> L[i].length
-      ? L[i].slice(0,6).map(x=>`<span class="npill">${esc(x.n)}<em class="num">${Math.round(x.p)}%</em></span>`).join("")
-      : '<span class="npill dim">—</span>';
-    const recipe = bl.items.map(it=>`<span class="rcp"><b>${esc(it.name)}</b> <span class="num">${it.pct}%</span></span>`).join("");
-    $("#resultBox").innerHTML = `
+function tuneChipsHTML(){
+  return `<div class="tuneRow">
+    <span class="tuneChip">شدة العطر <b>${S.intensity}%</b></span>
+    <span class="tuneChip">التوازن <b>${S.balance>0?"+":""}${S.balance||0}</b> · ${tuneLabel()}</span>
+  </div>`;
+}
+function resultHTML(bl){
+  const cls = classify(bl);
+  const lon = longevity(bl), sil = sillage(bl);
+  const L = bl.agg, W = bl.layerW;
+  const pillRow = (i)=> L[i].length
+    ? L[i].slice(0,6).map(x=>`<span class="npill">${esc(x.n)}<em class="num">${Math.round(x.p)}%</em></span>`).join("")
+    : '<span class="npill dim">—</span>';
+  const recipe = bl.items.map(it=>`<span class="rcp"><b>${esc(it.name)}</b> <span class="num">${it.pct}%</span></span>`).join("");
+  return `
       <div class="resHead">
         <span class="resKicker">نتيجة التركيب · ${bl.items.length} عنصر</span>
         <h3>الهرم العطري الناتج</h3>
         <div class="classRow">${cls.map(c=>`<span class="tag">${c}</span>`).join("")}</div>
+        ${tuneChipsHTML()}
       </div>
 
       <div class="resGrid">
@@ -2166,8 +2589,8 @@ function showResult(){
           <div class="gauges">
             <div class="gauge">
               <div class="gTop"><span>الثبات التقديري</span><b class="num">${lon} <i>ساعة</i></b></div>
-              <div class="gBar"><i style="width:${Math.min(100,lon/12*100)}%"></i></div>
-              <div class="gHint">${lon>=9?"ثبات طويل، يبقى على الجلد والثياب":lon>=6?"ثبات متوسط إلى طويل":"ثبات متوسط، يحتاج تجديد"}</div>
+              <div class="gBar"><i style="width:${Math.min(100,lon/14*100)}%"></i></div>
+              <div class="gHint">${lon>=10?"ثبات طويل، يبقى على الجلد والثياب":lon>=6?"ثبات متوسط إلى طويل":"ثبات متوسط، يحتاج تجديد"}</div>
             </div>
             <div class="gauge">
               <div class="gTop"><span>الفوحان</span><b class="num">${sil}%</b></div>
@@ -2204,17 +2627,47 @@ function showResult(){
               <span class="cName"><b>${esc(pt.name)}</b><em class="num">${pect(pt.pct)}</em></span>
               <span class="cDetail">${pt.c[0]?`<i>افتتاحية</i> <span class="num">${pt.c[0]}×${num(pt.per[0])}%</span>`:""}${pt.c[1]?`<i>قلب</i> <span class="num">${pt.c[1]}×${num(pt.per[1])}%</span>`:""}${pt.c[2]?`<i>قاعدة</i> <span class="num">${pt.c[2]}×${num(pt.per[2])}%</span>`:""}</span>
             </div>`).join("")}
+            <div class="calcRow">
+              <span class="cName"><b>معاملا الضبط</b></span>
+              <span class="cDetail"><i>شدة العطر</i> <span class="num">${S.intensity}%</span> <i>توازن المكوّنات</i> <span class="num">${S.balance>0?"+":""}${S.balance||0}</span></span>
+            </div>
             <div class="calcRow total">
               <span class="cName"><b>أوزان الطبقات</b></span>
               <span class="cDetail"><i>افتتاحية</i> <span class="num">${Math.round(W[0])}%</span> <i>قلب</i> <span class="num">${Math.round(W[1])}%</span> <i>قاعدة</i> <span class="num">${Math.round(W[2])}%</span></span>
             </div>
           </div>
-          <p class="calcNote">كل مكوّن يوزّع نسبته بالتساوي على نوتات طبقته: وزن النوتة = نسبة المكوّن ÷ عدد نوتاته في تلك الطبقة. ثم تُجمع النوتات المتكررة وتُرتّب، والتصنيف يُشتق من أغلب العائلات وزنًا. النتيجة تقدير حسابي من أهرامات Fragrantica وسرعة تطاير الجزيئات، وقد تختلف قليلًا في التجربة الفعلية حسب التركيز وتفاعل الزيوت على الجلد.</p>
+          <p class="calcNote">كل مكوّن يوزّع نسبته بالتساوي على نوتات طبقته: وزن النوتة = نسبة المكوّن ÷ عدد نوتاته في تلك الطبقة. ثم يُضرب وزن نوتة القاعدة في معامل التوازن (يزيد حتى 1.58 عند «ثقيل» وينقص إلى 0.42 عند «خفيف» على الافتتاحية)، فتنزاح طبقات الهرم فعليًا. وبعد تجميع النوتات المتكررة وترتيبها، يُشتق التصنيف من أغلب العائلات وزنًا، ويُضرب الثبات والفوحان في معامل شدة العطر (0.74 إلى 1.36). النتيجة تقدير حسابي من أهرامات Fragrantica وسرعة تطاير الجزيئات، وقد تختلف قليلًا في التجربة الفعلية حسب التركيز وتفاعل الزيوت على الجلد.</p>
         </section>
       </div>`;
-    $("#resultBox").classList.add("on");
-    $("#beakerPanel").classList.add("hasResult");
+}
+function renderResultHTML(bl){
+  const box = $("#resultBox");
+  if(!box || !bl) return;
+  box.innerHTML = resultHTML(bl);
+  box.classList.add("on");
+  $("#beakerPanel").classList.add("hasResult");
+}
+function showResult(){
+  if(!S.items.length){ toast("أضف مكوّنًا أو عطرًا أولًا"); return; }
+  const perfN = S.items.filter(i=>i.kind==="p"&&i.pct>0).length;
+  if(S.mode==="mix" && perfN<2){ toast("دمج العطور يحتاج عطرين على الأقل"); return; }
+  if(S.items.length<2 && S.mode==="ing"){ toast("أضف مكوّنًا آخر لتبدأ التركيبة"); return; }
+  const bl = computeBlend();
+  if(!bl) return;
+  S.result = bl;
+  const stage=$("#beakerStage"), box=$("#resultBox"), btn=$("#btnReact");
+  box.classList.remove("on"); box.innerHTML="";
+  $("#beakerPanel").classList.remove("hasResult");
+  stage.classList.add("reacting");
+  btn.disabled = true; btn.classList.add("pressed");
+  setTimeout(()=>btn.classList.remove("pressed"), 220);
+  setTimeout(()=>{
+    stage.classList.remove("reacting");
+    btn.disabled=false;
+    renderResultHTML(bl);
     $("#btnSaveBlend").disabled=false;
+    burstAt(box.querySelector(".resHead") || box, true, "resBurst");
+    updateTuneUI();
     if(window.innerWidth<=960){
       setTimeout(()=>$("#resultBox").scrollIntoView({behavior:"smooth",block:"start"}),120);
     }
@@ -2234,6 +2687,7 @@ function setView(v){
     if(S.result){ /* keep */ } else hideResult();
     if(S.mode==="dna" && typeof dnaRenderPyr==="function"){ dnaRenderFormula(); dnaRenderPyr(); dnaSync(-1); }
   }
+  const tb=$(".tabs"); if(tb) moveLeaf(tb);
 }
 function setMode(m){
   S.mode=m;
@@ -2246,6 +2700,7 @@ function setMode(m){
   if(m==="mix") S.cat = "pall";
   else if(!CATS.some(c=>c[0]===S.cat)) S.cat = "citrus";
   renderLib(); renderFormula();
+  const seg=$("#modeSeg"); if(seg) moveLeaf(seg);
 }
 
 /* ================= blends storage ================= */
@@ -2346,6 +2801,12 @@ function loadBlend(id){
 /* ================= events ================= */
 document.addEventListener("click",e=>{
   const t=e.target;
+  const favb=t.closest("[data-fav]");
+  if(favb){ e.preventDefault(); toggleFav(favb.dataset.fav, favb); return; }
+  const favoff=t.closest("[data-favoff]");
+  if(favoff){ toggleFav(favoff.dataset.favoff, null); renderFavs(); return; }
+  const intBtn=t.closest("[data-int]");
+  if(intBtn){ setIntensity(S.intensity + (+intBtn.dataset.int)); return; }
   const lchip=t.closest("[data-lk]");
   if(lchip){
     const k=lchip.dataset.lk, v=lchip.dataset.lv, set=S.lf[k];
@@ -2408,7 +2869,10 @@ document.addEventListener("click",e=>{
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.classList && t.classList.contains("dnaRange")){ dnaSetPct(+t.dataset.di, +t.value); return; }
-  if(t.classList && t.classList.contains("slider")){ setPct(+t.dataset.i, +t.value); return; }
+  if(t.classList && t.classList.contains("slider")){
+    if(t.id==="intRange"){ setIntensity(+t.value); return; }
+    setPct(+t.dataset.i, +t.value); return;
+  }
   if(t.id==="qSearch"){ S.q=t.value; applyFilters(); return; }
   if(t.id==="libSearch"){ renderLib(); return; }
 });
@@ -2435,6 +2899,14 @@ $("#btnReset").addEventListener("click",()=>{
   $("#beakerStage").scrollIntoView({behavior:"smooth",block:"center"});
   toast("مُسح البيكر والنتيجة، ابدأ خلطة جديدة");
 });
+document.addEventListener("pointerdown",e=>{
+  const sl=e.target.closest && e.target.closest(".nsl");
+  if(sl && e.target.classList.contains("slider")) sl.setAttribute("data-drag","");
+});
+document.addEventListener("pointerup",()=>{ $$(".nsl[data-drag]").forEach(n=>n.removeAttribute("data-drag")); });
+document.addEventListener("pointercancel",()=>{ $$(".nsl[data-drag]").forEach(n=>n.removeAttribute("data-drag")); });
+$("#btnFavs").addEventListener("click",()=>{ renderFavs(); $("#favWrap").classList.add("on"); });
+$("#favWrap").addEventListener("click",e=>{ if(e.target.id==="favWrap") e.currentTarget.classList.remove("on"); });
 $("#btnBlends").addEventListener("click",()=>{ renderBlends(); $("#blendsWrap").classList.add("on"); });
 $("#btnAbout").addEventListener("click",()=>$("#aboutWrap").classList.add("on"));
 $("#btnMenu").addEventListener("click",()=>{ renderBlends(); $("#blendsWrap").classList.add("on"); });
@@ -2453,6 +2925,256 @@ $("#blendsWrap").addEventListener("click",e=>{ if(e.target.id==="blendsWrap") e.
 $("#saveWrap").addEventListener("click",e=>{ if(e.target.id==="saveWrap") e.currentTarget.classList.remove("on"); });
 $("#aboutWrap").addEventListener("click",e=>{ if(e.target.id==="aboutWrap") e.currentTarget.classList.remove("on"); });
 
+
+/* ================= V5 · ui-moments controls ================= */
+const DIAL_CFG = {min:-100, max:100, sweep:134, step:10};
+function dialAngle(v){ return -DIAL_CFG.sweep + (v-DIAL_CFG.min)/(DIAL_CFG.max-DIAL_CFG.min)*DIAL_CFG.sweep*2; }
+function tuneLabel(){
+  const b = Math.round(S.balance||0);
+  if(Math.abs(b)<8) return "متوازن";
+  return (b>0?"ثقيل":"خفيف")+" "+Math.abs(b)+"%";
+}
+function notchTicksHTML(){
+  let s="";
+  for(let k=0;k<=20;k++) s += `<i style="--n:${k}"></i>`;
+  return s;
+}
+function syncNotch(el, val){
+  if(!el) return;
+  el.style.setProperty("--v", val);
+  if(el._v === val) return;
+  el._v = val;
+  el.querySelectorAll(".nslTicks i").forEach((t,k)=>t.toggleAttribute("data-on", k*5 <= val));
+}
+/* شارات المكوّنات المختارة بجانب البيكر */
+function badgesHTML(){
+  const list = S.items.filter(it=>it.pct>0).slice().sort((a,b)=>b.pct-a.pct);
+  if(!list.length) return "";
+  const html = list.slice(0,4).map((it,i)=>{
+    const col = itemColor(it);
+    const p = it.kind==="p" ? DATA.find(x=>x.id===it.id) : null;
+    const m = it.kind==="m" ? MATS.find(x=>x.id===it.id) : null;
+    const ico = p
+      ? `<img src="${imgOf(it.id)}" alt="">`
+      : `<svg viewBox="0 0 24 24">${ICO[FAMICO[(m||{fam:14}).fam]]||ICO.soft}</svg>`;
+    return `<div class="badge" style="--bglow:${col}80;animation-delay:${i*70}ms">
+      <span class="bIco" style="background:radial-gradient(circle at 34% 26%,${shade(col,38)},${shade(col,-34)})">${ico}</span>
+      <span class="bTxt"><span class="bName">${esc(it.name)}</span><span class="bPct">${it.pct}%</span></span>
+    </div>`;
+  }).join("");
+  const more = list.length>4 ? `<div class="badge badgeMore"><span class="bName">+${list.length-4} مكوّن</span></div>` : "";
+  return `<div class="badgeStack">${html}${more}</div>`;
+}
+/* موجة سطحية: نصف طول موجي 52.5 وحدة */
+function tidePath(y, amp, from, to){
+  let d = `M ${from} ${y}`, x = from, up = true;
+  const half = 52.5;
+  while(x < to){
+    d += ` Q ${(x+half/2).toFixed(1)} ${(y-(up?amp:-amp)).toFixed(1)} ${(x+half).toFixed(1)} ${y.toFixed(1)}`;
+    x += half; up = !up;
+  }
+  return d;
+}
+/* ---------- توازن المكوّنات (Detent Dial) ---------- */
+function updateTuneUI(){
+  const knob = $("#balKnob");
+  if(knob){
+    knob.style.setProperty("--turn", dialAngle(S.balance||0).toFixed(2)+"deg");
+    knob.setAttribute("aria-valuenow", S.balance||0);
+    knob.setAttribute("aria-valuetext", tuneLabel());
+  }
+  const ticks = $$("#balTicks i");
+  const bv0 = S.balance||0;
+  if(ticks.length) ticks.forEach((t,i)=>{
+    const v = DIAL_CFG.min + i*DIAL_CFG.step;
+    const on = bv0 >= 0 ? (v >= 0 && v <= bv0) : (v <= 0 && v >= bv0);
+    t.toggleAttribute("data-on", on);
+  });
+  const bv = $("#balVal"); if(bv) bv.textContent = tuneLabel();
+  const isl = $("#intSlider"); if(isl) syncNotch(isl, S.intensity);
+  const ir = $("#intRange"); if(ir && Number(ir.value)!==S.intensity) ir.value = S.intensity;
+  const iv = $("#intVal"); if(iv) iv.innerHTML = S.intensity+"<small>%</small>";
+  const rd = $("#balRead");
+  if(rd){
+    const bl = computeBlend();
+    if(bl){
+      const W = bl.layerW, lon = longevity(bl), sil = sillage(bl);
+      rd.innerHTML = `<b>الافتتاحية ${Math.round(W[0])}%</b> · القلب ${Math.round(W[1])}% · القاعدة ${Math.round(W[2])}% · الثبات ~${lon} ساعة · الفوحان ${sil}%`;
+    } else {
+      rd.textContent = "أضف مكوّنًا ثم حرّك المؤشر ليتغيّر التوازن فعليًا";
+    }
+  }
+}
+function setBalance(v){
+  const nv = Math.max(DIAL_CFG.min, Math.min(DIAL_CFG.max, Math.round(v/DIAL_CFG.step)*DIAL_CFG.step));
+  const changed = nv !== (S.balance||0);
+  S.balance = nv;
+  updateTuneUI();
+  if(changed){
+    scheduleBeaker();
+    if(S.result){
+      const bl = computeBlend();
+      if(bl){ S.result = bl; renderResultHTML(bl); }
+    }
+  }
+}
+function setIntensity(v){
+  v = Math.max(0, Math.min(100, Math.round(v)));
+  if(v === S.intensity) return;
+  S.intensity = v;
+  updateTuneUI();
+  if(S.result){
+    const bl = computeBlend();
+    if(bl){ S.result = bl; renderResultHTML(bl); }
+  }
+}
+function initDial(){
+  const dial = $("#balDial"), knob = $("#balKnob"), ticks = $("#balTicks");
+  if(!dial || !knob || dial._init) return;
+  dial._init = 1;
+  if(ticks && !ticks.children.length){
+    let s = "";
+    for(let v=DIAL_CFG.min; v<=DIAL_CFG.max; v+=DIAL_CFG.step) s += `<i style="--a:${dialAngle(v)}deg"></i>`;
+    ticks.innerHTML = s;
+  }
+  let drag = false, moved = false;
+  const angleOf = ev => {
+    const r = dial.getBoundingClientRect();
+    const dx = ev.clientX - (r.left + r.width/2);
+    const dy = ev.clientY - (r.top + r.height/2);
+    if(Math.hypot(dx,dy) < r.width*0.08) return null;
+    const a = Math.atan2(dx, -dy) * 180 / Math.PI;
+    if(Math.abs(a) > DIAL_CFG.sweep) return (S.balance<0 ? -DIAL_CFG.sweep : DIAL_CFG.sweep);
+    return a;
+  };
+  knob.addEventListener("pointerdown", ev=>{
+    drag = true; moved = false;
+    dial.setAttribute("data-dragging","");
+    try{ knob.setPointerCapture(ev.pointerId); }catch(e){}
+    ev.preventDefault();
+  });
+  knob.addEventListener("pointermove", ev=>{
+    if(!drag) return;
+    const a = angleOf(ev);
+    if(a === null) return;
+    moved = true;
+    setBalance(a / DIAL_CFG.sweep * DIAL_CFG.max);
+  });
+  const end = ()=>{ if(!drag) return; drag = false; dial.removeAttribute("data-dragging"); };
+  knob.addEventListener("pointerup", end);
+  knob.addEventListener("pointercancel", end);
+  knob.addEventListener("lostpointercapture", end);
+  knob.addEventListener("click", ev=>{ if(!moved) return; ev.preventDefault(); });
+  knob.addEventListener("keydown", ev=>{
+    const d = {ArrowUp:10, ArrowRight:10, ArrowDown:-10, ArrowLeft:-10, PageUp:20, PageDown:-20}[ev.key];
+    if(ev.key==="Home"){ ev.preventDefault(); setBalance(DIAL_CFG.min); return; }
+    if(ev.key==="End"){ ev.preventDefault(); setBalance(DIAL_CFG.max); return; }
+    if(!d) return;
+    ev.preventDefault();
+    setBalance((S.balance||0)+d);
+  });
+}
+/* ---------- Leaf Tabs ---------- */
+function moveLeaf(container){
+  const leaf = container && container.querySelector(".tabLeaf, .segLeaf");
+  if(!leaf) return;
+  const on = container.querySelector('[aria-selected="true"],[aria-pressed="true"]');
+  if(!on) return;
+  const c = container.getBoundingClientRect(), b = on.getBoundingClientRect();
+  const x = b.left - c.left - container.clientLeft;
+  const y = b.top - c.top - container.clientTop;
+  leaf.style.width = b.width+"px";
+  leaf.style.height = b.height+"px";
+  leaf.style.top = y+"px";
+  const prev = leaf._x;
+  leaf._x = x;
+  if(prev===undefined || Math.abs(prev-x)<1 || matchMedia("(prefers-reduced-motion:reduce)").matches){
+    leaf.style.transform = `translateX(${x}px)`;
+    return;
+  }
+  leaf.style.transform = `translateX(${x}px)`;
+  leaf.animate([
+    { transform:`translateX(${prev}px)`, filter:"brightness(1)", offset:0 },
+    { transform:`translateX(${(prev+x)/2}px) rotateY(${x>prev?-90:90}deg) scaleY(1.06)`, filter:"brightness(.72)", offset:.5 },
+    { transform:`translateX(${x}px) rotateY(0deg)`, filter:"brightness(1)", offset:1 }
+  ], {duration:470, easing:"cubic-bezier(.45,.05,.25,1)"});
+}
+/* ---------- Like Burst ---------- */
+function burstAt(el, on, kind){
+  if(!on || !el || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const r = el.getBoundingClientRect();
+  const box = document.createElement("div");
+  box.className = "burst"+(kind?" "+kind:"")+(el.classList && el.classList.contains("favBtn")?" fav":"");
+  box.style.left = (r.left+r.width/2)+"px";
+  box.style.top = (r.top+r.height/2)+"px";
+  box.innerHTML = '<span class="ring"></span>'+Array.from({length:8},(_,i)=>`<i style="--i:${i}"></i>`).join("");
+  document.body.appendChild(box);
+  const ring = box.querySelector(".ring");
+  if(ring) ring.animate([{scale:.4,opacity:.9},{scale:kind==="resBurst"?2.4:1.7,opacity:0}],
+    {duration:kind==="resBurst"?720:560, easing:"cubic-bezier(.2,.7,.3,1)"});
+  box.querySelectorAll("i").forEach((s,i)=>{
+    const a = i/8*Math.PI*2 + .2, dist = i%2 ? 34 : 42;
+    s.animate([{transform:"translate(0,0) scale(1)",opacity:1},
+               {transform:`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px) scale(.2)`,opacity:0}],
+      {duration:560, delay:40, easing:"cubic-bezier(.15,.75,.3,1)"});
+  });
+  setTimeout(()=>box.remove(), 1000);
+}
+const FAVS_KEY = "aroma_favs_v1";
+function favs(){ try{ return JSON.parse(localStorage.getItem(FAVS_KEY)||"[]"); }catch(e){ return []; } }
+function isFav(id){ return favs().indexOf(id) >= 0; }
+function updateFavBadge(){
+  const n = favs().length, b = $("#favBadge");
+  if(b){ b.hidden = !n; b.textContent = n; }
+}
+function toggleFav(id, btn){
+  const list = favs();
+  const i = list.indexOf(id);
+  const liked = i < 0;
+  if(liked) list.unshift(id); else list.splice(i,1);
+  try{ localStorage.setItem(FAVS_KEY, JSON.stringify(list)); }catch(e){ toast("تعذّر الحفظ على هذا الجهاز"); }
+  updateFavBadge();
+  $$('[data-fav="'+id+'"]').forEach(b=>b.setAttribute("aria-pressed", String(liked)));
+  if(btn){
+    if(liked){
+      btn.animate([{transform:"scale(1)"},{transform:"scale(.66)"},{transform:"scale(1.28)"},{transform:"scale(.96)"},{transform:"scale(1)"}],
+        {duration:520, easing:"ease-out"});
+      burstAt(btn, true);
+    } else {
+      btn.animate([{transform:"scale(1)"},{transform:"scale(.8)"},{transform:"scale(1)"}],{duration:240});
+    }
+  }
+  if(liked) toast("أُضيف إلى المفضلة");
+  return liked;
+}
+function renderFavs(){
+  const box = $("#favList");
+  if(!box) return;
+  const list = favs().map(id=>DATA.find(p=>p.id===id)).filter(Boolean);
+  if(!list.length){
+    box.innerHTML = `<div style="padding:26px 6px;text-align:center;color:rgba(222,214,194,.5);font-size:12.5px;line-height:1.9">لا عطور في المفضلة بعد.<br>اضغط القلب على أي بطاقة عطر.</div>`;
+    return;
+  }
+  box.innerHTML = list.map(p=>`
+    <div class="favRow" data-openf="${p.id}">
+      <img src="${imgOf(p.id)}" alt="">
+      <div class="fvTxt">
+        <div class="fvName">${esc(p.n)}</div>
+        <div class="fvMeta">${esc(p.bAr)} · ★ ${p.r.toFixed(2)}</div>
+      </div>
+      <button type="button" data-favoff="${p.id}" aria-label="إزالة ${esc(p.n)} من المفضلة">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.4 12 20 12 20z"/></svg>
+      </button>
+    </div>`).join("");
+}
+document.addEventListener("click", e=>{
+  const row = e.target.closest && e.target.closest("[data-openf]");
+  if(row && !e.target.closest("[data-favoff]")){
+    $("#favWrap").classList.remove("on");
+    openSheet(row.dataset.openf);
+  }
+});
+
 /* ================= boot ================= */
 function boot(){
   buildFacets();
@@ -2464,11 +3186,21 @@ function boot(){
   S.cat = "citrus"; renderLib();
   updateBadge();
   if(typeof bootDNA==="function") bootDNA();
+  const intTicks = $("#intSlider .nslTicks");
+  if(intTicks && !intTicks.children.length) intTicks.innerHTML = notchTicksHTML();
+  initDial();
+  updateTuneUI();
+  updateFavBadge();
+  $$(".tabs, .seg").forEach(moveLeaf);
+  const relayout = ()=>$$(".tabs, .seg").forEach(el=>{ const leaf=el.querySelector(".tabLeaf,.segLeaf"); if(leaf) leaf._x=undefined; moveLeaf(el); });
+  addEventListener("resize", relayout);
+  addEventListener("load", relayout);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(relayout).catch(()=>{});
+  setTimeout(relayout, 600);
 }
 boot();
 window.__AROMA__ = {DATA, MATS, S, computeBlend, classify, scentDesc, addPerfume, addMat, setMode, setView, showResult, applyFilters};
 
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
 </body>
 </html>
