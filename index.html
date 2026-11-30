@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
 <meta name="theme-color" content="#050506">
 <title>The ∞ Engineer — مختبر العطور</title>
 <meta name="description" content="مختبر عطور تفاعلي: كتالوج عطور موثق، تركيب من المكونات، دمج حتى 10 عطور، وبيكر كيميائي يحسب الهرم العطري الناتج.">
@@ -2466,5 +2469,6 @@ boot();
 window.__AROMA__ = {DATA, MATS, S, computeBlend, classify, scentDesc, addPerfume, addMat, setMode, setView, showResult, applyFilters};
 
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
 </body>
 </html>
