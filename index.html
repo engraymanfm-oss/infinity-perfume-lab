@@ -458,7 +458,8 @@ footer.foot .sep{margin-inline-start:auto}
 .beakerStage svg{width:min(100%,440px)}
 .bubble{animation:rise var(--dur,7s) linear infinite}
 .liquidAll{transform-origin:50% 78%;animation:sway 12s ease-in-out infinite}
-.reacting .liquidAll{animation:sway 2.4s ease-in-out infinite, shimmer .85s ease-in-out infinite}
+.reacting .liquidAll{animation:swayFast 2.1s ease-in-out infinite, shimmer .85s ease-in-out infinite}
+@keyframes swayFast{0%,100%{transform:translateX(-4.5px) rotate(-.4deg)}50%{transform:translateX(4.5px) rotate(.4deg)}}
 @keyframes sway{0%,100%{transform:translateX(-1.7px)}50%{transform:translateX(1.7px)}}
 .levelMark{transition:opacity .3s}
 
