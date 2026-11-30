@@ -1406,8 +1406,11 @@ function dnaRenderFormula(){
           <button class="step" type="button" data-dstep="1" data-di="${i}" tabindex="-1" aria-label="زيادة ${esc(f.name)}">+</button>
         </span>
       </div>
-      <input class="slider dnaRange" type="range" min="0" max="100" step="1" value="${DNA_STATE.pct[i]}" data-di="${i}"
-        style="--p:${DNA_STATE.pct[i]}%" aria-label="نسبة ${esc(f.name)}" aria-valuetext="${DNA_STATE.pct[i]}%">
+      <div class="nsl" style="--v:${DNA_STATE.pct[i]}">
+        <div class="nslTrack" aria-hidden="true"><span class="nslFill"></span><span class="nslTicks">${notchTicksHTML()}</span><span class="nslThumb"></span></div>
+        <input class="slider dnaRange" type="range" min="0" max="100" step="1" value="${DNA_STATE.pct[i]}" data-di="${i}"
+          aria-label="نسبة ${esc(f.name)}" aria-valuetext="${DNA_STATE.pct[i]}%">
+      </div>
     </div>`).join("");
   dnaRenderTags();
 }
@@ -1421,10 +1424,11 @@ function dnaSync(skip){
     const p = row.querySelector(".dnaFpct"); if(p) p.textContent = DNA_STATE.pct[i]+"%";
     const sl = row.querySelector(".dnaRange");
     if(sl){
-      sl.style.setProperty("--p", DNA_STATE.pct[i]+"%");
       sl.setAttribute("aria-valuetext", DNA_STATE.pct[i]+"%");
       if(i!==skip && Number(sl.value)!==DNA_STATE.pct[i]) sl.value = DNA_STATE.pct[i];
     }
+    const nsl = row.querySelector(".nsl");
+    if(nsl) syncNotch(nsl, DNA_STATE.pct[i]);
   });
   const st = $("#dnaSum"); if(st) st.textContent = total+"%";
 }
@@ -2697,7 +2701,7 @@ function setMode(m){
   const wrap = $("#dnaWrap"), grid = $("#labGrid");
   if(wrap) wrap.hidden = !dna;
   if(grid) grid.hidden = dna;
-  if(dna){ dnaRenderFormula(); dnaRenderPyr(); dnaSync(-1); return; }
+  if(dna){ dnaRenderFormula(); dnaRenderPyr(); dnaSync(-1); const sg=$("#modeSeg"); if(sg) moveLeaf(sg); return; }
   if(m==="mix") S.cat = "pall";
   else if(!CATS.some(c=>c[0]===S.cat)) S.cat = "citrus";
   renderLib(); renderFormula();
