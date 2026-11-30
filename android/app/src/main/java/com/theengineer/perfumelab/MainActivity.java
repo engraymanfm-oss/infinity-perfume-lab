@@ -9,6 +9,8 @@ import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.DecelerateInterpolator;
 import android.webkit.CookieManager;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -23,13 +25,16 @@ import android.widget.ProgressBar;
  * Infinity Perfume Lab — واجهة كاملة الشاشة حول مختبر العطور الحيّ.
  * الصفحة تُقدَّم من GitHub Pages وتُحدَّث من المستودع نفسه؛ هذا التطبيق يعرضها فقط،
  * ويفتح روابط الشراء الخارجية (أمازون السعودية، قولدن سنت، سيفورا) في متصفح الجوال،
- * ويعرض لوحة إعادة المحاولة عند انقطاع الاتصال.
+ * ويعرض لوحة إعادة المحاولة عند انقطاع الاتصال، ويحفظ شاشة إقلاع داكنة فوق الصفحة
+ * حتى أول رسم لها فلا يبدو التشغيل كأنه فتح متصفح.
  */
 public class MainActivity extends Activity {
 
     private static final String HOME = "https://engraymanfm-oss.github.io/infinity-perfume-lab/";
     private static final String SITE_HOST = "engraymanfm-oss.github.io";
-    private static final String UA_SUFFIX = " PerfumeLabApp/1.0";
+    private static final String UA_SUFFIX = " PerfumeLabApp/1.2";
+    /** لون الإقلاع الداكن: خلفية شاشة البداية وشريط الحالة. */
+    private static final String SPLASH_COLOR = "#030A18";
 
     /** روابط البطاقة تُبنى بـ target="_blank"؛ إزالة الخاصية تجعل النقر يصل إلى shouldOverrideUrlLoading. */
     private static final String EXTERNAL_JS =
@@ -41,6 +46,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private ProgressBar progress;
     private LinearLayout errorPanel;
+    private View splash;
+    private boolean firstPageShown = false;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -49,12 +56,13 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
 
         Window window = getWindow();
-        window.setStatusBarColor(Color.parseColor("#00224B"));
-        window.setNavigationBarColor(Color.parseColor("#050506"));
+        window.setStatusBarColor(Color.parseColor(SPLASH_COLOR));
+        window.setNavigationBarColor(Color.parseColor(SPLASH_COLOR));
 
         web = findViewById(R.id.web);
         progress = findViewById(R.id.progress);
         errorPanel = findViewById(R.id.errorPanel);
+        splash = findViewById(R.id.splash);
         Button retry = findViewById(R.id.retry);
 
         WebSettings s = web.getSettings();
@@ -90,12 +98,14 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 progress.setVisibility(View.GONE);
                 errorPanel.setVisibility(View.GONE);
+                hideSplash();
                 view.evaluateJavascript(EXTERNAL_JS, null);
             }
 
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) {
+                    hideSplash();
                     showError();
                 }
             }
@@ -117,6 +127,20 @@ public class MainActivity extends Activity {
         errorPanel.setVisibility(View.GONE);
         progress.setVisibility(View.VISIBLE);
         web.loadUrl(HOME);
+    }
+
+    /** شاشة البداية الأصلية تختفي مرة واحدة فقط، بعد أول رسم للصفحة، بتلاشٍ ناعم. */
+    private void hideSplash() {
+        if (splash == null || splash.getVisibility() != View.VISIBLE || firstPageShown) {
+            return;
+        }
+        firstPageShown = true;
+        AlphaAnimation fade = new AlphaAnimation(1f, 0f);
+        fade.setDuration(320);
+        fade.setInterpolator(new DecelerateInterpolator());
+        fade.setFillAfter(true);
+        splash.startAnimation(fade);
+        splash.setVisibility(View.GONE);
     }
 
     private void showError() {

@@ -62,4 +62,19 @@
             android:layout_marginTop="20dp"
             android:text="@string/retry" />
     </LinearLayout>
+
+    <!-- شاشة البداية الأصلية: تغطي وميض المتصفح الأبيض حتى أول رسم للصفحة -->
+    <FrameLayout
+        android:id="@+id/splash"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/splash_bg">
+
+        <ImageView
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/app_name"
+            android:src="@mipmap/ic_launcher" />
+    </FrameLayout>
 </FrameLayout>
