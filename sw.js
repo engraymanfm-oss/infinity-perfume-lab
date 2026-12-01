@@ -1,8 +1,8 @@
 /* Infinity Perfume Lab — Aroma Laboratory · Service Worker (network-first)
    كل طلب يمر على الشبكة أولًا فتصل التحديثات فورًا، ولا تُخدَّم نسخة قديمة
    أثناء الاتصال. الكاش احتياط للعمل دون اتصال فقط. */
-const CACHE = 'aroma-shell-v1';
-const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'aroma-shell-v2';
+const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png', './fonts/STCForward-Regular.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
 
     private static final String HOME = "https://engraymanfm-oss.github.io/infinity-perfume-lab/";
     private static final String SITE_HOST = "engraymanfm-oss.github.io";
-    private static final String UA_SUFFIX = " PerfumeLabApp/1.2";
+    private static final String UA_SUFFIX = " PerfumeLabApp/1.4";
     /** لون الإقلاع الداكن: خلفية شاشة البداية وشريط الحالة. */
     private static final String SPLASH_COLOR = "#030A18";
 
