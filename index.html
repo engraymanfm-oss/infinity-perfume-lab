@@ -1190,6 +1190,248 @@ header.top,.tabs,.seg,.ctrlCard,.fRow,.beakerStage,.actionBar,.dialWrap,.libTabs
 .brandBadge{border-radius:13px;object-fit:cover;background:#00224B}
 @media (prefers-reduced-motion: reduce){#ripplePad{display:none}}
 /* ===== V6 END ===== */
+
+/* ===== V7 · v1.6 — ست ميزات تفاعلية (تشابه · مقارنة · ترشّي · مزاج · مكوّن مكمّل · محاكي الجو) ===== */
+:root{ --cmpSky:#7FB2E5; --good:#9FE3B4; --warn:#E8B44A; }
+
+/* ---- زر المقارنة على بطاقة العطر ---- */
+.cmpMini{position:absolute;bottom:8px;inset-inline-end:8px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;z-index:4;backdrop-filter:blur(6px);
+  background:rgba(3,10,24,.6);border:1px solid rgba(240,225,196,.26);color:rgba(222,214,194,.72);
+  transition:color .22s,border-color .22s,background .22s}
+.cmpMini svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cmpMini:hover{color:var(--gold);border-color:rgba(240,225,196,.62)}
+.cmpMini[aria-pressed="true"]{color:#00224B;background:linear-gradient(180deg,#F6EBD3,#DDD0B4);border-color:transparent;
+  box-shadow:0 6px 16px rgba(240,225,196,.28)}
+
+/* ---- شريط المقارنة العائم ---- */
+.cmpTray{position:fixed;inset-inline:0;bottom:0;z-index:141;display:flex;justify-content:center;
+  padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.cmpTray[hidden]{display:none!important}
+.cmpTrayIn{pointer-events:auto;display:flex;align-items:center;gap:9px;width:100%;max-width:880px;
+  padding:9px 11px;border-radius:18px;border:1px solid rgba(240,225,196,.28);
+  background:linear-gradient(180deg,rgba(11,60,122,.94),rgba(3,10,24,.97));
+  box-shadow:0 24px 60px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  animation:cmpIn .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes cmpIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cmpSlots{display:flex;gap:7px;flex:1;min-width:0}
+.cmpSlot{display:flex;align-items:center;gap:7px;flex:1;min-width:0;padding:5px 8px;border-radius:12px;
+  border:1px dashed rgba(240,225,196,.26);background:rgba(0,34,75,.4);
+  color:rgba(222,214,194,.55);font-size:11px;text-align:start}
+.cmpSlot.on{border-style:solid;border-color:rgba(240,225,196,.38);background:rgba(11,60,122,.55)}
+.cmpSlot img{width:24px;height:30px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.cmpSlot .sN{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sand);font-size:11px;line-height:1.3}
+.cmpSlot .sB{display:block;font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmpSlot .sTxt{min-width:0;flex:1}
+.cmpSlot .sX{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  color:rgba(222,214,194,.6);font-size:12px;line-height:1;background:rgba(5,5,6,.4);border:1px solid rgba(240,225,196,.16)}
+.cmpSlot .sX:hover{color:#F0A98E;border-color:rgba(240,169,142,.5)}
+#btnCmpGo{padding:10px 16px;font-size:12px;flex:0 0 auto}
+#btnCmpClose{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  color:rgba(222,214,194,.6);border:1px solid rgba(240,225,196,.16);font-size:14px;line-height:1}
+#btnCmpClose:hover{color:var(--gold);border-color:rgba(240,225,196,.5)}
+body.cmpOpenObs{padding-bottom:86px}
+
+/* ---- نافذة المقارنة ---- */
+.modal.cmpModal{width:min(1000px,100%);max-height:90vh;overflow:auto;padding:20px 20px 22px}
+.cmpHead{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.cmpHead h3{margin:0;font-size:15px;letter-spacing:.06em;color:var(--gold);font-weight:700}
+.cmpHead .cmpSub{font-size:10.5px;color:rgba(222,214,194,.5);margin-inline-start:auto}
+.cmpX{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:rgba(222,214,194,.7);
+  border:1px solid rgba(240,225,196,.2);flex:0 0 auto}
+.cmpX:hover{color:var(--gold);border-color:rgba(240,225,196,.55)}
+.cmpGrid{display:grid;grid-template-columns:1fr 96px 1fr;gap:12px;align-items:start}
+.cmpSide{border:1px solid rgba(240,225,196,.16);border-radius:16px;padding:12px;
+  background:linear-gradient(170deg,rgba(11,60,122,.32),rgba(3,10,24,.5))}
+.cmpSideTop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cmpSideTop img{width:56px;height:70px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+.cmpSideTop b{display:block;font-family:var(--serif);font-size:16px;font-weight:500;color:#fff;line-height:1.25}
+.cmpSideTop span{display:block;font-size:10px;letter-spacing:.1em;color:var(--gold-dim);margin-top:3px;text-transform:uppercase}
+.cmpMem{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:10.5px;color:rgba(222,214,194,.66);margin:8px 0 10px}
+.cmpMem b{color:var(--sand);font-weight:600}
+.cmpSearchWrap{position:relative;margin-bottom:8px}
+.cmpSearch{width:100%;padding:8px 11px;border-radius:10px;border:1px solid rgba(240,225,196,.2);
+  background:rgba(5,5,6,.45);color:var(--txt);font-size:11.5px;outline:none}
+.cmpSearch:focus{border-color:rgba(240,225,196,.55)}
+.cmpSuggest{display:grid;gap:4px;margin-bottom:8px;max-height:190px;overflow:auto}
+.cmpSuggest[hidden]{display:none!important}
+.cmpSuggest button{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:9px;text-align:start;
+  border:1px solid rgba(240,225,196,.1);background:rgba(0,34,75,.3);font-size:11px;color:var(--sand)}
+.cmpSuggest button:hover{border-color:rgba(240,225,196,.45);background:rgba(11,60,122,.5)}
+.cmpSuggest img{width:18px;height:24px;object-fit:contain;flex:0 0 auto}
+.cmpAccords{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.cmpAccords .accord{font-size:9.5px;padding:3px 8px}
+.cmpSide .wearGrid{grid-template-columns:repeat(3,1fr);gap:7px;padding-top:4px}
+.cmpSide .wearItem{font-size:9.5px}
+.cmpMid{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:36px;text-align:center}
+.cmpVs{font-size:11px;color:rgba(222,214,194,.5);letter-spacing:.08em}
+.cmpScore{font-size:26px;font-weight:800;color:var(--gold);line-height:1;direction:ltr;unicode-bidi:isolate}
+.cmpScore small{font-size:11px;font-weight:400;color:rgba(222,214,194,.55)}
+.cmpMeter{width:100%;height:5px;border-radius:3px;background:rgba(240,225,196,.14);overflow:hidden}
+.cmpMeter i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7FB2E5,#F0E1C4)}
+.cmpShareCap{font-size:9px;color:rgba(222,214,194,.45);line-height:1.6}
+.cmpBlock{border:1px solid rgba(240,225,196,.14);border-radius:14px;padding:11px 12px;margin-top:12px;
+  background:rgba(0,34,75,.2)}
+.cmpBlock h4{margin:0 0 8px;font-size:10.5px;letter-spacing:.16em;color:var(--gold);font-weight:700;display:flex;gap:7px;align-items:center}
+.cmpBlock h4 b{font-size:10px;color:var(--sand);letter-spacing:0;font-weight:600}
+.cmpLayer{display:grid;grid-template-columns:66px 1fr;gap:8px 10px;padding:8px 0;border-top:1px dotted rgba(240,225,196,.12)}
+.cmpLayer:first-of-type{border-top:0;padding-top:0}
+.cmpLayerLab{font-size:10.5px;color:var(--gold-dim);display:flex;align-items:center;gap:5px}
+.cmpLayerLab i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.cmpPair{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1}
+.cmpWho{display:inline-flex;align-items:center;gap:4px;font-size:9px;padding:1px 6px;border-radius:999px;
+  border:1px solid rgba(127,178,229,.35);color:#CFE2F5;margin-inline-end:5px;background:rgba(56,117,176,.2)}
+.cmpWho.b{border-color:rgba(240,225,196,.4);color:var(--gold);background:rgba(240,225,196,.09)}
+.cmpPair .noteChips{gap:5px}
+.cmpPair .notec{font-size:10.5px;padding:4px 8px;border-radius:7px}
+.notec.is-shared{border-color:rgba(240,225,196,.6);background:rgba(240,225,196,.14);color:#FBF1D9;font-weight:600}
+.cmpPair .cmpMuted{font-size:10.5px;color:rgba(222,214,194,.4)}
+.cmpVerdict{margin:12px 0 0;font-size:12.5px;line-height:1.95;color:rgba(237,230,214,.84);
+  border:1px solid rgba(127,178,229,.22);border-radius:12px;padding:10px 12px;background:rgba(11,60,122,.22)}
+.cmpVerdict b{color:var(--gold);font-weight:700}
+.cmpEmpty{padding:26px 10px;text-align:center;font-size:12px;line-height:1.95;color:rgba(222,214,194,.55)}
+
+/* ---- اعرض عطور تشبهه (داخل بطاقة العطر) ---- */
+.sheetExtra{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 2px}
+.sheetExtra .xbtn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;
+  border:1px solid rgba(240,225,196,.28);color:var(--sand);font-size:12px;background:rgba(240,225,196,.03);transition:.2s}
+.sheetExtra .xbtn:hover{border-color:var(--gold);color:var(--gold);background:rgba(240,225,196,.07)}
+.sheetExtra .xbtn[aria-pressed="true"]{background:linear-gradient(180deg,#F6EBD3,#DDD0B4);color:#00224B;border-color:transparent;font-weight:700}
+.dupeBox{margin-top:6px}
+.dupeBox:empty{display:none}
+.dupeHead{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.dupeHead span{font-size:10px;letter-spacing:0;color:rgba(222,214,194,.45);font-weight:400;margin-inline-start:auto}
+.dupeRow{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;width:100%;
+  padding:9px 10px;border-radius:12px;border:1px solid rgba(240,225,196,.1);background:rgba(0,34,75,.22);
+  text-align:start;margin-bottom:7px;transition:.2s}
+.dupeRow:hover{border-color:rgba(240,225,196,.4);background:rgba(11,60,122,.4);transform:translateX(-2px)}
+.dupeRow img{width:40px;height:50px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.dupeRow .dName{display:block;font-size:12.5px;color:var(--txt);line-height:1.3}
+.dupeRow .dBrand{display:block;font-size:9.5px;letter-spacing:.1em;color:var(--gold-dim);text-transform:uppercase;margin-top:2px}
+.dupeRow .dShared{display:block;font-size:10px;color:rgba(222,214,194,.5);margin-top:4px}
+.dupeRow .dPct{font-size:16px;font-weight:800;color:var(--gold);direction:ltr;unicode-bidi:isolate;text-align:center;line-height:1}
+.dupeRow .dPct small{display:block;font-size:8.5px;font-weight:400;color:rgba(222,214,194,.45);margin-top:3px;letter-spacing:.05em}
+.dupeNote{font-size:10px;color:rgba(222,214,194,.42);line-height:1.7;margin:2px 0 0}
+
+/* ---- وش أرش فوق عطري ---- */
+.modal.layerModal{width:min(820px,100%);max-height:90vh;overflow:auto}
+.layerIntro{font-size:12px;line-height:1.85;color:rgba(222,214,194,.62);margin:0 0 12px}
+.layerPick{position:relative;margin-bottom:10px}
+.layerPick input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(240,225,196,.24);
+  background:rgba(5,5,6,.5);color:var(--txt);font-size:12.5px;outline:none}
+.layerPick input:focus{border-color:rgba(240,225,196,.6);box-shadow:0 0 0 4px rgba(240,225,196,.06)}
+.layerBase{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;margin-bottom:12px;
+  border:1px solid rgba(127,178,229,.3);background:linear-gradient(160deg,rgba(11,60,122,.4),rgba(3,10,24,.55))}
+.layerBase img{width:46px;height:58px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.layerBase b{display:block;font-family:var(--serif);font-size:15px;font-weight:500;color:#fff}
+.layerBase span{display:block;font-size:10px;color:var(--gold-dim);letter-spacing:.1em;margin-top:2px;text-transform:uppercase}
+.layerBase em{display:block;font-style:normal;font-size:10.5px;color:rgba(222,214,194,.55);margin-top:4px}
+.layerBase .layerChg{margin-inline-start:auto;font-size:11px;color:var(--gold);border-bottom:1px solid rgba(240,225,196,.35);padding-bottom:1px;flex:0 0 auto}
+.layerRecs{display:grid;gap:9px}
+.layerCard{display:grid;grid-template-columns:52px 1fr auto;gap:11px;align-items:center;
+  padding:10px 11px;border-radius:14px;border:1px solid rgba(240,225,196,.12);
+  background:linear-gradient(170deg,rgba(11,60,122,.26),rgba(3,10,24,.42))}
+.layerCard img{width:48px;height:60px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.layerCard .lName{display:block;font-size:13px;color:var(--txt);line-height:1.3}
+.layerCard .lBrand{display:block;font-size:9.5px;color:var(--gold-dim);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.layerCard .lWhy{display:block;font-size:10.5px;line-height:1.7;color:rgba(222,214,194,.62);margin-top:5px}
+.layerCard .lTags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.layerCard .lTags .tag{font-size:9px;padding:2px 7px}
+.layerCard .lPct{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:54px}
+.layerCard .lPct b{font-size:17px;font-weight:800;color:var(--gold);direction:ltr;unicode-bidi:isolate;line-height:1}
+.layerCard .lPct small{font-size:8.5px;color:rgba(222,214,194,.45)}
+.layerCard .lActs{display:flex;flex-direction:column;gap:5px;align-items:center}
+.layerCard .lActs button{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  border:1px solid rgba(240,225,196,.18);color:rgba(222,214,194,.7)}
+.layerCard .lActs button:hover{color:var(--gold);border-color:rgba(240,225,196,.55)}
+.layerCard .lActs button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.layerEmpty{padding:20px 10px;text-align:center;font-size:11.5px;line-height:1.9;color:rgba(222,214,194,.5)}
+
+/* ---- فاجئني بخلطة (داخل تركيبة الخلطة) ---- */
+.moodBox{margin:12px 14px 0;padding:12px;border-radius:16px;
+  border:1px solid rgba(127,178,229,.22);background:linear-gradient(165deg,rgba(11,60,122,.3),rgba(3,10,24,.5))}
+.moodHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.moodHead b{font-size:11px;letter-spacing:.04em;color:var(--gold);font-weight:700}
+.moodHead span{font-size:9px;color:rgba(222,214,194,.42)}
+.moodChips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.moodChip{padding:5px 9px;border-radius:999px;font-size:10px;border:1px solid rgba(240,225,196,.18);
+  color:rgba(222,214,194,.7);transition:.2s;white-space:nowrap}
+.moodChip:hover{border-color:rgba(240,225,196,.5);color:var(--gold)}
+.moodChip[aria-pressed="true"]{background:linear-gradient(180deg,#F6EBD3,#DDD0B4);color:#00224B;border-color:transparent;font-weight:700}
+#btnMood{width:100%;padding:10px 14px;font-size:12.5px}
+.moodNote{display:none}
+
+/* ---- المكوّن المكمّل ---- */
+.sugBox{margin:10px 14px 0;padding:11px 12px;border-radius:16px;border:1px dashed rgba(240,225,196,.24);
+  background:linear-gradient(165deg,rgba(0,34,75,.4),rgba(3,10,24,.4))}
+.sugBox[hidden]{display:none!important}
+.sugHead{display:flex;align-items:center;gap:7px;margin-bottom:8px;font-size:10.5px;color:var(--gold);font-weight:700}
+.sugHead span{font-size:9px;font-weight:400;color:rgba(222,214,194,.42);margin-inline-start:auto}
+.sugList{display:grid;gap:6px}
+.sugChip{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:11px;width:100%;text-align:start;
+  border:1px solid rgba(240,225,196,.14);background:rgba(11,60,122,.25);transition:.2s}
+.sugChip:hover{border-color:rgba(240,225,196,.5);background:rgba(11,60,122,.5);transform:translateX(-2px)}
+.sugChip .sugDot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 8px currentColor}
+.sugChip .sugName{font-size:11.5px;color:var(--txt);flex:0 0 auto}
+.sugChip .sugWhy{font-size:9.5px;color:rgba(222,214,194,.5);margin-inline-start:auto;text-align:end;line-height:1.4}
+.sugChip .sugAdd{flex:0 0 auto;font-size:14px;color:var(--gold);line-height:1}
+
+/* ---- محاكي الجو والمناسبة ---- */
+.envCard{background:linear-gradient(170deg,rgba(56,117,176,.26),rgba(3,10,24,.5))}
+.envChips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.envChip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;font-size:11.5px;
+  border:1px solid rgba(240,225,196,.16);background:rgba(0,34,75,.3);color:rgba(222,214,194,.75);transition:.22s}
+.envChip i{font-style:normal;font-size:13px;line-height:1}
+.envChip em{font-style:normal;font-size:9px;color:rgba(222,214,194,.45);direction:ltr;unicode-bidi:isolate}
+.envChip b{font-size:9.5px;font-weight:700;color:var(--gold);padding:1px 5px;border-radius:999px;
+  background:rgba(240,225,196,.12);direction:ltr;unicode-bidi:isolate}
+.envChip:hover{border-color:rgba(240,225,196,.45)}
+.envChip[aria-pressed="true"]{background:linear-gradient(180deg,#F6EBD3,#DDD0B4);color:#00224B;border-color:transparent;font-weight:700}
+.envChip[aria-pressed="true"] b{color:#00224B;background:rgba(0,34,75,.14)}
+.envChip[aria-pressed="true"] em{color:rgba(0,34,75,.55)}
+.envBody{border:1px solid rgba(127,178,229,.2);border-radius:14px;padding:12px;background:rgba(3,10,24,.34)}
+.envStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.envStat{border:1px solid rgba(240,225,196,.1);border-radius:11px;padding:8px 9px;background:rgba(0,34,75,.28)}
+.envStat span{display:block;font-size:9.5px;color:rgba(222,214,194,.55)}
+.envStat b{display:block;font-size:15px;font-weight:800;color:var(--gold);margin-top:3px;direction:ltr;unicode-bidi:isolate}
+.envStat b small{font-size:9px;font-weight:400;color:rgba(222,214,194,.5);margin-inline-start:3px}
+.envStat .envBar{height:4px;border-radius:2px;background:rgba(240,225,196,.13);margin-top:6px;overflow:hidden}
+.envStat .envBar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#7FB2E5,#F0E1C4)}
+.envTip{display:flex;gap:8px;font-size:11.5px;line-height:1.85;color:rgba(237,230,214,.88);
+  border-radius:11px;padding:9px 11px;border:1px solid rgba(159,227,180,.28);background:rgba(28,80,52,.22)}
+.envTip.warn{border-color:rgba(232,180,74,.38);background:rgba(90,62,12,.24)}
+.envTip.bad{border-color:rgba(240,169,142,.4);background:rgba(84,26,18,.26)}
+.envTip i{font-style:normal;flex:0 0 auto;line-height:1.5}
+.envFoot{font-size:9.5px;color:rgba(222,214,194,.38);margin:9px 0 0;line-height:1.7}
+
+@media (max-width:760px){
+  .cmpGrid{grid-template-columns:1fr;gap:10px}
+  .cmpMid{flex-direction:row;justify-content:center;gap:10px;padding-top:0;flex-wrap:wrap}
+  .cmpMid .cmpMeter{width:120px}
+  .cmpSide .wearGrid{grid-template-columns:repeat(3,1fr)}
+  .modal.cmpModal{padding:16px 14px 18px}
+  .cmpPair{grid-template-columns:1fr;gap:6px}
+  .layerCard{grid-template-columns:44px 1fr;gap:9px}
+  .layerCard .lPct{grid-column:2;flex-direction:row;justify-content:flex-end;gap:5px}
+  .layerCard .lActs{grid-column:2;flex-direction:row;justify-content:flex-end}
+  .layerCard img{width:42px;height:52px}
+  .cmpTrayIn{flex-wrap:wrap}
+  .cmpSlots{width:100%;flex:1 1 100%}
+  #btnCmpGo{flex:1}
+  .envStats{grid-template-columns:1fr 1fr}
+  .cmpSide .wearGrid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:430px){
+  .cmpSlot{padding:4px 6px}
+  .cmpSlot img{width:20px;height:26px}
+  .envChip{padding:7px 9px;font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cmpTrayIn{animation:none}
+}
+/* ===== V7 END ===== */
+
 </style>
 </head>
 <body>
@@ -1356,6 +1598,10 @@ header.top,.tabs,.seg,.ctrlCard,.fRow,.beakerStage,.actionBar,.dialWrap,.libTabs
       <button role="tab" id="tabLab" aria-selected="false" data-view="lab">اصنع عطرك</button>
     </div>
     <div class="tools">
+      <button class="icobtn" id="btnCmp" title="قارن عطرين" aria-label="مقارنة العطور">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M7 6h10M5 6l-2 5a3 3 0 0 0 6 0L7 6M17 6l-2 5a3 3 0 0 0 6 0l-2-5"/><path d="M8 21h8"/></svg>
+        <span class="badgeCount" id="cmpBadge" hidden>0</span>
+      </button>
       <button class="icobtn" id="btnFavs" title="المفضلة" aria-label="المفضلة">
         <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.4 12 20 12 20z"/></svg>
         <span class="badgeCount" id="favBadge" hidden>0</span>
@@ -1481,6 +1727,15 @@ header.top,.tabs,.seg,.ctrlCard,.fRow,.beakerStage,.actionBar,.dialWrap,.libTabs
             <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg> مسح البيكر
           </button>
         </div>
+        <div class="moodBox">
+          <div class="moodHead"><b>🎲 فاجئني بخلطة</b><span id="moodNote"></span></div>
+          <div class="moodChips" id="moodChips"></div>
+          <button class="btn primary" id="btnMood" type="button">
+            <svg viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4L17 7h4"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>
+            فاجئني بخلطة
+          </button>
+        </div>
+        <div class="sugBox" id="sugBox" hidden></div>
       </div>
 
       <!-- beaker -->
@@ -1641,6 +1896,48 @@ header.top,.tabs,.seg,.ctrlCard,.fRow,.beakerStage,.actionBar,.dialWrap,.libTabs
       <button class="btn primary" id="saveConfirm" type="button">احفظ</button>
       <button class="btn ghost" data-close="saveWrap" type="button">إلغاء</button>
     </div>
+  </div>
+</div>
+
+<!-- v1.6 · شريط المقارنة العائم -->
+<div class="cmpTray" id="cmpTray" hidden>
+  <div class="cmpTrayIn">
+    <div class="cmpSlots" id="cmpSlots"></div>
+    <button class="btn primary" id="btnCmpGo" type="button" disabled>
+      <svg viewBox="0 0 24 24"><path d="M12 3v18M7 6h10M5 6l-2 5a3 3 0 0 0 6 0L7 6M17 6l-2 5a3 3 0 0 0 6 0l-2-5"/><path d="M8 21h8"/></svg>
+      قارن الآن
+    </button>
+    <button id="btnCmpClose" type="button" aria-label="إلغاء المقارنة">✕</button>
+  </div>
+</div>
+
+<!-- v1.6 · نافذة المقارنة -->
+<div class="modalWrap" id="cmpWrap" role="dialog" aria-modal="true" aria-label="مقارنة عطرين">
+  <div class="modal cmpModal">
+    <div class="cmpHead">
+      <h3>⚖️ قارن عطرين</h3>
+      <span class="cmpSub">نفس الهرم · نفس الملاحظات · جنبًا إلى جنب</span>
+      <button class="cmpX" type="button" data-close="cmpWrap" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="cmpBody"></div>
+  </div>
+</div>
+
+<!-- v1.6 · وش أرش فوق عطري -->
+<div class="modalWrap" id="layerWrap" role="dialog" aria-modal="true" aria-label="وش أرش فوق عطري">
+  <div class="modal layerModal">
+    <div class="cmpHead">
+      <h3>✨ وش أرش فوق عطري؟</h3>
+      <span class="cmpSub">توافق الطبقات لا مجرد التشابه</span>
+      <button class="cmpX" type="button" data-close="layerWrap" aria-label="إغلاق">✕</button>
+    </div>
+    <p class="layerIntro">اختر العطر الذي تملكه، ونقترح خمسة عطور تُرشّ فوقه: تُكمل طبقاته الناقصة أو تناغم عائلته دون أن تُلغيه.</p>
+    <div class="layerPick" id="layerPickRow">
+      <input id="layerSearch" type="search" autocomplete="off" placeholder="اكتب اسم عطرك أو علامته…" aria-label="ابحث عن عطرك">
+      <div class="cmpSuggest" id="layerList" style="margin-top:8px"></div>
+    </div>
+    <div class="layerBase" id="layerBase" hidden></div>
+    <div class="layerRecs" id="layerRecs"></div>
   </div>
 </div>
 
@@ -2076,6 +2373,9 @@ function renderGrid(){
         <button class="favBtn" data-fav="${p.id}" aria-pressed="${isFav(p.id)}" aria-label="أضف ${esc(p.n)} إلى المفضلة" title="المفضلة">
           <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.4 12 20 12 20z"/></svg>
         </button>
+        <button class="cmpMini" data-cmp="${p.id}" aria-pressed="false" title="أضف للمقارنة" aria-label="أضف ${esc(p.n)} إلى المقارنة">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M7 6h10M5 6l-2 5a3 3 0 0 0 6 0L7 6M17 6l-2 5a3 3 0 0 0 6 0l-2-5"/><path d="M8 21h8"/></svg>
+        </button>
       </div>
       <div class="cardBody">
         <div class="cardBrand">${esc(p.bAr)}</div>
@@ -2140,6 +2440,12 @@ function openSheet(id){
         </button>
         <button class="btn ghost" data-close-sheet>إغلاق</button>
       </div>
+      <div class="sheetExtra">
+        <button class="xbtn" type="button" data-dupe="${p.id}">🔍 اعرض عطور تشبهه</button>
+        <button class="xbtn" type="button" data-cmp="${p.id}" aria-pressed="false">⚖️ قارن عطرين</button>
+        <button class="xbtn" type="button" data-layer="${p.id}">✨ وش أرش فوق عطري؟</button>
+      </div>
+      <div class="dupeBox" id="dupeBox" aria-live="polite"></div>
       <div class="sheetSrc">المصدر: Fragrantica · بيانات النوتات والتقييم</div>
     </div>`;
   $("#sheetWrap").classList.add("on");
@@ -2906,6 +3212,8 @@ function resultHTML(bl){
           <div class="recipe"><span class="rcpCap">التركيبة</span>${recipe}</div>
         </section>
 
+        <section class="resCard wide envCard" id="envCard"></section>
+
         <section class="resCard wide macCard">
           <div class="macHead">
             <span class="macIco"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/><path d="M17 3v3M15.5 4.5h3"/></svg></span>
@@ -2946,6 +3254,7 @@ function renderResultHTML(bl){
   box.innerHTML = resultHTML(bl);
   box.classList.add("on");
   $("#beakerPanel").classList.add("hasResult");
+  if(window.AROMA_EXT && window.AROMA_EXT.afterResult) window.AROMA_EXT.afterResult(bl);
 }
 function showResult(){
   if(!S.items.length){ toast("أضف مكوّنًا أو عطرًا أولًا"); return; }
@@ -3128,7 +3437,7 @@ document.addEventListener("click",e=>{
     applyFilters(); return;
   }
   const card=t.closest(".card");
-  if(card && !t.closest("[data-add]")){ openSheet(card.dataset.id); return; }
+  if(card && !t.closest("[data-add]") && !t.closest("[data-cmp]")){ openSheet(card.dataset.id); return; }
   const addBtn=t.closest("[data-add]");
   if(addBtn){ addPerfume(addBtn.dataset.add); return; }
   const mat=t.closest("[data-mat]");
@@ -3629,6 +3938,810 @@ function boot(){
 }
 boot();
 window.__AROMA__ = {DATA, MATS, S, computeBlend, classify, scentDesc, addPerfume, addMat, setMode, setView, showResult, applyFilters};
+
+</script>
+
+<script>
+/* ===== v1.6 · ست ميزات تفاعلية: تشابه · مقارنة · ترشّي · مزاج · مكوّن مكمّل · محاكي الجو ===== */
+(function(){
+"use strict";
+const AROMA = window.__AROMA__;
+if(!AROMA || !AROMA.DATA || !AROMA.DATA.length) return;
+const DATA = AROMA.DATA;
+const S = AROMA.S;
+
+const $id = id => document.getElementById(id);
+const LAYER_AR = ["الافتتاحية","القلب","القاعدة"];
+const pOf = id => DATA.find(p=>String(p.id)===String(id));
+
+/* ---------- فهارس النوتات والعائلات ---------- */
+const NOTE_DF = new Map();
+DATA.forEach(p=>{
+  const seen = new Set();
+  p.nt.forEach(n=>{
+    const k = norm(n[0]);
+    if(!seen.has(k)){ seen.add(k); NOTE_DF.set(k,(NOTE_DF.get(k)||0)+1); }
+  });
+});
+const NTOT = DATA.length;
+const idfOf = k => Math.log((NTOT+1)/((NOTE_DF.get(k)||1)+0.5));
+const WL = [1, 1.18, 1.32];
+
+const NOTE_LABEL = new Map();
+const PROF = new Map();
+DATA.forEach(p=>{
+  const w = new Map(), acc = new Set(), ft = new Set(), notes = new Set();
+  p.nt.forEach(n=>{
+    const k = norm(n[0]);
+    notes.add(k);
+    if(!NOTE_LABEL.has(k)) NOTE_LABEL.set(k, n[0]);
+    const v = WL[n[1]] * idfOf(k);
+    if(!(w.get(k) >= v)) w.set(k, v);
+  });
+  (p.ac||[]).forEach(a=>acc.add(norm(a)));
+  (p.ft||[]).forEach(a=>ft.add(norm(a)));
+  const fam = {}, lay = [0,0,0];
+  p.nt.forEach(n=>{ fam[n[2]] = (fam[n[2]]||0)+1; lay[n[1]]++; });
+  const totN = p.nt.length || 1, totL = lay.reduce((a,b)=>a+b,0) || 1;
+  const famShare = {};
+  Object.keys(fam).forEach(k=>{ famShare[+k] = fam[k]/totN; });
+  let dom = 14, best = 0;
+  Object.keys(famShare).forEach(k=>{ if(famShare[k] > best){ best = famShare[k]; dom = +k; } });
+  PROF.set(String(p.id), { w, acc, ft, notes, famShare, dom, layer: lay.map(x=>x/totL) });
+});
+const profOf = p => PROF.get(String(p.id));
+
+function jacard(a,b){
+  if(!a.size || !b.size) return 0;
+  let inter = 0;
+  a.forEach(x=>{ if(b.has(x)) inter++; });
+  return inter/(a.size + b.size - inter);
+}
+function famLabel(i){
+  const name = FAM[i] || "متنوع";
+  return FAMLABEL[name] || name;
+}
+function accLabel(p, normed){
+  const found = (p.ac||[]).find(a=>norm(a) === normed);
+  return found || normed;
+}
+
+/* ---------- التشابه ---------- */
+function similarity(a, b){
+  const A = profOf(a), B = profOf(b);
+  if(!A || !B) return {raw:0, pct:35, shared:[]};
+  let inter = 0, union = 0;
+  A.w.forEach((wa,k)=>{
+    const wb = B.w.get(k) || 0;
+    inter += Math.min(wa, wb);
+    union += Math.max(wa, wb);
+  });
+  B.w.forEach((wb,k)=>{ if(!A.w.has(k)) union += wb; });
+  const ns = union ? inter/union : 0;
+  const acc = jacard(A.acc, B.acc);
+  const ft = jacard(A.ft, B.ft);
+  const g = a.g === b.g ? 1 : ((a.g === "unisex" || b.g === "unisex") ? 0.6 : 0);
+  const raw = 0.58*ns + 0.24*acc + 0.12*ft + 0.06*g;
+  const shared = [];
+  A.w.forEach((wa,k)=>{ if(B.w.has(k)) shared.push(k); });
+  return { raw, ns, acc, ft, shared, pct: Math.round(35 + 65*Math.min(1, raw/0.62)) };
+}
+function dupesFor(p, k){
+  const out = [];
+  for(let i=0;i<DATA.length;i++){
+    const q = DATA[i];
+    if(String(q.id) === String(p.id)) continue;
+    out.push({ p:q, s: similarity(p,q) });
+  }
+  out.sort((x,y)=>y.s.raw - x.s.raw);
+  return out.slice(0, k);
+}
+function sharedTxt(sim, p){
+  if(sim.shared.length){
+    const names = sim.shared.map(k=>NOTE_LABEL.get(k) || k).slice(0,3);
+    return "مشترك: " + names.join(" · ") + (sim.shared.length>3 ? " +"+(sim.shared.length-3) : "");
+  }
+  return "عائلات متقاربة: " + famLabel(profOf(p).dom);
+}
+
+/* ---------- التقاء العائلات للترشّي ---------- */
+const PAIR = {
+  "5-8":1.0, "2-5":0.95, "5-6":0.9, "5-7":0.9, "5-13":0.85, "0-5":0.85, "5-11":0.85, "5-12":0.8,
+  "6-8":0.9, "2-6":0.8, "6-7":0.8, "0-6":0.7,
+  "3-8":0.85, "3-7":0.8, "2-3":0.75, "3-4":0.7,
+  "0-7":0.9, "0-2":0.8, "0-10":0.8, "0-9":0.8, "0-4":0.75, "0-1":0.7,
+  "2-7":0.85, "2-4":0.7, "1-2":0.75, "2-13":0.8, "2-9":0.8,
+  "4-8":0.8, "4-10":0.8, "4-12":0.75, "4-13":0.7,
+  "7-11":0.8, "5-12":0.8, "7-13":0.85, "7-8":0.8, "1-3":0.7, "3-9":0.7, "3-8":0.85
+};
+function pairAff(f1, f2){
+  if(f1 === f2) return 0.35;
+  const k = Math.min(f1,f2) + "-" + Math.max(f1,f2);
+  return PAIR[k] === undefined ? 0.45 : PAIR[k];
+}
+
+/* ---------- حالة المقارنة ---------- */
+const CMP_KEY = "aroma_cmp_v1";
+let cmpIds = [];
+try{
+  const raw = JSON.parse(localStorage.getItem(CMP_KEY) || "[]");
+  if(Array.isArray(raw)) cmpIds = raw.filter(id=>pOf(id)).slice(0,2).map(String);
+}catch(e){ cmpIds = []; }
+function saveCmp(){ try{ localStorage.setItem(CMP_KEY, JSON.stringify(cmpIds)); }catch(e){} }
+
+function paintCmp(){
+  document.querySelectorAll("[data-cmp]").forEach(el=>{
+    el.setAttribute("aria-pressed", String(cmpIds.indexOf(String(el.dataset.cmp)) >= 0));
+  });
+  const b = $id("cmpBadge");
+  if(b){ b.hidden = !cmpIds.length; b.textContent = cmpIds.length; }
+}
+function toggleCmp(id){
+  id = String(id);
+  const i = cmpIds.indexOf(id);
+  if(i >= 0) cmpIds.splice(i,1);
+  else {
+    cmpIds.push(id);
+    if(cmpIds.length > 2) cmpIds.shift();
+  }
+  saveCmp(); paintCmp(); renderTray();
+  const cw = $id("cmpWrap");
+  if(cw && cw.classList.contains("on")) renderCompare();
+  toast(i>=0 ? "أُزيل من المقارنة" : (cmpIds.length===2 ? "جاهز — اضغط «قارن الآن»" : "أُضيف للمقارنة، اختر عطرًا ثانيًا"));
+}
+function renderTray(){
+  const tray = $id("cmpTray"), slots = $id("cmpSlots"), go = $id("btnCmpGo");
+  if(!tray || !slots) return;
+  tray.hidden = !cmpIds.length;
+  document.body.classList.toggle("cmpOpenObs", !!cmpIds.length);
+  slots.innerHTML = [0,1].map(i=>{
+    const p = cmpIds[i] ? pOf(cmpIds[i]) : null;
+    if(!p) return `<div class="cmpSlot"><span class="sTxt">${i===0?"اختر العطر الأول…":"اختر العطر الثاني…"}</span></div>`;
+    return `<div class="cmpSlot on">
+      <img src="${imgOf(p.id)}" alt="">
+      <span class="sTxt"><span class="sN">${esc(p.n)}</span><span class="sB">${esc(p.bAr||p.b)}</span></span>
+      <button class="sX" type="button" data-cmpdel="${p.id}" aria-label="إزالة ${esc(p.n)}">✕</button>
+    </div>`;
+  }).join("");
+  if(go) go.disabled = cmpIds.length < 2;
+}
+function openCompare(){
+  renderCompare();
+  $id("cmpWrap").classList.add("on");
+}
+
+/* ---------- نافذة المقارنة ---------- */
+function cmpSideHTML(p, side){
+  const pr = profOf(p);
+  const wear = (typeof wearBars === "function") ? `<div class="wearGrid">${wearBars(p)}</div>` : "";
+  return `<div class="cmpSide" data-side="${side}">
+    <div class="cmpSideTop">
+      <img src="${imgOf(p.id)}" alt="${esc(p.n)}">
+      <div style="min-width:0">
+        <b>${esc(p.n)}</b>
+        <span>${esc(p.bAr||p.b)}</span>
+      </div>
+    </div>
+    <div class="cmpSearchWrap">
+      <input class="cmpSearch" data-side="${side}" type="search" autocomplete="off" placeholder="غيّر العطر…" aria-label="تغيير العطر ${side==="a"?"الأول":"الثاني"}">
+    </div>
+    <div class="cmpSuggest" data-list="${side}" hidden></div>
+    <div class="cmpMem">
+      <span><bdi dir="ltr">★ <b>${p.r.toFixed(2)}</b></bdi></span>
+      <span>${p.y || "—"}</span>
+      <span>${esc(p.f || "عطر")}</span>
+      <span>${fmt(p.v)} تقييم</span>
+    </div>
+    <div class="cmpAccords">${(p.ac||[]).slice(0,5).map(a=>`<span class="accord">${esc(a)}</span>`).join("")}</div>
+    ${wear}
+  </div>`;
+}
+function layerRow(label, aChips, bChips){
+  return `<div class="cmpLayer">
+    <div class="cmpLayerLab"><i></i>${label}</div>
+    <div class="cmpPair">
+      <div>${aChips}</div>
+      <div>${bChips}</div>
+    </div>
+  </div>`;
+}
+function cmpChips(p, layer, sharedSet){
+  const notes = layerNotes(p, layer);
+  if(!notes.length) return `<span class="cmpMuted">—</span>`;
+  return `<div class="noteChips">${notes.map(n=>{
+    const is = sharedSet.has(norm(n));
+    return `<span class="notec${is?" is-shared":""}">${esc(n)}</span>`;
+  }).join("")}</div>`;
+}
+function verdict(a, b, sim){
+  const pa = profOf(a), pb = profOf(b);
+  const fa = famLabel(pa.dom), fb = famLabel(pb.dom);
+  const out = [];
+  const aBase = pa.layer[2], bBase = pb.layer[2], aTop = pa.layer[0], bTop = pb.layer[0];
+  out.push(`<b>${esc(a.n)}</b> ${esc(fa)} · <b>${esc(b.n)}</b> ${esc(fb)}.`);
+  if(sim.pct >= 78){
+    out.push(`تشابههما <b>${sim.pct}%</b>: يتقاطعان في ${sim.shared.length} نوتة، ويقومان بالدور نفسه تقريبًا — اقتناء أحدهما يكفي إلا إذا أردت فرقًا في ${aBase>bBase? "ثقل القاعدة" : "انتعاش الافتتاحية"}.`);
+  }else if(fa === fb){
+    out.push(`من العائلة نفسها (<b>${esc(fa)}</b>) لكن بتشابه <b>${sim.pct}%</b> فقط، أي أن كلًّا منهما يعطي تفسيرًا مختلفًا للعائلة.`);
+  }else{
+    out.push(`عائلتان مختلفتان (<b>${esc(fa)}</b> و<b>${esc(fb)}</b>) وتشابه <b>${sim.pct}%</b> — لا يغطّي أحدهما الآخر.`);
+  }
+  out.push(`${esc(a.n)} ${aBase>bBase? "قاعدته أثقل" : "قاعدته أخف"} و${aTop>bTop? "افتتاحيته أكثر انتعاشًا" : "افتتاحيته أهدأ"}، و${esc(b.n)} ${bBase>aBase? "أعمق في القاعدة":"أرشق في البداية"}.`);
+  if(Math.abs(a.r - b.r) >= 0.25){
+    const win = a.r > b.r ? a : b, lose = a.r > b.r ? b : a;
+    out.push(`التقييم يميل إلى <b>${esc(win.n)}</b> (${win.r.toFixed(2)} مقابل ${lose.r.toFixed(2)}).`);
+  }
+  return out.join(" ");
+}
+function renderCompare(){
+  const body = $id("cmpBody");
+  if(!body) return;
+  if(cmpIds.length < 2){
+    body.innerHTML = `<div class="cmpEmpty">اختر عطرين من الكتالوج بزر ⚖️ على البطاقة،<br>ثم اضغط «قارن الآن» من الشريط السفلي.</div>`;
+    return;
+  }
+  const a = pOf(cmpIds[0]), b = pOf(cmpIds[1]);
+  const sim = similarity(a, b);
+  const shared = new Set(sim.shared);
+  const uniqA = [], uniqB = [];
+  profOf(a).w.forEach((v,k)=>{ if(!profOf(b).w.has(k)) uniqA.push(k); });
+  profOf(b).w.forEach((v,k)=>{ if(!profOf(a).w.has(k)) uniqB.push(k); });
+  const label = k => NOTE_LABEL.get(k) || k;
+  const uniqHTML = (arr) => arr.slice(0,12).map(k=>`<span class="notec">${esc(label(k))}</span>`).join("") || `<span class="cmpMuted">لا شيء</span>`;
+  body.innerHTML = `
+    <div class="cmpGrid">
+      ${cmpSideHTML(a, "a")}
+      <div class="cmpMid">
+        <span class="cmpVs">⚖️ نسبة التشابه</span>
+        <span class="cmpScore">${sim.pct}<small>%</small></span>
+        <div class="cmpMeter"><i style="width:${sim.pct}%"></i></div>
+        <span class="cmpShareCap">${sim.shared.length} نوتة مشتركة</span>
+      </div>
+      ${cmpSideHTML(b, "b")}
+    </div>
+    <div class="cmpBlock">
+      <h4>النوتات المشتركة <b>${sim.shared.length}</b></h4>
+      <div class="noteChips">${sim.shared.map(k=>`<span class="notec is-shared">${esc(label(k))}</span>`).join("") || `<span class="cmpMuted">لا نوتات مشتركة</span>`}</div>
+    </div>
+    <div class="cmpBlock">
+      <h4>الهرم العطري جنبًا إلى جنب</h4>
+      ${[0,1,2].map(L=>layerRow(LAYER_AR[L], cmpChips(a,L,shared), cmpChips(b,L,shared))).join("")}
+    </div>
+    <div class="cmpBlock">
+      <h4>ما ينفرد به كل عطر</h4>
+      <div class="cmpPair">
+        <div><span class="cmpWho">${esc(a.n)}</span><div class="noteChips" style="margin-top:6px">${uniqHTML(uniqA)}</div></div>
+        <div><span class="cmpWho b">${esc(b.n)}</span><div class="noteChips" style="margin-top:6px">${uniqHTML(uniqB)}</div></div>
+      </div>
+    </div>
+    <p class="cmpVerdict">${verdict(a,b,sim)}</p>`;
+}
+function cmpPickList(side, q){
+  const box = document.querySelector(`.cmpSuggest[data-list="${side}"]`);
+  if(!box) return;
+  const nq = norm(q||"");
+  if(!nq){ box.hidden = true; box.innerHTML = ""; return; }
+  const list = DATA.filter(p=>norm([p.n,p.b,p.bAr].join(" ")).includes(nq))
+    .sort((x,y)=>(y.r||0)-(x.r||0)).slice(0,6);
+  if(!list.length){ box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = list.map(p=>`<button type="button" data-cmpick="${p.id}" data-side="${side}">
+    <img src="${imgOf(p.id)}" alt="">
+    <span style="min-width:0"><b style="font-weight:500">${esc(p.n)}</b><br><span style="font-size:9px;color:rgba(222,214,194,.5)">${esc(p.bAr||p.b)}</span></span>
+  </button>`).join("");
+}
+function cmpSetSide(side, id){
+  const i = side === "a" ? 0 : 1, j = 1 - i;
+  if(cmpIds[j] === String(id)){
+    const tmp = cmpIds[i]; cmpIds[i] = String(id); cmpIds[j] = tmp;
+  }else{
+    cmpIds[i] = String(id);
+  }
+  cmpIds = cmpIds.filter(Boolean).slice(0,2);
+  saveCmp(); paintCmp(); renderTray(); renderCompare();
+}
+
+/* ---------- اعرض عطور تشبهه ---------- */
+function renderDupes(id){
+  const p = pOf(id); if(!p) return;
+  const box = $id("dupeBox"); if(!box) return;
+  if(box.dataset.for === String(id) && box.innerHTML){
+    box.innerHTML = ""; box.dataset.for = "";
+    return;
+  }
+  const list = dupesFor(p, 5);
+  box.dataset.for = String(id);
+  box.innerHTML = `<div class="dupeHead">أقرب 5 عطور لـ ${esc(p.n)}<span>محسوبة من النوتات والعائلات</span></div>` +
+    list.map(({p:q,s})=>`<button class="dupeRow" type="button" data-dupeopen="${q.id}">
+      <img src="${imgOf(q.id)}" alt="" loading="lazy">
+      <span style="min-width:0">
+        <span class="dName">${esc(q.n)}</span>
+        <span class="dBrand">${esc(q.bAr||q.b)}</span>
+        <span class="dShared">${esc(sharedTxt(s,p))}</span>
+      </span>
+      <span class="dPct">${s.pct}%<small>تشابه</small></span>
+    </button>`).join("") +
+    `<p class="dupeNote">النسبة تقديرية من تقاطع النوتات (بالطبقة والندرة) والعائلات والأكوردات، وليست حكمًا على الجودة.</p>`;
+  setTimeout(()=>{ try{ box.scrollIntoView({behavior:"smooth", block:"nearest"}); }catch(e){} }, 60);
+}
+
+/* ---------- وش أرش فوق عطري ---------- */
+let layerBaseId = null;
+function layerRecs(base, k){
+  const pa = profOf(base);
+  const out = [];
+  DATA.forEach(q=>{
+    if(String(q.id) === String(base.id)) return;
+    const pb = profOf(q);
+    const jac = jacard(pa.notes, pb.notes);
+    if(jac >= 0.5) return;
+    const pair = (()=>{
+      let sum = 0;
+      Object.keys(pa.famShare).forEach(fa=>{
+        Object.keys(pb.famShare).forEach(fb=>{
+          sum += pa.famShare[fa] * pb.famShare[fb] * pairAff(+fa, +fb);
+        });
+      });
+      return sum;
+    })();
+    let comp = 0;
+    if(pa.layer[0] < 0.24 && pb.layer[0] > 0.30) comp += 1;
+    if(pa.layer[2] > 0.45 && pb.layer[2] < 0.30) comp += 0.7;
+    if(pb.layer[2] > 0.60 && pa.layer[2] > 0.45) comp -= 0.4;
+    comp = Math.max(0, Math.min(1.3, comp));
+    const sharedAcc = [];
+    pa.acc.forEach(x=>{ if(pb.acc.has(x)) sharedAcc.push(x); });
+    const sa = sharedAcc.length / Math.max(1, Math.min(pa.acc.size, pb.acc.size));
+    const qual = Math.max(0, Math.min(1, ((q.r||0) - 3.4)/1.2));
+    const score = 0.34*pair + 0.22*(comp/1.3) + 0.26*sa + 0.10*qual + 0.08*(1 - Math.min(1, jac/0.5));
+    out.push({ q, score, comp, jac, sharedAcc });
+  });
+  out.sort((x,y)=>y.score - x.score);
+  const res = [], brands = {}, fams = {};
+  for(let i=0;i<out.length && res.length<k;i++){
+    const o = out[i], b = o.q;
+    if((brands[b.b]||0) >= 1) continue;
+    if((fams[profOf(b).dom]||0) >= 2) continue;
+    brands[b.b] = (brands[b.b]||0) + 1;
+    fams[profOf(b).dom] = (fams[profOf(b).dom]||0) + 1;
+    res.push(o);
+  }
+  return res;
+}
+function layerWhy(base, q, ev){
+  const pa = profOf(base), pb = profOf(q);
+  const parts = [];
+  if(pb.layer[0] > pa.layer[0] + 0.06 && pb.layer[0] > 0.26)
+    parts.push(`يفتح بطبقة ${famLabel(pb.dom)} فوق ${famLabel(pa.dom)}`);
+  if(pa.layer[2] > 0.42 && pb.layer[2] < 0.30)
+    parts.push("قاعدته أخف فلا تُثقل قاعدة عطرك");
+  if(ev.sharedAcc.length)
+    parts.push(`يتشاركان ${accLabel(base, ev.sharedAcc[0])} فيتماسكان بلا تصادم`);
+  if(!parts.length)
+    parts.push(`ثنائية ${famLabel(pa.dom)} و${famLabel(pb.dom)} تمنح العطر عمقًا جديدًا`);
+  return parts.slice(0,2).join(" · ");
+}
+function renderLayer(){
+  const base = layerBaseId ? pOf(layerBaseId) : null;
+  const baseBox = $id("layerBase"), recs = $id("layerRecs"), pick = $id("layerPickRow");
+  if(!base){
+    if(pick) pick.hidden = false;
+    if(baseBox){ baseBox.hidden = true; baseBox.innerHTML = `<div class="layerEmpty">اكتب اسم العطر الذي تملكه في الأعلى لتبدأ.</div>`; }
+    if(recs) recs.innerHTML = "";
+    return;
+  }
+  if(pick) pick.hidden = false;
+  const pa = profOf(base);
+  if(baseBox) baseBox.hidden = false;
+  if(baseBox) baseBox.innerHTML = `
+    <img src="${imgOf(base.id)}" alt="">
+    <div style="min-width:0">
+      <b>${esc(base.n)}</b>
+      <span>${esc(base.bAr||base.b)}</span>
+      <em>${famLabel(pa.dom)} · قاعدة ${Math.round(pa.layer[2]*100)}% من نوتاته · ★ ${base.r.toFixed(2)}</em>
+    </div>
+    <button class="layerChg" type="button" data-layerreset="1">تغيير</button>`;
+  const list = layerRecs(base, 5);
+  if(recs) recs.innerHTML = `
+    <div class="dupeHead" style="margin:2px 0 8px">أفضل 5 عطور تُرشّ فوقه<span>الأقرب توافقًا لا الأكثر شبها</span></div>` +
+    list.map(({q,score,sharedAcc})=>{
+      const pct = Math.round(55 + 45*Math.min(1, score/0.85));
+      return `<div class="layerCard">
+        <img src="${imgOf(q.id)}" alt="" loading="lazy">
+        <div style="min-width:0">
+          <b class="lName">${esc(q.n)}</b>
+          <span class="lBrand">${esc(q.bAr||q.b)}</span>
+          <span class="lWhy">${esc(layerWhy(base,q,{sharedAcc}))}</span>
+          <span class="lTags">
+            <span class="tag">${famLabel(profOf(q).dom)}</span>
+            ${profOf(q).layer[0] > pa.layer[0] + 0.06 ? '<span class="tag">+افتتاحية</span>' : ""}
+            ${sharedAcc.length ? '<span class="tag">أكورد مشترك</span>' : ""}
+          </span>
+        </div>
+        <div class="lPct">
+          <b>${pct}%</b>
+          <small>توافق</small>
+          <div class="lActs">
+            <button type="button" data-layeradd="${q.id}" title="أضف العطرين إلى البيكر" aria-label="أضف ${esc(q.n)} مع ${esc(base.n)} إلى البيكر">
+              <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5.5L5.2 17A3 3 0 0 0 7.8 21h8.4a3 3 0 0 0 2.6-4L14 8.5V3"/><path d="M7.5 15h9"/></svg>
+            </button>
+            <button type="button" data-cmp="${q.id}" title="أضف للمقارنة" aria-label="أضف ${esc(q.n)} للمقارنة">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M7 6h10M5 6l-2 5a3 3 0 0 0 6 0L7 6M17 6l-2 5a3 3 0 0 0 6 0l-2-5"/><path d="M8 21h8"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>`;
+    }).join("") +
+    `<p class="dupeNote">التوافق يُحسب من تكامل الطبقات (افتتاحية خفيفة فوق قاعدة ثقيلة)، والتقاء العائلات المعروفة، والأكوردات المشتركة.</p>`;
+  paintCmp();
+}
+function layerPickList(q){
+  const box = $id("layerList"); if(!box) return;
+  const nq = norm(q||"");
+  const list = DATA.filter(p=>!nq || norm([p.n,p.b,p.bAr].join(" ")).includes(nq))
+    .sort((x,y)=>(y.r||0)-(x.r||0)).slice(0,6);
+  box.hidden = false;
+  box.innerHTML = list.map(p=>`<button type="button" data-layerbase="${p.id}">
+    <img src="${imgOf(p.id)}" alt="">
+    <span style="min-width:0"><b style="font-weight:500">${esc(p.n)}</b><br><span style="font-size:9px;color:rgba(222,214,194,.5)">${esc(p.bAr||p.b)} · ★ ${p.r.toFixed(2)}</span></span>
+  </button>`).join("");
+}
+function openLayer(id){
+  layerBaseId = id ? String(id) : (cmpIds[0] || null);
+  const s = $id("layerSearch");
+  if(s) s.value = "";
+  const box = $id("layerList");
+  if(box){ box.hidden = !layerBaseId; box.innerHTML = ""; }
+  renderLayer();
+  if(!layerBaseId){ layerPickList(""); }
+  $id("layerWrap").classList.add("on");
+}
+function layerAddBoth(baseId, otherId){
+  const a = pOf(baseId), b = pOf(otherId);
+  if(!a || !b) return;
+  S.items = [
+    { key:"p:"+a.id, kind:"p", id:a.id, name:a.n, pct:50 },
+    { key:"p:"+b.id, kind:"p", id:b.id, name:b.n, pct:50 }
+  ];
+  S.result = null; S.editing = null;
+  hideResult();
+  setMode("mix");
+  setView("lab");
+  refresh();
+  $id("layerWrap").classList.remove("on");
+  toast("العطران في البيكر — اعرض النتيجة لترى الرائحة الناتجة");
+}
+
+/* ---------- فاجئني بخلطة ---------- */
+const MOODS = [
+  { id:"morning", label:"صباحي منعش", ico:"☀️", want:[40,28,32],
+    pool:{ 0:["bergamot","lemon","mandarin","mint","grapefruit"], 1:["orangeblossom","lavender","jasmine","magnolia"], 2:["musk","cedar","ambergris","vetiver"] } },
+  { id:"summer", label:"صيفي بارد", ico:"🧊", want:[38,27,35],
+    pool:{ 0:["lime","grapefruit","marine","mint","bergamot"], 1:["magnolia","orangeblossom","jasmine","petitgrain"], 2:["musk","vetiver","ambergris","cedar"] } },
+  { id:"evening", label:"سهرة فخمة", ico:"🌙", want:[26,30,44],
+    pool:{ 0:["saffron","pinkpepper","bergamot"], 1:["rose","jasmine","ylang","iris"], 2:["oudhindi","leather","ambergris","patchouli","vanilla"] } },
+  { id:"oud", label:"عودي دافئ", ico:"🔥", want:[24,26,50],
+    pool:{ 0:["cardamom","cinnamon","saffron"], 1:["rose","patchouli","jasmine"], 2:["oudcambodi","oudhindi","benzoin","ambergris","sandal"] } },
+  { id:"romance", label:"رومانسي حلو", ico:"💗", want:[30,36,34],
+    pool:{ 0:["pinkpepper","mandarin","bergamot"], 1:["rose","jasmine","orangeblossom","honey"], 2:["vanilla","tonka","musk","sandal"] } },
+  { id:"office", label:"مكتبي نظيف", ico:"💼", want:[34,32,34],
+    pool:{ 0:["bergamot","petitgrain","pinkpepper","lemon"], 1:["lavender","iris","sage","violet"], 2:["musk","cedar","vetiver","cashmeran"] } }
+];
+let moodSel = MOODS[0].id;
+function paintMood(){
+  const box = $id("moodChips"); if(!box) return;
+  box.innerHTML = MOODS.map(m=>`<button class="moodChip" type="button" data-mood="${m.id}" aria-pressed="${m.id===moodSel}">${m.ico} ${m.label}</button>`).join("");
+  const note = $id("moodNote");
+  const m = MOODS.find(x=>x.id===moodSel) || MOODS[0];
+  if(note) note.textContent = `الطبقات: افتتاحية ${m.want[0]}% · قلب ${m.want[1]}% · قاعدة ${m.want[2]}%`;
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function buildMood(){
+  const m = MOODS.find(x=>x.id===moodSel) || MOODS[0];
+  const items = [];
+  [0,1,2].forEach(L=>{
+    const pool = shuffle((m.pool[L]||[]).filter(id=>MATS.some(x=>x.id===id))).slice(0,2);
+    const first = Math.round(m.want[L]*0.58);
+    const parts = [first, m.want[L]-first];
+    pool.forEach((id,i)=>{
+      const mat = MATS.find(x=>x.id===id);
+      if(!mat) return;
+      items.push({ key:"m:"+id, kind:"m", id, name:mat.n, pct:parts[i] });
+    });
+  });
+  if(!items.length){ toast("تعذّر بناء الخلطة"); return; }
+  S.items = items;
+  S.result = null; S.editing = null;
+  hideResult();
+  if(S.mode !== "ing") setMode("ing");
+  setView("lab");
+  refresh();
+  toast(`خلطة ${m.label} جاهزة — عدّل النسب كما تحب`);
+  setTimeout(()=>{
+    const st = $id("beakerStage");
+    if(st){ try{ st.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){} }
+  }, 120);
+}
+
+/* ---------- اقتراح المكوّن المكمّل ---------- */
+function suggestNotes(){
+  const items = (S.items||[]).filter(it=>it.pct>0);
+  if(!items.length) return [];
+  const used = new Set(), famw = {}, layerW = [0,0,0];
+  items.forEach(it=>{
+    if(it.kind === "m") used.add(it.id);
+    const notes = itemNotes(it);
+    if(!notes.length) return;
+    const per = [0,0,0];
+    notes.forEach(n=>per[n[1]]++);
+    notes.forEach(n=>{
+      const w = it.pct/(per[n[1]]||1);
+      famw[n[2]] = (famw[n[2]]||0) + w;
+      layerW[n[1]] += w;
+    });
+  });
+  const domKeys = Object.keys(famw).sort((a,b)=>famw[b]-famw[a]);
+  const dom = domKeys.length ? +domKeys[0] : 14;
+  const target = layerW.indexOf(Math.min.apply(null, layerW));
+  const cands = MATS.filter(m=>!used.has(m.id)).map(m=>{
+    let sc = pairAff(dom, m.fam);
+    if(m.layer === target) sc += 0.55;
+    if(m.fam === dom) sc -= 0.08;
+    return { m, sc };
+  }).sort((a,b)=>b.sc - a.sc);
+  const out = [], fams = {};
+  for(let i=0;i<cands.length && out.length<3;i++){
+    const m = cands[i].m;
+    if((fams[m.fam]||0) >= 2) continue;
+    fams[m.fam] = (fams[m.fam]||0) + 1;
+    out.push(m);
+  }
+  return out.map(m=>{
+    let why;
+    if(m.layer === target && m.fam === dom) why = `+${LAYER_AR[m.layer]} من عائلة ${FAM[m.fam]||""}`;
+    else if(m.layer === target) why = `يكمل ${LAYER_AR[m.layer]} الناقصة`;
+    else why = `يناغم ${famLabel(dom)}`;
+    return { m, why };
+  });
+}
+function renderSuggest(){
+  const box = $id("sugBox");
+  if(!box) return;
+  const list = suggestNotes();
+  if(!list.length){ box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = `<div class="sugHead">✨ المكوّن المكمّل<span>اضغط لإضافته</span></div>
+    <div class="sugList">${list.map(({m,why})=>`
+      <button class="sugChip" type="button" data-sug="${m.id}">
+        <span class="sugDot" style="background:${m.col};color:${m.col}"></span>
+        <span class="sugName">${esc(m.n)}</span>
+        <span class="sugWhy">${esc(why)}</span>
+        <span class="sugAdd">＋</span>
+      </button>`).join("")}</div>`;
+}
+function addMatSmart(id){
+  const m = MATS.find(x=>x.id===id);
+  if(!m) return;
+  if(S.items.some(it=>it.kind==="m" && it.id===id)){ toast("هذا المكوّن موجود في البيكر"); return; }
+  if(S.items.length >= 12){ toast("الحد الأقصى 12 مكوّنًا"); return; }
+  if(!S.items.length){
+    S.items.push({ key:"m:"+id, kind:"m", id, name:m.n, pct:100 });
+  }else{
+    const add = 15;
+    const old = S.items.reduce((a,b)=>a+b.pct,0) || 1;
+    const scale = (100-add)/old;
+    S.items.forEach(it=>{ it.pct = Math.max(1, Math.round(it.pct*scale)); });
+    S.items.push({ key:"m:"+id, kind:"m", id, name:m.n, pct:add });
+    const sum = S.items.reduce((a,b)=>a+b.pct,0);
+    const last = S.items[S.items.length-1];
+    last.pct = Math.max(1, Math.min(100, last.pct + (100-sum)));
+  }
+  S.result = null; hideResult();
+  if(S.mode !== "ing") setMode("ing");
+  if(S.view !== "lab") setView("lab");
+  refresh();
+  toast("أُضيف " + m.n);
+}
+
+/* ---------- محاكي الجو والمناسبة ---------- */
+const ENVS = [
+  { id:"heat",   ico:"🌡️", label:"حر الرياض",     temp:"42°", lonAdj:0.78, silAdj:1.18 },
+  { id:"office", ico:"💼", label:"مكتب مكيّف",    temp:"22°", lonAdj:0.92, silAdj:0.82 },
+  { id:"night",  ico:"🌙", label:"سهرة ومناسبة",  temp:"",    lonAdj:1.12, silAdj:1.08 },
+  { id:"winter", ico:"❄️", label:"شتاء بارد",     temp:"8°",  lonAdj:1.20, silAdj:0.88 }
+];
+let envSel = null;
+function envMetrics(bl, env){
+  const g = {};
+  bl.fams.forEach(x=>{ g[x.f] = x.share; });
+  const W = bl.layerW, lon = longevity(bl), sil = sillage(bl);
+  const heavy = (g[5]||0) + (g[6]||0) + (g[7]||0) + (g[11]||0) + 0.6*(g[8]||0);
+  const fresh = (g[0]||0) + (g[1]||0) + (g[10]||0) + (g[9]||0);
+  const spice = (g[3]||0);
+  let suit;
+  if(env.id === "heat"){
+    suit = 92 - heavy*115 - Math.max(0, lon-8)*5 - Math.max(0, sil-70)*1.1 + fresh*42;
+  }else if(env.id === "office"){
+    suit = 90 - Math.max(0, sil-58)*1.7 - heavy*42 + (fresh>0.3?7:0) + (W[0]>25?5:0);
+  }else if(env.id === "night"){
+    suit = 52 + heavy*62 + (W[2]-40)*0.55 + (sil>=55?9:0) - (fresh>0.62?16:0);
+  }else{
+    suit = 50 + (W[2]-30)*0.75 + heavy*74 + spice*18 - (fresh>0.6?18:0);
+  }
+  suit = Math.max(6, Math.min(98, Math.round(suit)));
+  return {
+    suit,
+    lon: Math.round(lon*env.lonAdj*10)/10,
+    sil: Math.max(10, Math.min(99, Math.round(sil*env.silAdj))),
+    heavy, fresh, W, base: W[2], top: W[0],
+    lonRaw: lon, silRaw: sil
+  };
+}
+function envTip(env, m){
+  if(env.id === "heat"){
+    if(m.heavy > 0.30)
+      return ["bad", "قاعدتك ثقيلة على حر 42°: العود والجلود والعنبر تخنق في الحرارة وتصير رائحة صمغية. خفّض القاعدة تحت 30% وزِد الحمضيات أو النوتات المائية."];
+    if(m.sil > 74)
+      return ["warn", "الفوحان أعلى من المناسب لحرارة الظهيرة: رشّة واحدة على الملابس تكفي، وتجنّب الرقبة تحت الشمس."];
+    if(m.fresh > 0.42)
+      return ["ok", "مناسب للحر: افتتاحية منعشة وقاعدة خفيفة، والثبات يقلّ قليلًا لكن الحضور يبقى نظيفًا."];
+    return ["ok", "مقبول في الحر، لكن يزول أسرع — جدّد رشّة بعد 4 ساعات."];
+  }
+  if(env.id === "office"){
+    if(m.silRaw > 70)
+      return ["warn", "في المكتب المكيّف الفوحان يزعج الجالسين قريبًا: رشّة واحدة على الصدر أو خلف الأذن، وابتعد عن الرشّ قبل الاجتماع."];
+    if(m.heavy > 0.34)
+      return ["warn", "القاعدة الثقيلة تُشعر مكتبًا مغلقًا بالخنقة؛ خفّف العود/الجلد واترك الافتتاحية تتصدّر."];
+    if(m.fresh > 0.3)
+      return ["ok", "نظيف ومتزن للمكتب: الفوحان هادئ والرائحة لا تطغى على أحد."];
+    return ["ok", "مناسب للمكتب، والفوحان متزن داخل المكيّف."];
+  }
+  if(env.id === "night"){
+    if(m.lonRaw < 7)
+      return ["warn", "للسهرة الثبات قصير: ارفع القاعدة (عود، عنبر، فانيلا) أو زِد شدة العطر حتى يصمد آخر الليل."];
+    if(m.heavy > 0.25)
+      return ["ok", "تركيبة سهرة بامتياز: قاعدة عميقة وفوحان يصل قبل حضورك — لا تبالغ، رشّتان تكفيان."];
+    if(m.fresh > 0.62)
+      return ["warn", "خفيف جدًا على سهرة: الافتتاحية المنعشة تطير في أول ساعة، أضف قلبًا أو قاعدة دافئة."];
+    return ["ok", "متوازن لسهرة: حضور واضح دون ثقل، ويستمر عبر الساعات الأولى."];
+  }
+  if(m.base < 40)
+    return ["warn", "في شتاء بارد القاعدة الخفيفة تتلاشى سريعًا؛ أضف خشب الصندل أو العنبر أو الفانيلا ليمسك العطر بالجلد."];
+  if(m.heavy > 0.28)
+    return ["ok", "قاعدة دافئة تناسب الشتاء: تفتح بهدوء ثم تنمو مع حرارة الجسم وتبقى على الملابس."];
+  return ["ok", "مناسب للشتاء، والدفء يمنح النوتات الراتنجية حضورًا أوضح."];
+}
+function envHTML(bl){
+  const evals = ENVS.map(e=>({ e, m: envMetrics(bl, e) }));
+  const best = evals.slice().sort((a,b)=>b.m.suit - a.m.suit)[0];
+  const selId = envSel || best.e.id;
+  const sel = evals.find(x=>x.e.id === selId) || evals[0];
+  const tip = envTip(sel.e, sel.m);
+  const tipCls = tip[0] === "bad" ? " bad" : (tip[0] === "warn" ? " warn" : "");
+  return `
+    <h4><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4L7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="3.4"/></svg> محاكي الجو والمناسبة</h4>
+    <div class="envChips">${evals.map(({e,m})=>`
+      <button class="envChip" type="button" data-env="${e.id}" aria-pressed="${e.id===selId}">
+        <i>${e.ico}</i>${e.label}${e.temp?` <em>${e.temp}</em>`:""} <b>${m.suit}%</b>
+      </button>`).join("")}</div>
+    <div class="envBody">
+      <div class="envStats">
+        <div class="envStat"><span>الملاءمة</span><b>${sel.m.suit}%</b><div class="envBar"><i style="width:${sel.m.suit}%"></i></div></div>
+        <div class="envStat"><span>الثبات المتوقع</span><b>${sel.m.lon}<small>ساعة</small></b><div class="envBar"><i style="width:${Math.min(100, sel.m.lon/14*100)}%"></i></div></div>
+        <div class="envStat"><span>الفوحان المتوقع</span><b>${sel.m.sil}%</b><div class="envBar"><i style="width:${sel.m.sil}%"></i></div></div>
+      </div>
+      <div class="envTip${tipCls}"><i>${tip[0]==="bad"?"⚠️":tip[0]==="warn"?"💡":"✅"}</i><span>${esc(tip[1])}</span></div>
+    </div>
+    <p class="envFoot">الثبات والفوحان تقديران يتغيّران بالحرارة والرطوبة ونوع الجلد — قارِن بين الجوّين لترى الفرق في التركيبة نفسها.</p>`;
+}
+function afterResult(bl){
+  const card = $id("envCard");
+  if(!card || !bl) return;
+  card.innerHTML = envHTML(bl);
+}
+window.AROMA_EXT = { afterResult };
+
+/* ---------- ربط الأحداث ---------- */
+function syncModeUI(){
+  const box = document.querySelector(".moodBox");
+  if(box) box.style.display = (S.mode === "mix") ? "none" : "";
+}
+function wire(){
+  const go = $id("btnCmpGo");
+  if(go) go.addEventListener("click", openCompare);
+  const cl = $id("btnCmpClose");
+  if(cl) cl.addEventListener("click", ()=>{ cmpIds = []; saveCmp(); paintCmp(); renderTray(); });
+  const bc = $id("btnCmp");
+  if(bc) bc.addEventListener("click", ()=>{ if(!cmpIds.length) toast("أضف عطرين بزر ⚖️ على البطاقات"); else openCompare(); });
+  ["cmpWrap","layerWrap"].forEach(w=>{
+    const el = $id(w);
+    if(el) el.addEventListener("click", ev=>{ if(ev.target.id === w) el.classList.remove("on"); });
+  });
+  const btnMood = $id("btnMood");
+  if(btnMood) btnMood.addEventListener("click", buildMood);
+
+  document.addEventListener("click", ev=>{
+    const t = ev.target;
+    if(!t || !t.closest) return;
+    const del = t.closest("[data-cmpdel]");
+    if(del){ ev.preventDefault(); toggleCmp(del.dataset.cmpdel); return; }
+    const cmpB = t.closest("[data-cmp]");
+    if(cmpB){ ev.preventDefault(); toggleCmp(cmpB.dataset.cmp); return; }
+    const dupeB = t.closest("[data-dupe]");
+    if(dupeB){ ev.preventDefault(); renderDupes(dupeB.dataset.dupe); return; }
+    const dupeO = t.closest("[data-dupeopen]");
+    if(dupeO){ ev.preventDefault(); openSheet(dupeO.dataset.dupeopen); return; }
+    const layerB = t.closest("[data-layer]");
+    if(layerB){ ev.preventDefault(); openLayer(layerB.dataset.layer); return; }
+    const pickB = t.closest("[data-layerbase]");
+    if(pickB){ ev.preventDefault(); layerBaseId = String(pickB.dataset.layerbase); const s=$id("layerSearch"); if(s) s.value=""; const box=$id("layerList"); if(box) box.hidden=true; $id("layerWrap").classList.add("on"); renderLayer(); return; }
+    const resetB = t.closest("[data-layerreset]");
+    if(resetB){ ev.preventDefault(); layerBaseId = null; renderLayer(); const box=$id("layerList"); if(box) box.hidden=false; layerPickList(""); const s=$id("layerSearch"); if(s){ s.value=""; s.focus(); } return; }
+    const addBoth = t.closest("[data-layeradd]");
+    if(addBoth){ ev.preventDefault(); if(layerBaseId) layerAddBoth(layerBaseId, addBoth.dataset.layeradd); return; }
+    const cp = t.closest("[data-cmpick]");
+    if(cp){ ev.preventDefault(); cmpSetSide(cp.dataset.side, cp.dataset.cmpick); return; }
+    const sug = t.closest("[data-sug]");
+    if(sug){ ev.preventDefault(); addMatSmart(sug.dataset.sug); return; }
+    const envC = t.closest("[data-env]");
+    if(envC){ ev.preventDefault(); envSel = envC.dataset.env; if(S.result) afterResult(S.result); return; }
+    const mood = t.closest("[data-mood]");
+    if(mood){ ev.preventDefault(); moodSel = mood.dataset.mood; paintMood(); return; }
+    const tab = t.closest("#modeSeg button");
+    if(tab){ setTimeout(syncModeUI, 0); return; }
+    const libB = t.closest("[data-mat],[data-perf],[data-rm],[data-step]");
+    if(libB){ setTimeout(renderSuggest, 0); return; }
+  }, true);
+
+  document.addEventListener("input", ev=>{
+    const t = ev.target;
+    if(!t) return;
+    if(t.classList && t.classList.contains("cmpSearch")){ cmpPickList(t.dataset.side, t.value); return; }
+    if(t.id === "layerSearch"){ layerPickList(t.value); return; }
+    if(t.classList && t.classList.contains("slider")) setTimeout(renderSuggest, 0);
+  }, true);
+
+}
+
+/* ---------- مراقبة إعادة الرسم ---------- */
+function observe(){
+  const grid = $id("catGrid");
+  if(grid && window.MutationObserver){
+    new MutationObserver(()=>paintCmp()).observe(grid, { childList:true });
+  }
+  const sheet = $id("sheet");
+  if(sheet && window.MutationObserver){
+    new MutationObserver(()=>paintCmp()).observe(sheet, { childList:true });
+  }
+  const list = $id("formulaList");
+  if(list && window.MutationObserver){
+    let raf = 0;
+    new MutationObserver(()=>{
+      if(raf) return;
+      raf = requestAnimationFrame(()=>{ raf=0; renderSuggest(); });
+    }).observe(list, { childList:true });
+  }
+}
+
+/* ---------- التشغيل ---------- */
+function init(){
+  paintMood();
+  renderTray();
+  paintCmp();
+  renderSuggest();
+  wire();
+  observe();
+  syncModeUI();
+}
+init();
+})();
 
 </script>
 </body>
