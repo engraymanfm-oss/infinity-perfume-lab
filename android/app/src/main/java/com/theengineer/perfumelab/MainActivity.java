@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
 
     private static final String HOME = "https://engraymanfm-oss.github.io/infinity-perfume-lab/";
     private static final String SITE_HOST = "engraymanfm-oss.github.io";
-    private static final String UA_SUFFIX = " PerfumeLabApp/1.4";
+    private static final String UA_SUFFIX = " PerfumeLabApp/1.5";
     /** لون الإقلاع الداكن: خلفية شاشة البداية وشريط الحالة. */
     private static final String SPLASH_COLOR = "#030A18";
 
@@ -101,6 +101,12 @@ public class MainActivity extends Activity {
                 errorPanel.setVisibility(View.GONE);
                 hideSplash();
                 view.evaluateJavascript(EXTERNAL_JS, null);
+            }
+
+            @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                /* أول رسم فعلي للصفحة: انترو الويب #splash صار على الشاشة، فلا داعي لشاشة الانتظار الأصلية */
+                hideSplash();
             }
 
             @Override
