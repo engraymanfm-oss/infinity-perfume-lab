@@ -2803,15 +2803,15 @@ function renderBeaker(){
   items.forEach((it,i)=>{
     const lh = h*it.pct/100;
     const top = y-lh;
-    /* لون الشريحة من تدرّج العمق المعتمد، فيتّصل التدرّج من السطح إلى القاع */
-    const depA = Math.max(0, Math.min(1, ((y-Y_TOP)/(Y_BOTTOM-Y_TOP))*0.98));
-    const depB = Math.max(0, Math.min(1, ((top-Y_TOP)/(Y_BOTTOM-Y_TOP))*0.98));
-    const cBot = mix(depthColor(depA), itemColor(it), 0.09);
-    const cTop = mix(depthColor(depB), itemColor(it), 0.09);
-    const amp = Math.min(7, 2.6+lh*0.09);
+    /* لون الشريحة = لون المكوّن الفعلي (فاتح عند السطح وغامق في القاع) */
+    const col = itemColor(it);
+    const cTop = mix(col, "#FFFFFF", 0.14);
+    const cBot = mix(col, "#071C36", 0.30);
+    const amp = Math.min(11, 3.6+lh*0.15);
     const d = wavePath(32,388,top,y+1.2,amp*(i%2?1:-1));
     layers += `<path d="${d}" fill="url(#g${i})"/>`;
-    if(i<items.length-1) seams += `<path d="${wavePath(32,388,top,top+1.3,amp*(i%2?1:-1))}" fill="#F0E1C4" opacity=".22"/>`;
+    if(i<items.length-1) seams += `<path d="${wavePath(32,388,top,top+1.6,amp*(i%2?1:-1))}" fill="#FFFFFF" opacity=".28"/>` +
+      `<path d="${wavePath(32,388,top+1.4,top+3.6,amp*(i%2?1:-1))}" fill="${shade(col,50)}" opacity=".40"/>`;
     defs += `<linearGradient id="g${i}" x1="0" y1="0" x2="0.10" y2="1">
       <stop offset="0%" stop-color="${cTop}"/>
       <stop offset="55%" stop-color="${mix(cTop,cBot,.55)}"/>
@@ -2820,7 +2820,7 @@ function renderBeaker(){
   });
   // bubbles (deterministic so drag re-renders do not flicker)
   let bubbles="";
-  const nb = items.length ? 34 : 0;
+  const nb = items.length ? 48 : 0;
   for(let i=0;i<nb;i++){
     const by = Y_BOTTOM-16-R()*Math.max(16,h-26);
     const hw = halfWidth(by)*0.84;
@@ -2831,7 +2831,7 @@ function renderBeaker(){
   }
   // فقاعات التفاعل الكثيفة (تظهر أثناء المشهد فقط)
   let bubbles2="";
-  const nb2 = items.length ? 44 : 0;
+  const nb2 = items.length ? 66 : 0;
   for(let i=0;i<nb2;i++){
     const by = Y_BOTTOM-8-R()*Math.max(10,h-18);
     const hw = halfWidth(by)*0.78;
@@ -3041,8 +3041,8 @@ function renderBeaker(){
       <g class="liquidTilt" style="transform:rotate(${(BT.deg||0).toFixed(2)}deg)">
       <g class="liquidAll" style="filter:saturate(1.35)">
         <g class="layersAll">${layers}${seams}</g>${wash}
-        ${items.length?`<rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqBody)" opacity=".26"/>
-        <rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqDepth)" opacity=".22"/>`: ""}
+        ${items.length?`<rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqBody)" opacity=".14"/>
+        <rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqDepth)" opacity=".16"/>`: ""}
         ${items.length?`<path d="${wavePath(32,388,level,level+3,Math.min(7,3+h*0.02))}" fill="rgba(255,255,255,.18)"/>
         <ellipse cx="${cxp}" cy="${level.toFixed(1)}" rx="${hwLevel.toFixed(1)}" ry="${Math.max(4,hwLevel*0.08).toFixed(1)}" fill="rgba(255,255,255,.16)"/>
         <ellipse cx="${cxp}" cy="${(level+2.2).toFixed(1)}" rx="${(hwLevel*0.86).toFixed(1)}" ry="${Math.max(3,hwLevel*0.05).toFixed(1)}" fill="rgba(255,255,255,.10)"/>`:""}
