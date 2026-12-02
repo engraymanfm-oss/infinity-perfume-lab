@@ -2805,9 +2805,9 @@ function renderBeaker(){
     const top = y-lh;
     /* لون الشريحة = لون المكوّن الفعلي (فاتح عند السطح وغامق في القاع) */
     const col = itemColor(it);
-    const cTop = mix(col, "#FFFFFF", 0.14);
-    const cBot = mix(col, "#071C36", 0.30);
-    const amp = Math.min(11, 3.6+lh*0.15);
+    const cTop = mix(col, "#FFFFFF", 0.06);
+    const cBot = mix(col, "#04121F", 0.42);
+    const amp = Math.min(14, 4+lh*0.18);
     const d = wavePath(32,388,top,y+1.2,amp*(i%2?1:-1));
     layers += `<path d="${d}" fill="url(#g${i})"/>`;
     if(i<items.length-1) seams += `<path d="${wavePath(32,388,top,top+1.6,amp*(i%2?1:-1))}" fill="#FFFFFF" opacity=".28"/>` +
@@ -2855,7 +2855,7 @@ function renderBeaker(){
   const srx = Math.max(22, halfWidth(cy)*0.66), sry = Math.max(12, h*0.3);
   /* ---- مشهد التفاعل: امتزاج + دوامة + توهج + موجات سطح ---- */
   const wash = items.length ? `
-        <g class="mixWash" opacity=".16"><rect x="58" y="${(level-1).toFixed(1)}" width="304" height="${(h+3).toFixed(1)}" fill="url(#mixGrad)"/></g>` : "";
+        <g class="mixWash" opacity=".10"><rect x="58" y="${(level-1).toFixed(1)}" width="304" height="${(h+3).toFixed(1)}" fill="url(#mixGrad)"/></g>` : "";
   const overlay = items.length ? `
         <g class="swirl" transform="rotate(-9 210 ${cy.toFixed(1)})">
           ${[0,1,2].map(k=>`<ellipse cx="${cxp}" cy="${cy.toFixed(1)}" rx="${(srx*(1-k*0.2)).toFixed(1)}" ry="${(sry*(1-k*0.18)).toFixed(1)}"
@@ -2873,7 +2873,7 @@ function renderBeaker(){
         </g>` : "";
   /* ---- Tide Progress: موجة سطح مضيئة تتحرك أفقياً (طولها 105 وحدة = دورة كاملة) ---- */
   const wAmp = Math.min(9, Math.max(4, 2.6 + h*0.022));
-  const bandH = Math.max(12, Math.min(h, 58));
+  const bandH = Math.max(10, Math.min(h, 26));
   const tide = items.length ? `
         <ellipse cx="${cxp}" cy="${level.toFixed(1)}" rx="${(hwLevel*0.98).toFixed(1)}" ry="8" fill="url(#tideBloom)" class="tideGlow"/>
         <g class="tideBand">
@@ -3041,8 +3041,8 @@ function renderBeaker(){
       <g class="liquidTilt" style="transform:rotate(${(BT.deg||0).toFixed(2)}deg)">
       <g class="liquidAll" style="filter:saturate(1.35)">
         <g class="layersAll">${layers}${seams}</g>${wash}
-        ${items.length?`<rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqBody)" opacity=".14"/>
-        <rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqDepth)" opacity=".16"/>`: ""}
+        ${items.length?`<rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqBody)" opacity=".10"/>
+        <rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqDepth)" opacity=".12"/>`: ""}
         ${items.length?`<path d="${wavePath(32,388,level,level+3,Math.min(7,3+h*0.02))}" fill="rgba(255,255,255,.18)"/>
         <ellipse cx="${cxp}" cy="${level.toFixed(1)}" rx="${hwLevel.toFixed(1)}" ry="${Math.max(4,hwLevel*0.08).toFixed(1)}" fill="rgba(255,255,255,.16)"/>
         <ellipse cx="${cxp}" cy="${(level+2.2).toFixed(1)}" rx="${(hwLevel*0.86).toFixed(1)}" ry="${Math.max(3,hwLevel*0.05).toFixed(1)}" fill="rgba(255,255,255,.10)"/>`:""}
