@@ -4409,6 +4409,7 @@ function layerAddBoth(baseId, otherId){
   setView("lab");
   refresh();
   $id("layerWrap").classList.remove("on");
+  closeSheet();
   toast("العطران في البيكر — اعرض النتيجة لترى الرائحة الناتجة");
 }
 
@@ -4463,6 +4464,7 @@ function buildMood(){
   if(S.mode !== "ing") setMode("ing");
   setView("lab");
   refresh();
+  syncModeUI();
   toast(`خلطة ${m.label} جاهزة — عدّل النسب كما تحب`);
   setTimeout(()=>{
     const st = $id("beakerStage");
@@ -4504,9 +4506,11 @@ function suggestNotes(){
     out.push(m);
   }
   return out.map(m=>{
+    const weak = layerW[m.layer] < 10;
     let why;
     if(m.layer === target && m.fam === dom) why = `+${LAYER_AR[m.layer]} من عائلة ${FAM[m.fam]||""}`;
-    else if(m.layer === target) why = `يكمل ${LAYER_AR[m.layer]} الناقصة`;
+    else if(m.layer === target && weak) why = `يكمل ${LAYER_AR[m.layer]} الناقصة`;
+    else if(m.layer === target) why = `يقوّي ${LAYER_AR[m.layer]}`;
     else why = `يناغم ${famLabel(dom)}`;
     return { m, why };
   });
@@ -4612,7 +4616,7 @@ function envTip(env, m){
       return ["warn", "خفيف جدًا على سهرة: الافتتاحية المنعشة تطير في أول ساعة، أضف قلبًا أو قاعدة دافئة."];
     return ["ok", "متوازن لسهرة: حضور واضح دون ثقل، ويستمر عبر الساعات الأولى."];
   }
-  if(m.base < 40)
+  if(m.base < 40 && m.lonRaw < 9)
     return ["warn", "في شتاء بارد القاعدة الخفيفة تتلاشى سريعًا؛ أضف خشب الصندل أو العنبر أو الفانيلا ليمسك العطر بالجلد."];
   if(m.heavy > 0.28)
     return ["ok", "قاعدة دافئة تناسب الشتاء: تفتح بهدوء ثم تنمو مع حرارة الجسم وتبقى على الملابس."];
@@ -4727,6 +4731,10 @@ function observe(){
       if(raf) return;
       raf = requestAnimationFrame(()=>{ raf=0; renderSuggest(); });
     }).observe(list, { childList:true });
+  }
+  const seg = $id("modeSeg");
+  if(seg && window.MutationObserver){
+    new MutationObserver(()=>syncModeUI()).observe(seg, { attributes:true, attributeFilter:["aria-pressed"], subtree:true });
   }
 }
 
