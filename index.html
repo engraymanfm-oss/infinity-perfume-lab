@@ -3269,7 +3269,7 @@ function renderLib(){
     grid.innerHTML = pool.map(p=>{
       const inn = S.items.some(it=>it.kind==="p"&&it.id===p.id);
       return `<button class="pickItem" data-perf="${p.id}" data-in="${inn?1:0}" type="button">
-        <img src="${imgOf(p.id)}" alt="" loading="lazy">
+        <img src="${imgOf(p.id)}" alt="" loading="lazy" decoding="async">
         ${p.mine?'<span class="mineDot" title="من مكتبتي">م</span>':""}
         <b>${esc(p.n)}</b>
         <span style="font-size:9px;color:var(--gold)">★ ${p.r.toFixed(2)}</span>
@@ -3486,7 +3486,6 @@ function setView(v){
   $("#tabLab").setAttribute("aria-selected", v==="lab");
   $("#viewCatalog").classList.toggle("on", v==="catalog");
   $("#viewLab").classList.toggle("on", v==="lab");
-  if("scrollRestoration" in history) history.scrollRestoration="manual";
   window.scrollTo(0,0);
   if(typeof updateBeakerPause==="function") updateBeakerPause();
   if(v==="lab"){
@@ -4650,7 +4649,7 @@ function renderDupes(id){
   box.dataset.for = String(id);
   box.innerHTML = `<div class="dupeHead">أقرب 5 عطور لـ ${esc(p.n)}<span>محسوبة من النوتات والعائلات</span></div>` +
     list.map(({p:q,s})=>`<button class="dupeRow" type="button" data-dupeopen="${q.id}">
-      <img src="${imgOf(q.id)}" alt="" loading="lazy">
+      <img src="${imgOf(q.id)}" alt="" loading="lazy" decoding="async">
       <span style="min-width:0">
         <span class="dName">${esc(q.n)}</span>
         <span class="dBrand">${esc(q.bAr||q.b)}</span>
@@ -4748,7 +4747,7 @@ function renderLayer(){
     list.map(({q,score,sharedAcc})=>{
       const pct = Math.round(55 + 45*Math.min(1, score/0.85));
       return `<div class="layerCard">
-        <img src="${imgOf(q.id)}" alt="" loading="lazy">
+        <img src="${imgOf(q.id)}" alt="" loading="lazy" decoding="async">
         <div style="min-width:0">
           <b class="lName">${esc(q.n)}</b>
           <span class="lBrand">${esc(q.bAr||q.b)}</span>
