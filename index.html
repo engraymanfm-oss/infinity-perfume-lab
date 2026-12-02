@@ -1190,6 +1190,63 @@ header.top,.tabs,.seg,.ctrlCard,.fRow,.beakerStage,.actionBar,.dialWrap,.libTabs
 .brandBadge{border-radius:13px;object-fit:cover;background:#00224B}
 @media (prefers-reduced-motion: reduce){#ripplePad{display:none}}
 /* ===== V6 END ===== */
+
+/* ================= V16 · المتعة البصرية: عمق خلف المختبر · بيكر سائل حقيقي · ميلان 3D ================= */
+/* 1) خلفية شفقية + حلقات عمق معمارية + ∞ خفيف خلف البيكر */
+.beakerPanel{isolation:isolate}
+.beakerPanel>.labDepth{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.labDepth #labAurora{position:absolute;inset:-10%;width:120%;height:120%;opacity:.85;filter:blur(16px) saturate(1.2)}
+.labDepth .dGrid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(127,178,229,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(127,178,229,.055) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(circle at 50% 44%,#000 16%,transparent 68%);
+  mask-image:radial-gradient(circle at 50% 44%,#000 16%,transparent 68%)}
+.labDepth .dRing{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid rgba(240,225,196,.10);box-shadow:inset 0 0 70px rgba(240,225,196,.06)}
+.labDepth .dRing.r1{width:88%;aspect-ratio:1;border-color:rgba(240,225,196,.13)}
+.labDepth .dRing.r2{width:66%;aspect-ratio:1;border-color:rgba(127,178,229,.14)}
+.labDepth .dRing.r3{width:46%;aspect-ratio:1;border-color:rgba(240,225,196,.07);border-style:dashed}
+.labDepth .dInf{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);
+  font-family:var(--serif);font-size:clamp(170px,42vw,300px);line-height:1;color:var(--gold);opacity:.06;
+  letter-spacing:-.04em;user-select:none;pointer-events:none}
+.beakerPanel>.heroTop,.beakerPanel>.heroExp,.beakerPanel>.beakerStage,
+.beakerPanel>.heroCtrls,.beakerPanel>.actionBar,.beakerPanel>.result{position:relative;z-index:2}
+/* 2) البيكر: سحب اللمس يميل السائل ويجعله يتموّج */
+.beakerStage{cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.beakerStage.grabbing{cursor:grabbing}
+.liquidTilt{transform-box:view-box;transform-origin:210px 396px;will-change:transform;
+  transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.beakerStage.grabbing .liquidTilt{transition:transform .08s linear}
+.beakerStage svg{filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+/* 3) ميلان 3D ولمعة ذهبية تتبع المؤشر/اللمس على بطاقات العطور والنتائج */
+.card,.resCard{transform-style:preserve-3d;will-change:transform}
+.card::after,.resCard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
+  opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(240,225,196,.17),transparent 62%),
+             linear-gradient(115deg,rgba(127,178,229,.10),transparent 46%)}
+.card.is-tilting::after,.resCard.is-tilting::after{opacity:1}
+.card.is-tilting,.resCard.is-tilting{border-color:rgba(240,225,196,.34)}
+/* 4) زر الحساب/الحفظ: ذهبي بلمعة مغناطيسية */
+.btn.primary{position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#F7EDD6 0%,#EBD8AC 44%,#D9BE86 100%);
+  color:#04121F;box-shadow:0 10px 26px -8px rgba(240,225,196,.45),inset 0 1px 0 rgba(255,255,255,.66);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+.btn.primary::before{content:"";position:absolute;inset:-45%;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(circle at var(--bx,50%) var(--by,50%),rgba(255,252,242,.75),transparent 56%)}
+.btn.primary.mag-on::before{opacity:1}
+.btn.primary:active{transform:scale(.97)!important}
+.btn.primary:disabled{box-shadow:none}
+.btn.primary svg{position:relative;z-index:1}
+.btn.primary span{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){
+  .liquidTilt{transition:none}
+  .card.is-tilting,.resCard.is-tilting{transform:none!important}
+}
+.crestSparks .spark{animation:sparkle var(--sp,3s) ease-in-out infinite;opacity:0}
+@keyframes sparkle{0%,100%{opacity:0;transform:translateY(0)}45%{opacity:.9}70%{opacity:.25;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.crestSparks .spark{animation:none;opacity:.5}}
+/* ===== V16 END ===== */
+
 </style>
 </head>
 <body>
@@ -1485,6 +1542,14 @@ header.top,.tabs,.seg,.ctrlCard,.fRow,.beakerStage,.actionBar,.dialWrap,.libTabs
 
       <!-- beaker -->
       <div class="panel beakerPanel" id="beakerPanel">
+        <div class="labDepth" aria-hidden="true">
+          <canvas id="labAurora"></canvas>
+          <span class="dGrid"></span>
+          <span class="dRing r1"></span>
+          <span class="dRing r2"></span>
+          <span class="dRing r3"></span>
+          <span class="dInf">∞</span>
+        </div>
         <div class="heroTop">
           <span class="heroFlask" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M9.3 2.8h5.4M10.3 2.8v5.4L5.5 17.1A2.9 2.9 0 0 0 8 21.3h8a2.9 2.9 0 0 0 2.5-4.2L13.7 8.2V2.8"/><path d="M7.5 14.5h9"/><circle cx="12" cy="17.7" r=".85"/></svg>
@@ -2309,12 +2374,25 @@ function sillage(bl){
 }
 
 /* ================= beaker ================= */
-const BEAKER_PATH = "M176 26 L176 100 C176 126 168 140 152 156 L96 322 C88 344 96 366 118 378 C130 385 142 388 156 388 L264 388 C278 388 290 385 302 378 C324 366 332 344 324 322 L268 156 C252 140 244 126 244 100 L244 26 Z";
-const Y_BOTTOM = 388, Y_TOP = 152;
+/* V16: دورق مخروطي بزجاج أوسع وقاعدة مستقيمة كما في التصميم المعتمد */
+const BEAKER_PATH = "M144 24 L276 24 L274 104 C274 128 286 158 300 190 L362 358 C372 380 360 398 336 398 L84 398 C60 398 48 380 58 358 L120 190 C134 158 146 128 146 104 Z";
+const Y_BOTTOM = 398, Y_TOP = 176;
+const BT = { deg: 0, dragging: false };
 function halfWidth(y){
-  if(y>=340) return 100 + (388-y)/48*18;
-  if(y<=156) return 58;
-  return 58 + (y-156)/184*60;
+  if(y>=358) return 152 - (y-358)/40*26;
+  if(y<=104) return 64;
+  if(y<=190) return 64 + (y-104)/86*26;
+  return 90 + (y-190)/168*62;
+}
+/* شريط ألوان العمق المعتمد: #7FB2E5 ← #3875B0 ← #0B3C7A ← #01101F */
+const DEPTH_STOPS = [[0,"#CFE6FF"],[0.13,"#7FB2E5"],[0.33,"#3875B0"],[0.58,"#0B3C7A"],[0.80,"#062A52"],[1,"#01101F"]];
+function depthColor(t){
+  t = Math.max(0, Math.min(1, t));
+  for(let k=0;k<DEPTH_STOPS.length-1;k++){
+    const a=DEPTH_STOPS[k], b=DEPTH_STOPS[k+1];
+    if(t>=a[0] && t<=b[0]) return mix(a[1], b[1], (t-a[0])/((b[0]-a[0])||1));
+  }
+  return DEPTH_STOPS[DEPTH_STOPS.length-1][1];
 }
 function itemLayer(it){
   if(it.kind==="m"){ const m=MATS.find(x=>x.id===it.id); return m?m.layer:2; }
@@ -2337,7 +2415,9 @@ function renderBeaker(){
   const stage = $("#beakerStage");
   const items = S.items.filter(it=>it.pct>0).slice().sort((a,b)=>itemLayer(b)-itemLayer(a));
   const total = items.reduce((a,b)=>a+b.pct,0);
-  const level = total>0 ? Y_BOTTOM-(Y_BOTTOM-Y_TOP)*Math.min(1,total/100) : Y_BOTTOM;
+  const {inten} = tuneValues();
+  const fill = Math.min(1, (total/100) * (0.60 + 0.40*inten));
+  const level = total>0 ? Y_BOTTOM-(Y_BOTTOM-Y_TOP)*fill : Y_BOTTOM;
   const h = Math.max(0, Y_BOTTOM-level);
   const cxp = 210, R = seeded(7919);
   /* اللون النهائي المتجانس = متوسط ألوان المكوّنات بأوزان نسبها */
@@ -2355,39 +2435,41 @@ function renderBeaker(){
   /* موجة المدّ: أزرق ملكي مضيء يتحرك ويتغيّر لونه مع النسب */
   const washC = mix(finalC, "#1E5EA6", .58);
   const tideC = mix(finalC, "#1E5EA6", .72);
-  const tideHi = mix(finalC, "#CFE8FF", .88);
+  const tideHi = "#F0E1C4";
+  const tideCore = "#FFF4DC";
   let y = Y_BOTTOM, layers="", seams="", defs="";
   items.forEach((it,i)=>{
     const lh = h*it.pct/100;
     const top = y-lh;
-    const c = mix("#0B3C7A", itemColor(it), 0.22);
-    const c2 = mix(c, i%2 ? "#FFF6E2" : "#1A0F06", 0.05);
+    /* لون الشريحة من تدرّج العمق المعتمد، فيتّصل التدرّج من السطح إلى القاع */
+    const depA = Math.max(0, Math.min(1, ((y-Y_TOP)/(Y_BOTTOM-Y_TOP))*0.98));
+    const depB = Math.max(0, Math.min(1, ((top-Y_TOP)/(Y_BOTTOM-Y_TOP))*0.98));
+    const cBot = mix(depthColor(depA), itemColor(it), 0.09);
+    const cTop = mix(depthColor(depB), itemColor(it), 0.09);
     const amp = Math.min(7, 2.6+lh*0.09);
     const d = wavePath(32,388,top,y+1.2,amp*(i%2?1:-1));
     layers += `<path d="${d}" fill="url(#g${i})"/>`;
-    layers += `<path d="${d}" fill="url(#liqGloss)" opacity=".38"/>`;
-    if(i<items.length-1) seams += `<path d="${wavePath(32,388,top,top+1.3,amp*(i%2?1:-1))}" fill="#FFFFFF" opacity=".20"/>`;
-    defs += `<linearGradient id="g${i}" x1="0" y1="0" x2="0.28" y2="1">
-      <stop offset="0%" stop-color="${shade(c2,24)}"/>
-      <stop offset="26%" stop-color="${shade(c2,4)}"/>
-      <stop offset="74%" stop-color="${shade(c2,-12)}"/>
-      <stop offset="100%" stop-color="${shade(c2,-50)}"/></linearGradient>`;
+    if(i<items.length-1) seams += `<path d="${wavePath(32,388,top,top+1.3,amp*(i%2?1:-1))}" fill="#F0E1C4" opacity=".22"/>`;
+    defs += `<linearGradient id="g${i}" x1="0" y1="0" x2="0.10" y2="1">
+      <stop offset="0%" stop-color="${cTop}"/>
+      <stop offset="55%" stop-color="${mix(cTop,cBot,.55)}"/>
+      <stop offset="100%" stop-color="${cBot}"/></linearGradient>`;
     y = top;
   });
   // bubbles (deterministic so drag re-renders do not flicker)
   let bubbles="";
-  const nb = items.length ? 26 : 0;
+  const nb = items.length ? 34 : 0;
   for(let i=0;i<nb;i++){
     const by = Y_BOTTOM-16-R()*Math.max(16,h-26);
     const hw = halfWidth(by)*0.84;
     const cx = cxp - hw + R()*hw*2;
-    const r = 1.6+R()*4.6;
+    const r = 1.5+R()*5.2;
     bubbles += `<circle class="bubble" cx="${cx.toFixed(1)}" cy="${by.toFixed(1)}" r="${r.toFixed(1)}"
       fill="rgba(255,255,255,.72)" style="--dur:${(5.5+R()*4).toFixed(2)}s;--durf:${(1.3+R()*1.2).toFixed(2)}s;--rise:${-(70+R()*140).toFixed(0)}px;animation-delay:${(-R()*6).toFixed(2)}s"/>`;
   }
   // فقاعات التفاعل الكثيفة (تظهر أثناء المشهد فقط)
   let bubbles2="";
-  const nb2 = items.length ? 36 : 0;
+  const nb2 = items.length ? 44 : 0;
   for(let i=0;i<nb2;i++){
     const by = Y_BOTTOM-8-R()*Math.max(10,h-18);
     const hw = halfWidth(by)*0.78;
@@ -2401,7 +2483,7 @@ function renderBeaker(){
   const srx = Math.max(22, halfWidth(cy)*0.66), sry = Math.max(12, h*0.3);
   /* ---- مشهد التفاعل: امتزاج + دوامة + توهج + موجات سطح ---- */
   const wash = items.length ? `
-        <g class="mixWash"><rect x="58" y="${(level-1).toFixed(1)}" width="304" height="${(h+3).toFixed(1)}" fill="url(#mixGrad)"/></g>` : "";
+        <g class="mixWash" opacity=".16"><rect x="58" y="${(level-1).toFixed(1)}" width="304" height="${(h+3).toFixed(1)}" fill="url(#mixGrad)"/></g>` : "";
   const overlay = items.length ? `
         <g class="swirl" transform="rotate(-9 210 ${cy.toFixed(1)})">
           ${[0,1,2].map(k=>`<ellipse cx="${cxp}" cy="${cy.toFixed(1)}" rx="${(srx*(1-k*0.2)).toFixed(1)}" ry="${(sry*(1-k*0.18)).toFixed(1)}"
@@ -2419,15 +2501,15 @@ function renderBeaker(){
         </g>` : "";
   /* ---- Tide Progress: موجة سطح مضيئة تتحرك أفقياً (طولها 105 وحدة = دورة كاملة) ---- */
   const wAmp = Math.min(9, Math.max(4, 2.6 + h*0.022));
-  const bandH = Math.max(14, Math.min(h, 96));
+  const bandH = Math.max(12, Math.min(h, 58));
   const tide = items.length ? `
         <ellipse cx="${cxp}" cy="${level.toFixed(1)}" rx="${(hwLevel*0.98).toFixed(1)}" ry="8" fill="url(#tideBloom)" class="tideGlow"/>
         <g class="tideBand">
           <animateTransform attributeName="transform" type="translate" values="0 0;-105 0" dur="7.5s" repeatCount="indefinite"/>
           <path d="${tidePath(level+1.2, wAmp, -210, 630)} L 630 ${(level+bandH).toFixed(1)} L -210 ${(level+bandH).toFixed(1)} Z" fill="url(#tideGrad)"/>
-          <path class="tideCrest" d="${tidePath(level+1.2, wAmp, -210, 630)}" fill="none" stroke="${tideHi}" stroke-width="9" opacity=".42" filter="url(#soft2)"/>
-          <path class="tideCrest" d="${tidePath(level+1.2, wAmp, -210, 630)}" fill="none" stroke="#EAF6FF" stroke-width="2.6" opacity="1"/>
-          <path d="${tidePath(level+bandH*0.4, wAmp*0.6, -210, 630)}" fill="none" stroke="${tideHi}" stroke-width="1" opacity=".30"/>
+          <path class="tideCrest" d="${tidePath(level+1.2, wAmp, -210, 630)}" fill="none" stroke="${tideHi}" stroke-width="11" opacity=".40" filter="url(#soft2)"/>
+          <path class="tideCrest" d="${tidePath(level+1.2, wAmp, -210, 630)}" fill="none" stroke="${tideCore}" stroke-width="2.3" opacity=".95"/>
+          <path d="${tidePath(level+bandH*0.4, wAmp*0.6, -210, 630)}" fill="none" stroke="${tideHi}" stroke-width="1" opacity=".24"/>
         </g>` : "";
   /* ---- قطرات ذهبية وزرقاء تتساقط من العنق إلى السائل ---- */
   const dropShape = "M0 -8 C4 -3 6 .9 6 4.1 A6 6 0 0 1 -6 4.1 C-6 .9 -4 -3 0 -8 Z";
@@ -2454,28 +2536,39 @@ function renderBeaker(){
       <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.82;1" dur="3.4s" repeatCount="indefinite"/>
     </path>
   </g>`;
-  // graduation ticks + labels
+  // graduation ticks + labels — تدريجات محفورة 20–100 على الجانب (التصميم المعتمد)
   let ticks="";
   for(let v=0; v<=100; v+=5){
     const yy = Y_BOTTOM-(Y_BOTTOM-Y_TOP)*v/100;
-    const xr = cxp + halfWidth(yy) - 10;
-    const len = v%25===0 ? 15 : (v%10===0 ? 10 : 6);
+    const xr = cxp + halfWidth(yy) - 9;
+    const major = v%20===0;
+    const len = major ? 19 : (v%10===0 ? 12 : 7);
     ticks += `<line x1="${xr.toFixed(1)}" y1="${yy.toFixed(1)}" x2="${(xr-len).toFixed(1)}" y2="${yy.toFixed(1)}"
-      stroke="rgba(226,240,255,${v%25===0?".62":".34"})" stroke-width="${v%25===0?1.3:.9}" stroke-linecap="round"/>`;
+      stroke="url(#scaleInk)" stroke-width="${major?1.5:.9}" stroke-linecap="round" opacity="${major?"1":".62"}"/>`;
   }
   let labels="";
-  [0,25,50,75,100].forEach(v=>{
+  [20,40,60,80,100].forEach(v=>{
     const yy = Y_BOTTOM-(Y_BOTTOM-Y_TOP)*v/100;
-    const xl = cxp - halfWidth(yy) - 27;
-    labels += `<text x="${xl.toFixed(1)}" y="${(yy+3.2).toFixed(1)}" text-anchor="end" fill="rgba(240,225,196,.52)" font-size="9.5"
-      font-family="Cormorant Garamond,serif" letter-spacing=".05em">${v}%</text>`;
+    const xr = cxp + halfWidth(yy) - 9;
+    labels += `<text x="${(xr-26).toFixed(1)}" y="${(yy+4).toFixed(1)}" text-anchor="middle" fill="#F0E1C4" fill-opacity=".74" font-size="12.5"
+      font-family="Cormorant Garamond,serif" letter-spacing=".08em" style="paint-order:stroke" stroke="rgba(2,10,22,.55)" stroke-width="2.4">${v}</text>`;
   });
+  let sparks = "";
+  if(items.length){
+    for(let i=0;i<10;i++){
+      const sx = cxp - hwLevel*0.85 + R()*hwLevel*1.7;
+      const sy = level - 3 - R()*26;
+      const rr = 0.7 + R()*1.7;
+      sparks += `<circle class="spark" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${rr.toFixed(1)}" fill="#FFEFCF"
+        style="animation-delay:${(-R()*4).toFixed(2)}s;--sp:${(2.4+R()*2.6).toFixed(2)}s"/>`;
+    }
+  }
   const levelLbl = total>0 ? `<g class="levelMark">
       <line x1="${(cxp-hwLevel+1).toFixed(1)}" y1="${level.toFixed(1)}" x2="${(cxp+hwLevel-1).toFixed(1)}" y2="${level.toFixed(1)}"
         stroke="rgba(255,255,255,.42)" stroke-width="1" stroke-dasharray="2 4"/>
     </g>` : "";
   stage.innerHTML = `
-  <svg viewBox="-26 -48 472 492" role="img" aria-label="بيكر الخلط — مستوى السائل ${Math.round(total)}%">
+  <svg viewBox="-26 -48 472 500" role="img" aria-label="بيكر الخلط — مستوى السائل ${Math.round(fill*100)}%">
     <defs>
       ${defs}
       <clipPath id="glassClip"><path d="${BEAKER_PATH}"/></clipPath>
@@ -2516,8 +2609,8 @@ function renderBeaker(){
         <stop offset="100%" stop-color="#8FB6DD" stop-opacity=".30"/>
       </linearGradient>
       <linearGradient id="tideGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${tideHi}" stop-opacity="1"/>
-        <stop offset="48%" stop-color="${tideC}" stop-opacity=".72"/>
+        <stop offset="0%" stop-color="${tideHi}" stop-opacity=".80"/>
+        <stop offset="16%" stop-color="${mix("#7FB2E5","#F0E1C4",.30)}" stop-opacity=".30"/>
         <stop offset="100%" stop-color="${tideC}" stop-opacity="0"/>
       </linearGradient>
       <radialGradient id="tideBloom" cx="50%" cy="50%" r="50%">
@@ -2528,6 +2621,25 @@ function renderBeaker(){
         <stop offset="0%" stop-color="#4E8FCC" stop-opacity=".9"/>
         <stop offset="60%" stop-color="#1B4E8C" stop-opacity=".55"/>
         <stop offset="100%" stop-color="#0B3C7A" stop-opacity=".25"/>
+      </linearGradient>
+      <linearGradient id="liqBody" x1="0" y1="0" x2="0.06" y2="1">
+        <stop offset="0%" stop-color="${mix("#DCEFFF", finalC, .10)}"/>
+        <stop offset="7%" stop-color="${mix("#7FB2E5", finalC, .12)}"/>
+        <stop offset="24%" stop-color="${mix("#3875B0", finalC, .12)}"/>
+        <stop offset="56%" stop-color="${mix("#0B3C7A", finalC, .10)}"/>
+        <stop offset="80%" stop-color="${mix("#062A52", finalC, .08)}"/>
+        <stop offset="100%" stop-color="#01101F"/>
+      </linearGradient>
+      <linearGradient id="liqDepth" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#BFE0FF" stop-opacity=".26"/>
+        <stop offset="12%" stop-color="#7FB2E5" stop-opacity=".12"/>
+        <stop offset="34%" stop-color="#3875B0" stop-opacity=".16"/>
+        <stop offset="58%" stop-color="#0B3C7A" stop-opacity=".30"/>
+        <stop offset="100%" stop-color="#01101F" stop-opacity=".66"/>
+      </linearGradient>
+      <linearGradient id="scaleInk" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F0E1C4" stop-opacity=".12"/>
+        <stop offset="100%" stop-color="#F0E1C4" stop-opacity=".85"/>
       </linearGradient>
       <radialGradient id="dropGold" cx="36%" cy="28%" r="74%">
         <stop offset="0%" stop-color="#FFF8E3"/><stop offset="46%" stop-color="#F4CE80"/><stop offset="100%" stop-color="#AE7A2C"/>
@@ -2544,18 +2656,21 @@ function renderBeaker(){
     </defs>
 
     <!-- base glow + cast shadow -->
-    <ellipse class="baseGlow" cx="210" cy="382" rx="132" ry="26" fill="url(#baseBlue)" filter="url(#soft)"/>
-    <ellipse cx="210" cy="418" rx="156" ry="19" fill="url(#plateGlow)"/>
-    <ellipse cx="210" cy="410" rx="112" ry="13" fill="url(#baseBloom)" opacity=".55"/>
-    <ellipse cx="210" cy="400" rx="104" ry="11" fill="#050506" opacity=".55"/>
-    <ellipse cx="210" cy="394" rx="88" ry="7.5" fill="#0B3C7A" opacity=".45"/>
-    <g class="glowRing"><ellipse cx="210" cy="374" rx="98" ry="16" fill="#F0E1C4" opacity=".30" filter="url(#soft)"/></g>
+    <ellipse class="baseGlow" cx="210" cy="392" rx="136" ry="26" fill="url(#baseBlue)" filter="url(#soft)"/>
+    <ellipse cx="210" cy="428" rx="162" ry="19" fill="url(#plateGlow)"/>
+    <ellipse cx="210" cy="419" rx="116" ry="13" fill="url(#baseBloom)" opacity=".55"/>
+    <ellipse cx="210" cy="408" rx="108" ry="11" fill="#050506" opacity=".55"/>
+    <ellipse cx="210" cy="401" rx="92" ry="7.5" fill="#0B3C7A" opacity=".45"/>
+    <g class="glowRing"><ellipse cx="210" cy="384" rx="102" ry="16" fill="#F0E1C4" opacity=".30" filter="url(#soft)"/></g>
 
     <!-- interior -->
     <g clip-path="url(#glassClip)">
-      <rect x="60" y="0" width="300" height="440" fill="#08111f" opacity=".62"/>
-      <g class="liquidAll" style="filter:saturate(1.28)">
+      <rect x="60" y="0" width="300" height="440" fill="#08111f" opacity=".42"/>
+      <g class="liquidTilt" style="transform:rotate(${(BT.deg||0).toFixed(2)}deg)">
+      <g class="liquidAll" style="filter:saturate(1.35)">
         ${layers}${seams}${wash}
+        ${items.length?`<rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqBody)" opacity=".70"/>
+        <rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqDepth)" opacity=".55"/>`: ""}
         ${items.length?`<path d="${wavePath(32,388,level,level+3,Math.min(7,3+h*0.02))}" fill="rgba(255,255,255,.18)"/>
         <ellipse cx="${cxp}" cy="${level.toFixed(1)}" rx="${hwLevel.toFixed(1)}" ry="${Math.max(4,hwLevel*0.08).toFixed(1)}" fill="rgba(255,255,255,.16)"/>
         <ellipse cx="${cxp}" cy="${(level+2.2).toFixed(1)}" rx="${(hwLevel*0.86).toFixed(1)}" ry="${Math.max(3,hwLevel*0.05).toFixed(1)}" fill="rgba(255,255,255,.10)"/>`:""}
@@ -2563,8 +2678,9 @@ function renderBeaker(){
       <g clip-path="url(#liqClip)">${tide}</g>
       <g clip-path="url(#liqClip)" class="liqScene">${overlay}</g>
       <g clip-path="url(#liqClip)">${bubbles}${bubbles2}</g>
+      </g>
       <g clip-path="url(#glassClip)" opacity=".95">${drops}</g>
-      <g clip-path="url(#liqClip)" style="mix-blend-mode:screen" opacity=".34">
+      <g clip-path="url(#liqClip)" style="mix-blend-mode:screen" opacity=".10">
         <rect x="40" y="${(level).toFixed(1)}" width="340" height="${(h+4).toFixed(1)}" fill="url(#blueVeil)"/>
       </g>
       <rect x="60" y="10" width="300" height="392" fill="url(#innerShade)"/>
@@ -2574,8 +2690,8 @@ function renderBeaker(){
 
     <!-- glass body -->
     <path d="${BEAKER_PATH}" fill="url(#glassFill)"/>
-    <path d="${BEAKER_PATH}" fill="none" stroke="rgba(198,224,255,.55)" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="${BEAKER_PATH}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1" transform="translate(2.6,0)"/>
+    <path d="${BEAKER_PATH}" fill="none" stroke="rgba(190,220,255,.40)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="${BEAKER_PATH}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1" transform="translate(2.4,0)"/>
 
     <!-- specular streaks -->
     <g clip-path="url(#glassClip)">
@@ -2587,10 +2703,11 @@ function renderBeaker(){
     </g>
 
     <!-- neck rim + lip -->
-    <rect x="165" y="16" width="90" height="15" rx="7.5" fill="url(#rimGrad)" stroke="rgba(214,236,255,.62)" stroke-width="1.6"/>
-    <rect x="172" y="20" width="76" height="7" rx="3.5" fill="rgba(5,5,6,.45)"/>
-    <path d="M165 22 C156 22 154 27 158 31" stroke="rgba(214,236,255,.5)" stroke-width="1.6" fill="none"/>
+    <rect x="146" y="14" width="128" height="16" rx="8" fill="url(#rimGrad)" stroke="rgba(214,236,255,.62)" stroke-width="1.6"/>
+    <rect x="154" y="19" width="112" height="7" rx="3.5" fill="rgba(5,5,6,.45)"/>
+    <path d="M146 22 C136 22 134 27 139 31" stroke="rgba(214,236,255,.5)" stroke-width="1.6" fill="none"/>
 
+    <g class="crestSparks">${sparks}</g>
     ${srcDrop}
     ${ticks}
     ${labels}
@@ -3342,6 +3459,7 @@ function setIntensity(v){
   if(v === S.intensity) return;
   S.intensity = v;
   updateTuneUI();
+  scheduleBeaker();
   if(S.result){
     const bl = computeBlend();
     if(bl){ S.result = bl; renderResultHTML(bl); }
@@ -3629,6 +3747,182 @@ function boot(){
 }
 boot();
 window.__AROMA__ = {DATA, MATS, S, computeBlend, classify, scentDesc, addPerfume, addMat, setMode, setView, showResult, applyFilters};
+
+/* ================= V16 · المتعة البصرية: شفق العمق · سحب البيكر · ميلان البطاقات · الزر المغناطيسي ================= */
+function initLabAurora(){
+  const cv = document.getElementById("labAurora");
+  if(!cv || !cv.getContext) return;
+  const ctx = cv.getContext("2d", {alpha:true});
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0,H=0,px=.5,py=.5,rafId=0,t0=0;
+  const blobs=[
+    {x:.30,y:.32,r:.62,c:"#0B3C7A",vx:.00012,vy:.00018,ph:0},
+    {x:.70,y:.26,r:.50,c:"#3875B0",vx:-.00016,vy:.00011,ph:1.7},
+    {x:.52,y:.78,r:.58,c:"#083B71",vx:.00009,vy:-.00014,ph:3.1},
+    {x:.82,y:.68,r:.34,c:"#7FB2E5",vx:-.00010,vy:-.00020,ph:4.4}
+  ];
+  const rgba=(h,a)=>{ const n=parseInt(h.slice(1),16); return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")"; };
+  function size(){
+    const r = cv.getBoundingClientRect();
+    W = Math.max(120, Math.round(r.width*0.24));
+    H = Math.max(120, Math.round(r.height*0.24));
+    cv.width = W; cv.height = H;
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation = "lighter";
+    for(let i=0;i<blobs.length;i++){
+      const b=blobs[i];
+      const bx=(b.x + Math.sin(t*b.vx*1000 + b.ph)*.06 + (px-.5)*.05*(i+1)/4)*W;
+      const by=(b.y + Math.cos(t*b.vy*1000 + b.ph)*.05 + (py-.5)*.04*(i+1)/4)*H;
+      const rad=b.r*Math.max(W,H)*.6;
+      const g=ctx.createRadialGradient(bx,by,0,bx,by,rad);
+      g.addColorStop(0,rgba(b.c,.50));
+      g.addColorStop(.45,rgba(b.c,.20));
+      g.addColorStop(1,rgba(b.c,0));
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(bx,by,rad,0,6.284); ctx.fill();
+    }
+  }
+  function loop(){
+    if(!document.hidden && (typeof S==="undefined" || S.view==="lab")) draw(performance.now()-t0);
+    rafId = requestAnimationFrame(loop);
+  }
+  size();
+  addEventListener("resize", ()=>{ size(); if(reduce) draw(0); }, {passive:true});
+  addEventListener("pointermove", e=>{
+    px = e.clientX / Math.max(1, innerWidth);
+    py = e.clientY / Math.max(1, innerHeight);
+  }, {passive:true});
+  t0 = performance.now();
+  if(reduce){ draw(0); return; }
+  rafId = requestAnimationFrame(loop);
+}
+
+function initBeakerDrag(){
+  const stage = document.getElementById("beakerStage");
+  if(!stage) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let dragging=false, sx=0, sy=0, sTilt=0, raf=0;
+  function paint(){
+    raf=0;
+    const g = stage.querySelector(".liquidTilt");
+    if(g) g.style.transform = "rotate("+BT.deg.toFixed(2)+"deg)";
+  }
+  function setTilt(v){
+    BT.deg = Math.max(-5, Math.min(5, v));
+    if(!raf) raf = requestAnimationFrame(paint);
+  }
+  stage.addEventListener("pointerdown", e=>{
+    if(e.button && e.button!==0) return;
+    dragging=true; BT.dragging=true; sx=e.clientX; sy=e.clientY; sTilt=BT.deg;
+    stage.classList.add("grabbing");
+    try{ stage.setPointerCapture(e.pointerId); }catch(_){}
+  }, {passive:true});
+  stage.addEventListener("pointermove", e=>{
+    if(!dragging) return;
+    const d = (e.clientX-sx)/Math.max(150, stage.clientWidth);
+    const v = (e.clientY-sy)/Math.max(220, stage.clientHeight);
+    setTilt(sTilt + d*13 + v*3);
+  }, {passive:true});
+  function release(){
+    if(!dragging) return;
+    dragging=false; BT.dragging=false;
+    stage.classList.remove("grabbing");
+    if(reduce) BT.deg = 0;
+    if(!raf) raf = requestAnimationFrame(paint);
+    setTilt(0);
+  }
+  stage.addEventListener("pointerup", release);
+  stage.addEventListener("pointercancel", release);
+  stage.addEventListener("pointerleave", release);
+  if(reduce) return;
+  /* حافظ على الميل عند إعادة رسم البيكر */
+  const mo = new MutationObserver(()=>{
+    const g = stage.querySelector(".liquidTilt");
+    if(g && !dragging && Math.abs(BT.deg) > .01) g.style.transform = "rotate("+BT.deg.toFixed(2)+"deg)";
+  });
+  mo.observe(stage, {childList:true});
+}
+
+function initCardTilt(){
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SEL = ".card,.resCard";
+  let mag=null, raf=0, tx=0, ty=0, touchEl=null, touchR=null;
+  function clear(el){
+    if(!el) return;
+    el.style.transform = "";
+    el.classList.remove("is-tilting");
+  }
+  function apply(el, cx, cy, r){
+    const mx=(cx-r.left)/Math.max(1,r.width), my=(cy-r.top)/Math.max(1,r.height);
+    el.style.setProperty("--mx",(mx*100).toFixed(1)+"%");
+    el.style.setProperty("--my",(my*100).toFixed(1)+"%");
+    el.classList.add("is-tilting");
+    if(reduce) return;
+    tx=(my-.5)*-9; ty=(mx-.5)*10;
+    if(!raf) raf=requestAnimationFrame(()=>{
+      raf=0;
+      if(mag) mag.style.transform="translateY(-4px) perspective(820px) rotateX("+tx.toFixed(2)+"deg) rotateY("+ty.toFixed(2)+"deg)";
+    });
+  }
+  document.addEventListener("pointermove", e=>{
+    if(e.pointerType!=="mouse"){
+      if(touchEl && e.pointerType==="touch" && touchR) apply(touchEl, e.clientX, e.clientY, touchR);
+      return;
+    }
+    const el = e.target.closest ? e.target.closest(SEL) : null;
+    if(mag && mag!==el) clear(mag);
+    mag = el;
+    if(el) apply(el, e.clientX, e.clientY, el.getBoundingClientRect());
+  }, {passive:true});
+  document.addEventListener("pointerout", e=>{
+    if(mag && !mag.contains(e.relatedTarget)){ clear(mag); mag=null; }
+  }, {passive:true});
+  document.addEventListener("pointerdown", e=>{
+    if(e.pointerType==="mouse") return;
+    const el = e.target.closest ? e.target.closest(SEL) : null;
+    if(!el) return;
+    touchEl = el; touchR = el.getBoundingClientRect();
+  }, {passive:true});
+  function endTouch(){ if(touchEl){ clear(touchEl); touchEl=null; touchR=null; } }
+  document.addEventListener("pointerup", endTouch, {passive:true});
+  document.addEventListener("pointercancel", endTouch, {passive:true});
+  addEventListener("scroll", ()=>{ if(touchEl) endTouch(); }, {passive:true});
+}
+
+function initMagnet(){
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur=null;
+  function clear(el){
+    if(!el) return;
+    el.style.transform=""; el.classList.remove("mag-on");
+  }
+  document.addEventListener("pointermove", e=>{
+    if(e.pointerType!=="mouse" || reduce) return;
+    const el = e.target.closest ? e.target.closest(".btn.primary") : null;
+    if(cur && cur!==el) clear(cur);
+    cur = el;
+    if(!el) return;
+    const r=el.getBoundingClientRect();
+    const dx=(e.clientX-(r.left+r.width/2))/Math.max(1,r.width);
+    const dy=(e.clientY-(r.top+r.height/2))/Math.max(1,r.height);
+    el.style.setProperty("--bx",(((e.clientX-r.left)/r.width)*100).toFixed(1)+"%");
+    el.style.setProperty("--by",(((e.clientY-r.top)/r.height)*100).toFixed(1)+"%");
+    el.classList.add("mag-on");
+    el.style.transform="translate("+(dx*9).toFixed(1)+"px,"+(dy*7-1).toFixed(1)+"px)";
+  }, {passive:true});
+  document.addEventListener("pointerout", e=>{
+    if(cur && !cur.contains(e.relatedTarget)){ clear(cur); cur=null; }
+  }, {passive:true});
+}
+
+function initVisualFX(){
+  try{ initLabAurora(); }catch(_){ }
+  try{ initBeakerDrag(); }catch(_){ }
+  try{ initCardTilt(); }catch(_){ }
+  try{ initMagnet(); }catch(_){ }
+}
+initVisualFX();
 
 </script>
 </body>
