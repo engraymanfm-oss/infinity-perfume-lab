@@ -4333,15 +4333,16 @@ function layerRecs(base, k){
     if(pa.layer[0] < 0.24 && pb.layer[0] > 0.30) comp += 1;
     if(pa.layer[2] > 0.45 && pb.layer[2] < 0.30) comp += 0.7;
     if(pb.layer[2] > 0.60 && pa.layer[2] > 0.45) comp -= 0.4;
-    /* ترشّي عطرين كلاهما خفيف الافتتاحية أو كلاهما ثقيل القاعدة يضيف القليل */
-    if(pa.layer[0] > 0.30 && pb.layer[0] > 0.30) comp -= 0.6;
-    if(pa.layer[2] > 0.50 && pb.layer[2] > 0.50) comp -= 0.5;
+    /* ترشّي عطرين كلاهما خفيف الافتئتاحية أو كلاهما ثقيل القاعدة يضيف القليل */
+    let pen = 0;
+    if(pa.layer[0] > 0.30 && pb.layer[0] > 0.30) pen += 0.14;
+    if(pa.layer[2] > 0.50 && pb.layer[2] > 0.50) pen += 0.12;
     comp = Math.max(0, Math.min(1.3, comp));
     const sharedAcc = [];
     pa.acc.forEach(x=>{ if(pb.acc.has(x)) sharedAcc.push(x); });
     const sa = sharedAcc.length / Math.max(1, Math.min(pa.acc.size, pb.acc.size));
     const qual = Math.max(0, Math.min(1, ((q.r||0) - 3.4)/1.2));
-    const score = 0.34*pair + 0.22*(comp/1.3) + 0.26*sa + 0.10*qual + 0.08*(1 - Math.min(1, jac/0.5));
+    const score = 0.34*pair + 0.22*(comp/1.3) + 0.26*sa + 0.10*qual + 0.08*(1 - Math.min(1, jac/0.5)) - pen;
     out.push({ q, score, comp, jac, sharedAcc });
   });
   out.sort((x,y)=>y.score - x.score);
