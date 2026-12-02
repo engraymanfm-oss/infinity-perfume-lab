@@ -908,8 +908,8 @@ header.top{
 .beakerPanel{position:relative;overflow:hidden}
 .beakerStage{position:relative;min-height:404px;display:grid;place-items:center;
   padding-block:2px 0;padding-inline-start:calc(118px + 6px);padding-inline-end:8px}
-.beakerStage svg{width:min(100%,430px)}
-.beakerPanel.hasResult .beakerStage svg{width:min(100%,330px)}
+.beakerStage svg{width:min(100%,520px)}
+.beakerPanel.hasResult .beakerStage svg{width:min(100%,390px)}
 
 /* component badges */
 .badgeStack{position:absolute;inset-inline-start:0;top:14%;display:flex;flex-direction:column;gap:8px;
@@ -2956,9 +2956,9 @@ function renderBeaker(){
         <stop offset="100%" stop-color="${shade(washC,10)}" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="glassFill" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".13"/>
-        <stop offset="42%" stop-color="#7FB2E5" stop-opacity=".035"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".14"/>
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".07"/>
+        <stop offset="42%" stop-color="#7FB2E5" stop-opacity=".03"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".08"/>
       </linearGradient>
       <linearGradient id="liqGloss" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".18"/>
@@ -3022,7 +3022,7 @@ function renderBeaker(){
       <radialGradient id="plateGlow"><stop offset="0%" stop-color="#7FB2E5" stop-opacity=".58"/><stop offset="60%" stop-color="#3875B0" stop-opacity=".18"/><stop offset="100%" stop-color="#7FB2E5" stop-opacity="0"/></radialGradient>
       <radialGradient id="baseBloom" cx="50%" cy="50%"><stop offset="0%" stop-color="#F0E1C4" stop-opacity=".55"/><stop offset="100%" stop-color="#F0E1C4" stop-opacity="0"/></radialGradient>
       <radialGradient id="baseBlue" cx="50%" cy="50%"><stop offset="0%" stop-color="#7FB2E5" stop-opacity=".7"/><stop offset="70%" stop-color="#3875B0" stop-opacity=".16"/><stop offset="100%" stop-color="#3875B0" stop-opacity="0"/></radialGradient>
-      <radialGradient id="innerShade" cx="50%" cy="46%" r="62%"><stop offset="58%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".42"/></radialGradient>
+      <radialGradient id="innerShade" cx="50%" cy="46%" r="62%"><stop offset="58%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".30"/></radialGradient>
       <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
       <filter id="soft2"><feGaussianBlur stdDeviation="2.4"/></filter>
     </defs>
@@ -3039,7 +3039,7 @@ function renderBeaker(){
     <g clip-path="url(#glassClip)">
       <rect x="60" y="0" width="300" height="440" fill="#08111f" opacity=".42"/>
       <g class="liquidTilt" style="transform:rotate(${(BT.deg||0).toFixed(2)}deg)">
-      <g class="liquidAll" style="filter:saturate(1.35)">
+      <g class="liquidAll" style="filter:saturate(1.5)">
         <g class="layersAll">${layers}${seams}</g>${wash}
         ${items.length?`<rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqBody)" opacity=".10"/>
         <rect x="30" y="${level.toFixed(1)}" width="360" height="${(h+2).toFixed(1)}" fill="url(#liqDepth)" opacity=".12"/>`: ""}
