@@ -4461,17 +4461,17 @@ function layerAddBoth(baseId, otherId){
 /* ---------- فاجئني بخلطة ---------- */
 const MOODS = [
   { id:"morning", label:"صباحي منعش", ico:"☀️", want:[40,28,32],
-    pool:{ 0:["bergamot","lemon","mandarin","mint","grapefruit"], 1:["orangeblossom","lavender","jasmine","magnolia"], 2:["musk","cedar","ambergris","vetiver"] } },
+    pool:{ 0:["bergamot","lemon","mandarin","mint","grapefruit","petitgrain"], 1:["orangeblossom","jasmine","magnolia","rose"], 2:["musk","cedar","ambergris","vetiver"] } },
   { id:"summer", label:"صيفي بارد", ico:"🧊", want:[38,27,35],
-    pool:{ 0:["lime","grapefruit","marine","mint","bergamot"], 1:["magnolia","orangeblossom","jasmine","petitgrain"], 2:["musk","vetiver","ambergris","cedar"] } },
+    pool:{ 0:["lime","grapefruit","marine","mint","bergamot","mandarin"], 1:["magnolia","orangeblossom","jasmine","violet"], 2:["musk","vetiver","ambergris","cedar"] } },
   { id:"evening", label:"سهرة فخمة", ico:"🌙", want:[26,30,44],
-    pool:{ 0:["saffron","pinkpepper","bergamot"], 1:["rose","jasmine","ylang","iris"], 2:["oudhindi","leather","ambergris","patchouli","vanilla"] } },
+    pool:{ 0:["pinkpepper","bergamot","mandarin"], 1:["rose","jasmine","ylang","iris","saffron","cardamom"], 2:["oudhindi","leather","ambergris","patchouli","vanilla"] } },
   { id:"oud", label:"عودي دافئ", ico:"🔥", want:[24,26,50],
-    pool:{ 0:["cardamom","cinnamon","saffron"], 1:["rose","patchouli","jasmine"], 2:["oudcambodi","oudhindi","benzoin","ambergris","sandal"] } },
+    pool:{ 0:["pinkpepper","mandarin","bergamot"], 1:["rose","patchouli","jasmine","cinnamon","cardamom","saffron"], 2:["oudcambodi","oudhindi","benzoin","ambergris","sandal"] } },
   { id:"romance", label:"رومانسي حلو", ico:"💗", want:[30,36,34],
     pool:{ 0:["pinkpepper","mandarin","bergamot"], 1:["rose","jasmine","orangeblossom","honey"], 2:["vanilla","tonka","musk","sandal"] } },
   { id:"office", label:"مكتبي نظيف", ico:"💼", want:[34,32,34],
-    pool:{ 0:["bergamot","petitgrain","pinkpepper","lemon"], 1:["lavender","iris","sage","violet"], 2:["musk","cedar","vetiver","cashmeran"] } }
+    pool:{ 0:["bergamot","petitgrain","pinkpepper","lemon","lavender"], 1:["iris","sage","violet","orangeblossom"], 2:["musk","cedar","vetiver","cashmeran"] } }
 ];
 let moodSel = MOODS[0].id;
 function paintMood(){
@@ -4493,7 +4493,15 @@ function buildMood(){
   const m = MOODS.find(x=>x.id===moodSel) || MOODS[0];
   const items = [];
   [0,1,2].forEach(L=>{
-    const pool = shuffle((m.pool[L]||[]).filter(id=>MATS.some(x=>x.id===id))).slice(0,2);
+    let pool = shuffle((m.pool[L]||[]).filter(id=>{
+      const mat = MATS.find(x=>x.id===id);
+      return !!mat && mat.layer === L;
+    }));
+    if(pool.length < 2){
+      const extra = shuffle(MATS.filter(x=>x.layer === L && pool.indexOf(x.id) < 0)).map(x=>x.id);
+      pool = pool.concat(extra);
+    }
+    pool = pool.slice(0,2);
     const first = Math.round(m.want[L]*0.58);
     const parts = [first, m.want[L]-first];
     pool.forEach((id,i)=>{
