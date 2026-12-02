@@ -4506,12 +4506,11 @@ function suggestNotes(){
     out.push(m);
   }
   return out.map(m=>{
-    const weak = layerW[m.layer] < 10;
     let why;
     if(m.layer === target && m.fam === dom) why = `+${LAYER_AR[m.layer]} من عائلة ${FAM[m.fam]||""}`;
-    else if(m.layer === target && weak) why = `يكمل ${LAYER_AR[m.layer]} الناقصة`;
-    else if(m.layer === target) why = `يقوّي ${LAYER_AR[m.layer]}`;
-    else why = `يناغم ${famLabel(dom)}`;
+    else if(m.layer === target) why = `يكمل ${LAYER_AR[m.layer]}`;
+    else if(pairAff(dom, m.fam) >= 0.8) why = `يناغم ${famLabel(dom)}`;
+    else why = `يوازن ${famLabel(dom)}`;
     return { m, why };
   });
 }
