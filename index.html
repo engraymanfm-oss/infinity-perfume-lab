@@ -3968,6 +3968,46 @@ const idfOf = k => Math.log((NTOT+1)/((NOTE_DF.get(k)||1)+0.5));
 const WL = [1, 1.18, 1.32];
 
 const NOTE_LABEL = new Map();
+/* خريطة العائلات من نص العطر وأكورداته (فهرس FAM) — أدقّ من مؤشرات نوتات المصدر */
+const FAM_RULES = [
+  [5, /شرقي|عود/],
+  [6, /جلد|جلود/],
+  [7, /عنبر|مسك|بلسم|أمبر/],
+  [8, /جورماند|فانيليا|حلو|كراميل|تونكا|عسل/],
+  [2, /زهر|فلور/],
+  [0, /حمض/],
+  [1, /فواكه|فاكه/],
+  [3, /توابل|حار|سبايس/],
+  [4, /خشب|وود|wood/],
+  [9, /أرومات|ارومات|عشب|فوجير|لافندر/],
+  [10, /مائي|بحر|أكوا|aqua|مارين/],
+  [11, /دخان|مدخن|بخور|smoke/],
+  [12, /طحلب|تشيبر|تراب|moss/],
+  [13, /بودر|powder|ناعم/]
+];
+function famVector(p){
+  const tokens = [];
+  String(p.f || "").split(/\s*[-–—،,\/]\s*/).forEach((t,i)=>{ if(t && t.trim()) tokens.push([t.trim(), i === 0 ? 3 : 2]); });
+  (p.ft || []).forEach(t=>{ if(t) tokens.push([t, 1]); });
+  const sc = {};
+  tokens.forEach(token=>{
+    FAM_RULES.forEach(rule=>{ if(rule[1].test(token[0])) sc[rule[0]] = (sc[rule[0]]||0) + token[1]; });
+  });
+  const tot = Object.keys(sc).reduce((a,k)=>a + sc[k], 0);
+  const out = {};
+  if(tot) Object.keys(sc).forEach(k=>{ out[+k] = sc[k]/tot; });
+  return out;
+}
+const FAM_ADJ = {
+  "الجلود":"جلدي", "الجلد":"جلدي", "جلدي":"جلدي", "جلود":"جلدي",
+  "شرقي":"شرقي", "خشبي":"خشبي", "أخشاب":"خشبي", "زهري":"زهري", "زهور":"زهري",
+  "فواكه":"فاكهي", "فاكهي":"فاكهي", "حمضيات":"حمضي", "حمضي":"حمضي",
+  "أروماتك":"أروماتي", "أروماتيك":"أروماتي", "أعشاب":"عشبي", "عشبي":"عشبي",
+  "تشيبر":"تشيبر", "فوجير":"فوجير", "جورماند":"غورماندي", "حلويات":"غورماندي",
+  "مسك":"مسكي", "مسكي":"مسكي", "عنبر":"عنبري", "عنبري":"عنبري",
+  "عود":"عودي", "توابل":"حار", "حار":"حار", "مائي":"مائي", "مائية":"مائي",
+  "ترابي":"ترابي", "بودري":"بودري", "بودرة":"بودري", "دخان":"مدخن", "طحالب":"طحلبي"
+};
 const PROF = new Map();
 DATA.forEach(p=>{
   const w = new Map(), acc = new Set(), ft = new Set(), notes = new Set();
@@ -3983,13 +4023,18 @@ DATA.forEach(p=>{
   const fam = {}, lay = [0,0,0];
   p.nt.forEach(n=>{ fam[n[2]] = (fam[n[2]]||0)+1; lay[n[1]]++; });
   const totN = p.nt.length || 1, totL = lay.reduce((a,b)=>a+b,0) || 1;
-  const famShare = {};
-  Object.keys(fam).forEach(k=>{ famShare[+k] = fam[k]/totN; });
+  const noteShare = {};
+  Object.keys(fam).forEach(k=>{ noteShare[+k] = fam[k]/totN; });
+  const fv = famVector(p);
+  const famShare = Object.keys(fv).length ? fv : noteShare;
   let dom = 14, best = 0;
   Object.keys(famShare).forEach(k=>{ if(famShare[k] > best){ best = famShare[k]; dom = +k; } });
-  PROF.set(String(p.id), { w, acc, ft, notes, famShare, dom, layer: lay.map(x=>x/totL) });
+  const fFirst = String(p.f || "").split(/\s*[-–—،,\/]\s*/).map(t=>t.trim()).filter(Boolean)[0] || "";
+  const domLabel = fFirst ? (FAM_ADJ[fFirst] || fFirst) : famLabel(dom);
+  PROF.set(String(p.id), { w, acc, ft, notes, famShare, dom, domLabel, layer: lay.map(x=>x/totL) });
 });
 const profOf = p => PROF.get(String(p.id));
+const plab = pr => (pr && (pr.domLabel || famLabel(pr.dom))) || "متنوع";
 
 function jacard(a,b){
   if(!a.size || !b.size) return 0;
@@ -4041,7 +4086,7 @@ function sharedTxt(sim, p){
     const names = sim.shared.map(k=>NOTE_LABEL.get(k) || k).slice(0,3);
     return "مشترك: " + names.join(" · ") + (sim.shared.length>3 ? " +"+(sim.shared.length-3) : "");
   }
-  return "عائلات متقاربة: " + famLabel(profOf(p).dom);
+  return "عائلات متقاربة: " + plab(profOf(p));
 }
 
 /* ---------- التقاء العائلات للترشّي ---------- */
@@ -4155,7 +4200,7 @@ function cmpChips(p, layer, sharedSet){
 }
 function verdict(a, b, sim){
   const pa = profOf(a), pb = profOf(b);
-  const fa = famLabel(pa.dom), fb = famLabel(pb.dom);
+  const fa = plab(pa), fb = plab(pb);
   const out = [];
   const aBase = pa.layer[2], bBase = pb.layer[2], aTop = pa.layer[0], bTop = pb.layer[0];
   out.push(`<b>${esc(a.n)}</b> ${esc(fa)} · <b>${esc(b.n)}</b> ${esc(fb)}.`);
@@ -4312,13 +4357,13 @@ function layerWhy(base, q, ev){
   const pa = profOf(base), pb = profOf(q);
   const parts = [];
   if(pb.layer[0] > pa.layer[0] + 0.06 && pb.layer[0] > 0.26)
-    parts.push(`يفتح بطبقة ${famLabel(pb.dom)} فوق ${famLabel(pa.dom)}`);
+    parts.push(`يفتح بطبقة ${plab(pb)} فوق ${plab(pa)}`);
   if(pa.layer[2] > 0.42 && pb.layer[2] < 0.30)
     parts.push("قاعدته أخف فلا تُثقل قاعدة عطرك");
   if(ev.sharedAcc.length)
     parts.push(`يتشاركان ${accLabel(base, ev.sharedAcc[0])} فيتماسكان بلا تصادم`);
   if(!parts.length)
-    parts.push(`ثنائية ${famLabel(pa.dom)} و${famLabel(pb.dom)} تمنح العطر عمقًا جديدًا`);
+    parts.push(`ثنائية ${plab(pa)} و${plab(pb)} تمنح العطر عمقًا جديدًا`);
   return parts.slice(0,2).join(" · ");
 }
 function renderLayer(){
@@ -4338,7 +4383,7 @@ function renderLayer(){
     <div style="min-width:0">
       <b>${esc(base.n)}</b>
       <span>${esc(base.bAr||base.b)}</span>
-      <em>${famLabel(pa.dom)} · قاعدة ${Math.round(pa.layer[2]*100)}% من نوتاته · ★ ${base.r.toFixed(2)}</em>
+      <em>${plab(pa)} · قاعدة ${Math.round(pa.layer[2]*100)}% من نوتاته · ★ ${base.r.toFixed(2)}</em>
     </div>
     <button class="layerChg" type="button" data-layerreset="1">تغيير</button>`;
   const list = layerRecs(base, 5);
@@ -4353,7 +4398,7 @@ function renderLayer(){
           <span class="lBrand">${esc(q.bAr||q.b)}</span>
           <span class="lWhy">${esc(layerWhy(base,q,{sharedAcc}))}</span>
           <span class="lTags">
-            <span class="tag">${famLabel(profOf(q).dom)}</span>
+            <span class="tag">${plab(profOf(q))}</span>
             ${profOf(q).layer[0] > pa.layer[0] + 0.06 ? '<span class="tag">+افتتاحية</span>' : ""}
             ${sharedAcc.length ? '<span class="tag">أكورد مشترك</span>' : ""}
           </span>
