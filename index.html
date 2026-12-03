@@ -1695,13 +1695,13 @@ body.sheetOpenObs .cmpTray{display:none!important}
 
 <header class="top">
   <div class="wrap topIn">
-    <div class="brand">
-      <img class="brandBadge" alt="Infinity Perfume — The ∞ Engineer" src="icons/mark-96.png">
-      <div class="brandTxt">
+    <button class="brand" id="brandBtn" type="button" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="pfAbout" title="بطاقة المؤسس — The ∞ Engineer" aria-label="بطاقة المؤسس — The ∞ Engineer · مختبر العطور">
+      <img class="brandBadge" alt="" src="icons/mark-96.png" width="46" height="46">
+      <span class="brandTxt">
         <b>The ∞ Engineer</b>
         <span>مختبر العطور · AROMA LAB</span>
-      </div>
-    </div>
+      </span>
+    </button>
     <div class="tabs" role="tablist" aria-label="أقسام المختبر">
       <span class="tabLeaf" aria-hidden="true"></span>
       <button role="tab" id="tabCatalog" aria-selected="true" data-view="catalog">كتالوج العطور</button>
@@ -1954,6 +1954,122 @@ body.sheetOpenObs .cmpTray{display:none!important}
     <div id="favPanel"><div id="favList"></div></div>
     <div id="blendPanel" hidden><div id="blendsList"></div></div>
     <div class="modalBtns"><button class="btn ghost" data-close="savedWrap" type="button">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- ===== v1.9 · بطاقة المؤسس — تُفتح من الشعار واسم المنصة في الهيدر ===== -->
+<style>
+/* المُشغّل: الشعار + الاسم قابلان للضغط، مع إشارة تحويم لطيفة */
+.brand{cursor:pointer;text-align:start;padding:6px 9px;margin-inline-start:-9px;border-radius:16px;
+  transition:background .25s ease,box-shadow .25s ease,transform .18s ease;outline:none}
+.brand .brandTxt{display:block}
+.brand .brandTxt b,.brand .brandTxt span{transition:text-shadow .25s ease,color .25s ease}
+.brand:hover,.brand:focus-visible{background:rgba(240,225,196,.055);box-shadow:inset 0 0 0 1px rgba(240,225,196,.14)}
+.brand:hover .brandBadge,.brand:focus-visible .brandBadge{
+  border-color:rgba(240,225,196,.62);
+  box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 0 3px rgba(240,225,196,.16),0 0 22px rgba(240,225,196,.34)}
+.brand:hover .brandTxt b,.brand:focus-visible .brandTxt b{text-shadow:0 0 18px rgba(240,225,196,.5)}
+.brand:hover .brandTxt span,.brand:focus-visible .brandTxt span{color:rgba(222,214,194,.86)}
+.brand:active{transform:scale(.985)}
+.brand:focus-visible{outline:2px solid rgba(240,225,196,.55);outline-offset:3px}
+.brandBadge{transition:box-shadow .25s ease,border-color .25s ease}
+
+/* البطاقة: متمركزة دائمًا — جوال وسطح مكتب — كأنها رسالة من المؤسس */
+#pfAbout{position:fixed;inset:0;z-index:480;display:flex;align-items:center;justify-content:center;
+  padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#pfAbout[hidden]{display:none}
+.pfBack{position:absolute;inset:0;background:radial-gradient(620px 420px at 50% 8%,rgba(11,60,122,.60),rgba(3,10,24,.94) 62%),rgba(3,10,24,.90);animation:pfFade .22s ease}
+@keyframes pfFade{from{opacity:0}to{opacity:1}}
+.pfCard{position:relative;display:flex;flex-direction:column;width:min(560px,100%);
+  max-height:88vh;max-height:88dvh;overflow:hidden;
+  background:linear-gradient(170deg,#0A2F5C 0%,#04203F 48%,#030A18 100%);
+  border:1px solid rgba(240,225,196,.30);border-radius:22px;
+  box-shadow:0 26px 64px rgba(3,10,24,.80),0 0 0 1px rgba(127,178,229,.10) inset;
+  animation:pfPop .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes pfPop{from{transform:translateY(16px) scale(.975);opacity:0}to{transform:none;opacity:1}}
+.pfScroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:26px 22px 20px;text-align:center}
+.pfX{position:absolute;z-index:3;top:10px;inset-inline-end:12px;width:34px;height:34px;border-radius:50%;padding:0;
+  background:rgba(3,10,24,.78);border:1px solid rgba(127,178,229,.42);color:#F0E1C4;
+  font-family:inherit;font-size:.92rem;line-height:1;cursor:pointer;transition:color .2s,border-color .2s,transform .25s}
+.pfX:hover{color:#fff;border-color:rgba(240,225,196,.75);transform:rotate(90deg)}
+.pfMark{width:clamp(76px,21vw,94px);margin:2px auto 10px;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(127,178,229,.40);background:#04203F;
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.9),0 0 26px -6px rgba(127,178,229,.30)}
+.pfMark img{display:block;width:100%;height:auto}
+.pfTitle{margin:0;font-family:'STC Forward','Cairo',serif;font-weight:800;line-height:1.2;letter-spacing:.01em;
+  font-size:clamp(1.28rem,5.4vw,1.62rem);
+  background:linear-gradient(180deg,#FFF9EC 4%,#F0E1C4 52%,#C6A56E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pfTitle span{white-space:nowrap}
+.pfSub{margin-top:7px;font-size:clamp(.72rem,3vw,.8rem);letter-spacing:.30em;color:rgba(222,214,194,.66)}
+.pfDiv{height:1px;width:70px;margin:15px auto 16px;background:linear-gradient(90deg,transparent,rgba(240,225,196,.62),transparent)}
+.pfBio{margin:0 0 12px;color:rgba(222,214,194,.88);font-size:clamp(.84rem,3.3vw,.92rem);line-height:2;text-align:center}
+.pfBio:last-of-type{margin-bottom:0}
+.pfGold{color:#F0E1C4;font-weight:700;text-shadow:0 0 16px rgba(240,225,196,.55)}
+.pfName{white-space:nowrap}
+.pfFoot{position:relative;margin-top:18px;padding-top:15px;font-family:'STC Forward','Cairo',serif;
+  color:#F0E1C4;font-size:clamp(.92rem,3.8vw,1.04rem);letter-spacing:.2px;text-shadow:0 0 20px rgba(240,225,196,.34)}
+.pfFoot::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:84px;height:1px;background:linear-gradient(90deg,transparent,rgba(240,225,196,.5),transparent)}
+/* أعمالنا المميزة — صف مرن، أي مشروع جديد يُضاف كطفل آخر */
+.pfWorks{display:flex;flex-direction:column;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(127,178,229,.13)}
+.pfWorksT{color:rgba(222,214,194,.74);font-size:.81rem;letter-spacing:.01em;margin-bottom:10px}
+.pfWorksGrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;max-width:366px}
+.pfWork{position:relative;flex:1 1 132px;max-width:172px;display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:13px 10px 11px;text-decoration:none;border-radius:15px;
+  background:linear-gradient(135deg,rgba(11,60,122,.58),rgba(0,34,75,.55));
+  border:1px solid rgba(240,225,196,.24);transition:border-color .22s,transform .22s,box-shadow .22s}
+.pfWork:hover,.pfWork:focus-visible{border-color:rgba(240,225,196,.62);transform:translateY(-2px);
+  box-shadow:0 12px 26px -16px rgba(240,225,196,.55);outline:none}
+.pfWork:hover .pfWorkGo,.pfWork:focus-visible .pfWorkGo{opacity:.95}
+.pfWorkIc{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;object-fit:cover;
+  background:#04203F;border:1px solid rgba(127,178,229,.42);padding:5px}
+.pfWorkIc svg{display:block;width:100%;height:auto;overflow:visible}
+.pfWorkIc path{fill:none;stroke:url(#pfGrad);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.pfWorkTxt{display:flex;flex-direction:column;gap:0;text-align:center;min-width:0;max-width:100%}
+.pfWorkTxt b{color:#FFF9EC;font-size:.79rem;font-weight:700;line-height:1.4}
+.pfWorkTxt small{color:rgba(222,214,194,.72);font-size:.69rem;line-height:1.45}
+.pfWorkGo{position:absolute;top:5px;inset-inline-end:8px;color:#F0E1C4;font-size:.72rem;line-height:1;opacity:.4;transition:opacity .2s}
+body.pfLock{overflow:hidden}
+@media (max-width:380px){
+  .pfScroll{padding:24px 16px 16px}
+  .pfWork{flex:1 1 100%;max-width:none}
+}
+</style>
+
+<div id="pfAbout" role="dialog" aria-modal="true" aria-labelledby="pfTitle" aria-describedby="pfBio1" hidden>
+  <div class="pfBack" aria-hidden="true"></div>
+  <div class="pfCard" role="document">
+    <button class="pfX" type="button" aria-label="إغلاق بطاقة المؤسس" data-pfclose>✕</button>
+    <div class="pfScroll">
+    <div class="pfMark">
+      <img src="icons/mark-96.png" alt="شعار Infinity Perfume Lab" width="94" height="94" loading="lazy" decoding="async">
+    </div>
+    <h2 class="pfTitle" id="pfTitle">Infinity <span>Perfume Lab</span></h2>
+    <div class="pfSub">مختبر العطور</div>
+    <div class="pfDiv" aria-hidden="true"></div>
+    <p class="pfBio" id="pfBio1">أهلاً بك في <b class="pfGold">Infinity Perfume Lab</b> — منصةٌ صمّمها وبناها <span class="pfName"><b class="pfGold">The ∞ Engineer</b> — م. أيمن مجلد</span>.</p>
+    <p class="pfBio">تعيش فيها متعة صناعة عطرك الخاص، وتجربة الخلط وتخيّل الرائحة؛ رحلةٌ تنقلك من مشتري وهاوٍ للعطور إلى محترف ومبتكر لذوقك وتوقيعك الخاص — ابتكر عطرك المميز.</p>
+    <p class="pfBio">تأسست في <b class="pfGold">29 نوفمبر 2026</b>، لتكون مختبرك الإبداعي لعالم العطور.</p>
+    <div class="pfFoot">إنفينيتي بيرفيوم... عطرٌ بتوقيع لا ينتهي</div>
+    <div class="pfWorks">
+      <div class="pfWorksT">شاهد أعمالنا المميزة:</div>
+      <div class="pfWorksGrid">
+        <!-- مشروع 1 — Infinity Platform (أضف المشاريع القادمة كبطاقات .pfWork أخرى هنا) -->
+        <a class="pfWork" href="https://engraymanfm-oss.github.io/infinity-platform/" target="_blank" rel="noopener noreferrer" aria-label="Infinity Platform — المنصة الشاملة (يفتح في تبويب جديد)">
+          <span class="pfWorkIc" aria-hidden="true">
+            <svg viewBox="0 0 200 120">
+              <defs><linearGradient id="pfGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7FB2E5"/><stop offset=".5" stop-color="#F0E1C4"/><stop offset="1" stop-color="#3875B0"/>
+              </linearGradient></defs>
+              <path d="M100 60 C100 18 160 18 160 60 C160 102 100 102 100 60 C100 18 40 18 40 60 C40 102 100 102 100 60 Z"/>
+            </svg>
+          </span>
+          <span class="pfWorkTxt"><b>Infinity Platform</b><small>المنصة الشاملة</small></span>
+          <span class="pfWorkGo" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    </div>
   </div>
 </div>
 
@@ -5191,6 +5307,63 @@ function init(){
 init();
 })();
 
+</script>
+
+<script>
+/* v1.9 · بطاقة المؤسس — تُفتح من الشعار واسم المنصة في الهيدر
+   زر حقيقي + Enter/Space، إغلاق بالخلفية وEscape و×، حصر التركيز داخل البطاقة، وقفل تمرير الصفحة */
+(function(){
+  'use strict';
+  var btn = document.getElementById('brandBtn');
+  var modal = document.getElementById('pfAbout');
+  if(!btn || !modal) return;
+  var card = modal.querySelector('.pfCard');
+  var xBtn = modal.querySelector('.pfX');
+  var lastFocus = null, hideT = 0;
+
+  function open(e){
+    if(e && e.preventDefault) e.preventDefault();
+    if(!modal.hidden) return;
+    if(hideT){ clearTimeout(hideT); hideT = 0; }
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('pfLock');
+    requestAnimationFrame(function(){ modal.classList.add('on'); });
+    try{ xBtn.focus({preventScroll:true}); }catch(err){ try{ xBtn.focus(); }catch(e2){} }
+  }
+
+  function close(){
+    if(modal.hidden) return;
+    modal.classList.remove('on');
+    document.body.classList.remove('pfLock');
+    hideT = setTimeout(function(){ modal.hidden = true; hideT = 0; }, 220);
+    try{ if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true}); }catch(err){}
+  }
+
+  window.__pfAbout = {open:open, close:close};
+
+  btn.addEventListener('click', open);
+  btn.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); open(e); }
+  });
+
+  modal.addEventListener('click', function(e){
+    var t = e.target;
+    if(t && t.closest && (t.closest('[data-pfclose]') || !t.closest('.pfCard'))) close();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key === 'Escape'){ e.preventDefault(); close(); return; }
+    if(e.key === 'Tab'){
+      var f = card.querySelectorAll('button:not([disabled]),a[href]');
+      if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  }, true);
+})();
 </script>
 </body>
 </html>
