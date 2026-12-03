@@ -1868,9 +1868,12 @@ header.top{background:rgba(7,11,24,.97);border-bottom:1px solid var(--line)}
 .tabs button{color:var(--txt-2);font-weight:500}
 .tabs button[aria-selected="true"]{color:var(--gold-hi)!important;font-weight:700}
 .seg{background:var(--surface);border:1px solid var(--line)}
-.seg .segLeaf{background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.5);box-shadow:none}
+.seg .segLeaf{display:none}
 .seg button{color:var(--txt-2)}
-.seg button[aria-pressed="true"]{color:var(--gold-hi)!important}
+.seg button[aria-pressed="true"]{
+  color:var(--gold-hi)!important;background:rgba(201,162,39,.16)!important;
+  box-shadow:inset 0 0 0 1px rgba(201,162,39,.5)!important;
+}
 
 /* ---------- البطاقات والألواح: نمط واحد ---------- */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:none}
@@ -1880,7 +1883,7 @@ header.top{background:rgba(7,11,24,.97);border-bottom:1px solid var(--line)}
 }
 @media (hover:hover) and (pointer:fine){.card:hover{border-color:rgba(201,162,39,.42)}}
 .cardBody{border-top:1px solid var(--line)}
-.cardBrand{color:var(--txt-3)}
+.cardBrand{color:var(--txt-2)}
 .cardName{color:var(--txt);letter-spacing:0}
 .cardMeta{color:var(--txt-2)}
 .stars{color:var(--gold)}
@@ -1901,7 +1904,7 @@ header.top{background:rgba(7,11,24,.97);border-bottom:1px solid var(--line)}
 /* ---------- العناوين والصياغة ---------- */
 .catTitle h2,.resHead h3,.labHead h2,.sheetInfo h2,.dnaInfo h2,.modal h3{color:var(--txt);letter-spacing:0}
 .pHead h3,.resCard h4,.gSec h4,.calc h4,.result h3{color:var(--gold);letter-spacing:.16em}
-.kicker,.labHead .kicker{color:var(--txt-3)}
+.kicker,.labHead .kicker{color:var(--txt-2)}
 .catTitle p{color:var(--txt-2)}
 .heroTitle h2{background:linear-gradient(180deg,#FFF7E4 0%,#E8C86A 48%,#C9A227 100%);-webkit-background-clip:text;background-clip:text;filter:none}
 .heroTitle .kicker{color:rgba(201,162,39,.8)}
@@ -1932,7 +1935,7 @@ header.top{background:rgba(7,11,24,.97);border-bottom:1px solid var(--line)}
   background:rgba(201,162,39,.16)!important;border-color:rgba(201,162,39,.55)!important;
   color:var(--gold-hi)!important;box-shadow:none!important;font-weight:700;
 }
-.facetLabel{color:var(--txt-3);letter-spacing:.14em}
+.facetLabel{color:var(--txt-2);letter-spacing:.14em}
 .resultCount{color:var(--txt-2)}
 .resultCount b{color:var(--gold-hi)}
 
@@ -1991,8 +1994,8 @@ header.top{background:rgba(7,11,24,.97);border-bottom:1px solid var(--line)}
 .toast span{background:linear-gradient(180deg,#F0D98F,#C9A227);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 
 /* ---------- الفوتر ---------- */
-footer.foot{border-top:1px solid var(--line);color:var(--txt-3);gap:8px 16px}
-footer.foot span:first-child{color:var(--txt-2)}
+footer.foot{border-top:1px solid var(--line);color:var(--txt-2);gap:8px 16px}
+footer.foot span:first-child{color:var(--txt)}
 
 /* ---------- الجوال: الأدوات صفًّا كاملا بأسماء مقروءة ---------- */
 @media (max-width:900px){
