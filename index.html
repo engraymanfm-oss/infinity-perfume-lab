@@ -2223,17 +2223,17 @@ footer.foot span:first-child{color:var(--txt)}
       <button class="langBtn" id="btnLang" type="button" data-notr title="Switch to English" aria-label="Switch to English" aria-pressed="false"><span class="lA">ع</span><span class="lS">/</span><span class="lE">E</span></button>
       <button class="icobtn" id="btnCmp" title="قارن عطرين" aria-label="مقارنة العطور">
         <svg viewBox="0 0 24 24"><path d="M12 3v18M7 6h10M5 6l-2 5a3 3 0 0 0 6 0L7 6M17 6l-2 5a3 3 0 0 0 6 0l-2-5"/><path d="M8 21h8"/></svg>
-        <span class="icoLab">مقارنة</span>
+        <span class="icoLab" id="icoLabCmp" data-notr>مقارنة</span>
         <span class="badgeCount" id="cmpBadge" hidden>0</span>
       </button>
       <button class="icobtn" id="btnFavs" title="المفضلة والخلطات" aria-label="المفضلة والخلطات">
         <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.4 12 20 12 20z"/></svg>
-        <span class="icoLab">المفضلة</span>
+        <span class="icoLab" id="icoLabFav" data-notr>المفضلة</span>
         <span class="badgeCount" id="favBadge" hidden>0</span>
       </button>
       <button class="icobtn" id="btnAbout" title="عن المختبر" aria-label="عن المختبر">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.7v.4"/><path d="M12 17h.01"/></svg>
-        <span class="icoLab">عن المختبر</span>
+        <span class="icoLab" id="icoLabAbout" data-notr>عن المختبر</span>
       </button>
     </div>
   </div>
@@ -8628,13 +8628,20 @@ function paintSel(){
   var out = el('palOut'); if(!out) return;
   out.querySelectorAll('[data-i]').forEach(function(el2){ el2.classList.toggle('on', +el2.getAttribute('data-i') === SEL); });
 }
+/* v3.0 · أسماء أزرار الهيدر بالعربية/الإنجليزية (نصوص بلا اعتماد على القاموس) */
+function syncToolLabels(){
+  var map = {icoLabCmp:['مقارنة','Compare'], icoLabFav:['المفضلة','Favorites'], icoLabAbout:['عن المختبر','About'], icoLabHub:['الإعدادات','Settings']};
+  Object.keys(map).forEach(function(k){
+    var e = document.getElementById(k);
+    if(e) e.textContent = L(map[k][0], map[k][1]);
+  });
+}
 function refreshTexts(){
   var orb = el('aromaOrb');
   if(orb){ orb.setAttribute('title', L('مساعد إنفنيتي — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)')); orb.setAttribute('aria-label', L('مساعد إنفنيتي','Infinity Assistant')); }
   var hubBtn0 = document.getElementById('btnAiHub');
   if(hubBtn0){ hubBtn0.setAttribute('title', L('إعدادات المساعد — API والصوت والترجمة','Assistant settings — API, voice, translation')); hubBtn0.setAttribute('aria-label', L('إعدادات المساعد','Assistant settings')); }
-  var hubLab0 = document.getElementById('hubLab');
-  if(hubLab0) hubLab0.textContent = L('الإعدادات','Settings');
+  syncToolLabels();
   var hubBox0 = el('aiHub');
   if(hubBox0 && hubBox0.classList.contains('on')){
     var ht0 = el('hubTitle'); if(ht0) ht0.textContent = L('إعدادات المساعد','Assistant settings');
@@ -9344,8 +9351,9 @@ function wireHubButton(){
   b.setAttribute('data-notr','');
   b.title = L('إعدادات المساعد — API والصوت والترجمة','Assistant settings — API, voice, translation');
   b.setAttribute('aria-label', L('إعدادات المساعد','Assistant settings'));
-  b.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.11A1.7 1.7 0 0 0 4.67 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.11A1.7 1.7 0 0 0 15.1 4.67a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.03c.12.63.63 1.09 1.27 1.09H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49.88z"/></svg><span class="icoLab" id="hubLab">الإعدادات</span>';
+  b.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.11A1.7 1.7 0 0 0 4.67 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.11A1.7 1.7 0 0 0 15.1 4.67a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.03c.12.63.63 1.09 1.27 1.09H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49.88z"/></svg><span class="icoLab" id="icoLabHub" data-notr>الإعدادات</span>';
   tools.insertBefore(b, tools.firstChild);
+  try{ syncToolLabels(); }catch(e){}
   b.addEventListener('click', function(){ hubOpen('api'); });
 }
 function wireSheet(){
