@@ -8113,11 +8113,11 @@ function msgHTML(m){
     case 'dupematch':
       return '<b>' + L('أقرب 5 عطور لـ ','5 closest perfumes to ') + esc0(m.p.n) + '</b>'
         + '<span class="meta">' + L('محسوبة من تقاطع النوتات والعائلات والأكوردات.','Computed from shared notes, families and accords.') + '</span>'
-        + m.rows.map(function(r){ return rowHTML(r, r.pct ? r.pct + '%' : null); }).join('');
+        + m.rows.map(function(r){ return rowHTML(r, r.pct || null); }).join('');
     case 'layermatch':
       return '<b>' + L('أفضل 5 عطور تُرشّ فوق ','5 best perfumes to layer over ') + esc0(m.p.n) + '</b>'
         + '<span class="meta">' + L('الأقرب توافقًا لا الأكثر شبهًا.','Chosen for harmony, not similarity.') + '</span>'
-        + m.rows.map(function(r){ return rowHTML(r, r.pct ? r.pct + '%' : null); }).join('');
+        + m.rows.map(function(r){ return rowHTML(r, r.pct || null); }).join('');
     case 'web': return webHTML(m);
     case 'stores': return webHTML({ w:null, rows:m.rows });
     case 'none': return '<b>' + L('بحثت في مختبر العطور وفي الإنترنت ولم أجد نتيجة دقيقة.','I searched the lab and the internet and found no exact answer.') + '</b><ul>'
