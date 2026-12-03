@@ -1551,7 +1551,7 @@ html[dir="ltr"] .libFilterPanel .facetLabel{flex-basis:100%;white-space:normal}
 </style>
 <style id="assistantCss">
 /* ==================================================================
-   v2.1 · مساعد إنفنيتي (Infinity Assistant) — مختبر العطور
+   v2.1 · مساعد Infinity (Infinity Assistant) — مختبر العطور
    خفيف على المعالج: بلا backdrop-filter، حركات transform/opacity فقط
    ================================================================== */
 #aromaOrb{position:fixed;inset-inline-end:16px;bottom:16px;z-index:120;width:62px;height:62px;border-radius:50%;padding:0;
@@ -1808,6 +1808,9 @@ body.trayOpen #aromaOrb{bottom:96px}
 .aiRangeRow input[type=range]{flex:1 1 auto;accent-color:#C9A227}
 .aiRangeRow b{color:var(--gold);font-size:11px;min-width:34px;text-align:end;direction:ltr}
 .aiHint{font-size:9.5px;color:var(--muted);line-height:1.7;margin-top:5px}
+.aiHint.bad{color:#e8a3a3}
+.aiSub{display:none;border:1px solid rgba(201,162,39,.12);border-radius:12px;background:rgba(7,11,24,.3);padding:4px 10px 8px;margin-top:9px}
+.aiSub.on{display:block}
 .aiPill{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;border:1px solid rgba(201,162,39,.2);
   border-radius:99px;padding:2px 8px;color:var(--sand);margin-inline-start:6px}
 .aiPill.on{color:#9be0b0;border-color:rgba(155,224,176,.45)}
@@ -2061,7 +2064,7 @@ footer.foot span:first-child{color:var(--txt)}
     </svg>
     <div class="spName">Infinity <b>Perfume</b></div>
     <div class="spBrand">The ∞ Engineer</div>
-    <div class="spTag">إنفينيتي بيرفيوم... عطرٌ بتوقيعٍ لا ينتهي</div>
+    <div class="spTag">Infinity Perfume... عطرٌ بتوقيعٍ لا ينتهي</div>
   </div>
   <button class="spAudio" id="spAudioBtn" type="button" aria-pressed="true" aria-label="كتم صوت المقدمة">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19V5L7.2 9H4z"/><path class="wav" d="M15.4 9.3a4 4 0 0 1 0 5.4"/><path class="wav" d="M18 6.9a7.6 7.6 0 0 1 0 10.2"/></svg>
@@ -2375,7 +2378,7 @@ footer.foot span:first-child{color:var(--txt)}
           </span>
           <div class="heroTitle">
             <span class="kicker">INFINITY PERFUME</span>
-            <h2>إنفينيتي للعطور</h2>
+            <h2>Infinity للعطور</h2>
             <p>فن المزج … علم الإحساس</p>
           </div>
           <span class="heroInf" aria-hidden="true">∞</span>
@@ -2570,7 +2573,7 @@ body.pfLock{overflow:hidden}
     <p class="pfBio" id="pfBio1">أهلاً بك في <b class="pfGold">Infinity Perfume Lab</b> — منصةٌ صمّمها وبناها <span class="pfName"><b class="pfGold">The ∞ Engineer</b> — م. أيمن مجلد</span>.</p>
     <p class="pfBio">تعيش فيها متعة صناعة عطرك الخاص، وتجربة الخلط وتخيّل الرائحة؛ رحلةٌ تنقلك من مشتري وهاوٍ للعطور إلى محترف ومبتكر لذوقك وتوقيعك الخاص — ابتكر عطرك المميز.</p>
     <p class="pfBio">تأسست في <b class="pfGold">29 نوفمبر 2026</b>، لتكون مختبرك الإبداعي لعالم العطور.</p>
-    <div class="pfFoot">إنفينيتي بيرفيوم... عطرٌ بتوقيع لا ينتهي</div>
+    <div class="pfFoot">Infinity Perfume... عطرٌ بتوقيع لا ينتهي</div>
     <div class="pfWorks">
       <div class="pfWorksT">شاهد أعمالنا المميزة:</div>
       <div class="pfWorksGrid">
@@ -2610,7 +2613,7 @@ body.pfLock{overflow:hidden}
       <div class="setRow">
         <div>
           <b>صوت المقدمة</b>
-          <small>مقطع الافتتاح: «إنفينيتي بيرفيوم... عطرٌ بتوقيعٍ لا ينتهي» بصوت منصور وموسيقى هادئة — 5 ثوانٍ عند فتح المختبر.</small>
+          <small>مقطع الافتتاح: «Infinity Perfume... عطرٌ بتوقيعٍ لا ينتهي» بصوت منصور وموسيقى هادئة — 5 ثوانٍ عند فتح المختبر.</small>
         </div>
         <button class="switch on" id="setIntroSound" type="button" role="switch" aria-checked="true" aria-label="صوت المقدمة">
           <i aria-hidden="true"></i><span>مفعّل</span>
@@ -3232,7 +3235,7 @@ function openSheet(id){
         <button class="btn ghost" data-close-sheet>إغلاق</button>
       </div>
       <div class="sheetExtra">
-        <button class="xbtn" type="button" data-aiask="${p.id}">✦ اسأل إنفنيتي عن هذا</button>
+        <button class="xbtn" type="button" data-aiask="${p.id}">✦ اسأل Infinity عن هذا</button>
         <button class="xbtn" type="button" data-dupe="${p.id}">🔍 اعرض عطور تشبهه</button>
         <button class="xbtn" type="button" data-cmp="${p.id}" aria-pressed="false">⚖️ قارن عطرين</button>
         <button class="xbtn" type="button" data-layer="${p.id}">✨ وش أرش فوق عطري؟</button>
@@ -5867,7 +5870,7 @@ function init(){
   syncModeUI();
 }
 init();
-/* v2.1 · واجهة مختصرة لمحرك التشابه والترشّي كي يستخدمها مساعد إنفنيتي */
+/* v2.1 · واجهة مختصرة لمحرك التشابه والترشّي كي يستخدمها مساعد Infinity */
 try{ window.__AROMA_FEATURES__ = { dupesFor:dupesFor, layerRecs:layerRecs, similarity:similarity, profOf:profOf, famLabel:famLabel, plab:plab, NOTE_LABEL:NOTE_LABEL }; }catch(e){}
 })();
 
@@ -6070,10 +6073,10 @@ var DICT = {
 "إلغاء": "Cancel",
 "إلغاء المقارنة": "Cancel comparison",
 "إماراتس برايد": "Emirates Pride",
-"إنفينيتي بيرفيوم": "Infinity Perfume",
-"إنفينيتي بيرفيوم... عطرٌ بتوقيع لا ينتهي": "Infinity Perfume… A Signature Without End",
-"إنفينيتي بيرفيوم... عطرٌ بتوقيعٍ لا ينتهي": "Infinity Perfume… A Signature Without End",
-"إنفينيتي للعطور": "Infinity Perfumes",
+"Infinity Perfume": "Infinity Perfume",
+"Infinity Perfume... عطرٌ بتوقيع لا ينتهي": "Infinity Perfume… A Signature Without End",
+"Infinity Perfume... عطرٌ بتوقيعٍ لا ينتهي": "Infinity Perfume… A Signature Without End",
+"Infinity للعطور": "Infinity Perfumes",
 "إيسنشال بارفان": "Essential Parfums",
 "إيسي مياكي": "Issey Miyake",
 "إيف سان لوران": "Yves Saint Laurent",
@@ -7142,7 +7145,7 @@ var DICT = {
 "مقارنة العطور": "Perfume Comparison",
 "مقارنة عطرين": "Compare Two Perfumes",
 "مقبول في الحر، لكن يزول أسرع — جدّد رشّة بعد 4 ساعات.": "Acceptable in the heat, but it fades faster — refresh after 4 hours.",
-"مقطع الافتتاح: «إنفينيتي بيرفيوم... عطرٌ بتوقيعٍ لا ينتهي» بصوت منصور وموسيقى هادئة — 5 ثوانٍ عند فتح المختبر.": "Opening clip: “Infinity Perfume… A Signature Without End”, voiced by Mansour with quiet music — about 5 seconds when the lab opens.",
+"مقطع الافتتاح: «Infinity Perfume... عطرٌ بتوقيعٍ لا ينتهي» بصوت منصور وموسيقى هادئة — 5 ثوانٍ عند فتح المختبر.": "Opening clip: “Infinity Perfume… A Signature Without End”, voiced by Mansour with quiet music — about 5 seconds when the lab opens.",
 "مكان مظلم ومغلق بعيدًا عن أشعة الشمس والحرارة": "a dark, sealed place away from sunlight and heat",
 "مكتب مكيّف": "Air-Conditioned Office",
 "مكتبة المكوّنات": "Ingredient Library",
@@ -7677,8 +7680,8 @@ else start();
 <script id="assistantJs">
 
 /* ==================================================================
-   v2.1 · مساعد إنفنيتي (Infinity Assistant) — مختبر العطور
-   نفس فكرة منصة إنفنيتي: محادثة + بحث + محادثة صوتية مباشرة + ذكاء حي
+   v2.1 · مساعد Infinity (Infinity Assistant) — مختبر العطور
+   نفس فكرة منصة Infinity: محادثة + بحث + محادثة صوتية مباشرة + ذكاء حي
    اختلافان: شعار زجاجة عطر، وتخصص حصري في العطور (Strict Perfume Scope)
    ================================================================== */
 (function(){
@@ -7879,54 +7882,124 @@ function logoSVG(size){
 }
 
 /* ---------------- إعدادات الذكاء الحي ---------------- */
+/* v3.0 · مزوّدات الذكاء الحي — أي API وليس Gemini فقط
+   القائمة كاملة كما في منصة Infinity، وكل مزوّد يذكر حالته: هل يصلح للاتصال من الصفحة أم يحتاج خادمًا.
+   كل الإعدادات تبقى في localStorage على جهاز المستخدم فقط. */
 var PROVIDERS = [
   { id:'gemini', n:'Google Gemini', kind:'gemini', base:'https://generativelanguage.googleapis.com/v1beta', model:'gemini-2.5-flash', key:'https://aistudio.google.com/apikey',
     freeAr:'مفتاح مجاني بلا بطاقة', freeEn:'Free key, no card', noteAr:'API أصلي · يقرأ موديلات مفتاحك تلقائيًا.', noteEn:'Native API · discovers your key’s models automatically.' },
   { id:'groq', n:'Groq', kind:'openai', base:'https://api.groq.com/openai/v1', model:'openai/gpt-oss-120b', key:'https://console.groq.com/keys',
-    freeAr:'طبقة مجانية بلا بطاقة', freeEn:'Free tier, no card', noteAr:'استدلال فائق السرعة.', noteEn:'Very fast inference.' },
+    freeAr:'طبقة مجانية بلا بطاقة', freeEn:'Free tier, no card', noteAr:'استدلال فائق السرعة (LPU).', noteEn:'Very fast inference (LPU).' },
   { id:'openrouter', n:'OpenRouter', kind:'openai', base:'https://openrouter.ai/api/v1', model:'google/gemma-4-31b-it:free', key:'https://openrouter.ai/keys',
-    freeAr:'موديلات :free مجانية', freeEn:'Free :free models', noteAr:'أبقِ لاحقة :free على الموديل المجاني.', noteEn:'Keep the :free suffix for a free model.' },
-  { id:'mistral', n:'Mistral', kind:'openai', base:'https://api.mistral.ai/v1', model:'mistral-small-latest', key:'https://console.mistral.ai/api-keys/',
-    freeAr:'طبقة مجانية للتجربة', freeEn:'Free trial tier', noteAr:'موديلات أوروبية سريعة.', noteEn:'Fast European models.' },
+    freeAr:'موديلات :free مجانية', freeEn:'Free :free models', noteAr:'بوابة واحدة لعشرات الموديلات — أبقِ لاحقة :free.', noteEn:'One gateway to dozens of models — keep the :free suffix.' },
+  { id:'cohere', n:'Cohere', kind:'cohere', base:'https://api.cohere.com/v2', model:'command-a-03-2025', key:'https://dashboard.cohere.com/api-keys',
+    freeAr:'مفتاح Trial · 1000 طلب شهريًا', freeEn:'Trial key · 1,000 requests a month', noteAr:'Native /v2/chat — مناسب للعربية.', noteEn:'Native /v2/chat — good with Arabic.' },
   { id:'cerebras', n:'Cerebras', kind:'openai', base:'https://api.cerebras.ai/v1', model:'llama-3.3-70b', key:'https://cloud.cerebras.ai/',
     freeAr:'طبقة مجانية بلا بطاقة', freeEn:'Free tier, no card', noteAr:'أسرع استدلال للنماذج المفتوحة.', noteEn:'Fastest open-model inference.' },
+  { id:'mistral', n:'Mistral', kind:'openai', base:'https://api.mistral.ai/v1', model:'mistral-small-latest', key:'https://console.mistral.ai/api-keys/',
+    freeAr:'طبقة مجانية للتجربة', freeEn:'Free trial tier', noteAr:'موديلات أوروبية سريعة.', noteEn:'Fast European models.' },
+  { id:'cloudflare', n:'Cloudflare Workers AI', kind:'openai', base:'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1', model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast', key:'https://dash.cloudflare.com/profile/api-tokens',
+    freeAr:'10,000 Neurons يوميًا', freeEn:'10,000 Neurons a day', noBrowser:true,
+    noteAr:'يحتاج Account ID — وCloudflare يمنع الاتصال المباشر من المتصفح (CORS)، فلا يمكن اختباره من هذه الصفحة؛ استخدمه من خادم.',
+    noteEn:'Needs an Account ID — and Cloudflare blocks direct browser calls (CORS), so it cannot be tested from this page; use it from a server.' },
+  { id:'github', n:'GitHub Models', kind:'openai', base:'https://models.github.ai/inference', model:'openai/gpt-4o-mini', key:'https://github.com/settings/tokens',
+    freeAr:'مجاني بحساب GitHub', freeEn:'Free with a GitHub account', noBrowser:true,
+    noteAr:'Personal Access Token — لكن GitHub يمنع الاتصال المباشر من المتصفح (CORS)، فالاختبار من هذه الصفحة سيفشل. اختر Gemini أو Groq للاستخدام الفوري.',
+    noteEn:'A personal access token — but GitHub blocks direct browser calls (CORS), so testing from this page will fail. Choose Gemini or Groq to use it right away.' },
+  { id:'zai', n:'Z AI (Zhipu)', kind:'openai', base:'https://open.bigmodel.cn/api/paas/v4', model:'glm-4.7-flash', key:'https://open.bigmodel.cn/usercenter/apikeys',
+    freeAr:'موديلات مجانية دائمة', freeEn:'Permanent free models', noteAr:'GLM مجاني بلا بطاقة.', noteEn:'GLM free, no card.' },
+  { id:'axforge', n:'AxForge', kind:'openai', base:'https://api.axforge.ai/v1', model:'qwen3.8-27b', key:'https://console.axforge.ai/',
+    freeAr:'3 ملايين توكن / 30 يومًا', freeEn:'3 million tokens / 30 days', noteAr:'نماذج مفتوحة مستضافة في أوروبا.', noteEn:'Open models hosted in Europe.' },
+  { id:'gonka', n:'Gonka Broker', kind:'openai', base:'https://proxy.gonkabroker.com/v1', model:'MiniMaxAI/MiniMax-M2.7', key:'https://app.gonkabroker.com/signup',
+    freeAr:'~1 مليون توكن شهريًا', freeEn:'~1 million tokens a month', noteAr:'قائمة الموديلات تتغيّر — حدّثها من /v1/models.', noteEn:'The model list changes — refresh it from /v1/models.' },
+  { id:'nvidia', n:'NVIDIA NIM', kind:'openai', base:'https://integrate.api.nvidia.com/v1', model:'nvidia/nemotron-3-ultra-550b-a55b', key:'https://build.nvidia.com/explore/discover',
+    freeAr:'مجاني بعضوية المطوّرين', freeEn:'Free with a developer account', noteAr:'أكثر من 100 موديل.', noteEn:'More than 100 models.' },
+  { id:'kilo', n:'Kilo Code', kind:'openai', base:'https://api.kilo.ai/api/gateway', model:'kilo-auto/free', key:'https://app.kilo.ai/profile',
+    freeAr:'موديلات مجانية بلا مفتاح', freeEn:'Free models, no key', noteAr:'kilo-auto/free يوجّه تلقائيًا للمجاني.', noteEn:'kilo-auto/free routes to the free tier automatically.' },
+  { id:'ovh', n:'OVHcloud AI Endpoints', kind:'openai', base:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1', model:'gpt-oss-120b', key:'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/',
+    freeAr:'طبقة مجهولة بلا مفتاح', freeEn:'Anonymous tier, no key', noteAr:'يمكن تركه بلا مفتاح (أضفه إن كان عندك).', noteEn:'Can be left without a key (add yours if you have one).' },
+  { id:'modelscope', n:'ModelScope', kind:'openai', base:'https://api-inference.modelscope.cn/v1', model:'Qwen/Qwen3.5-27B', key:'https://modelscope.cn/my/myaccesstoken',
+    freeAr:'استدلال مجاني للمسجّلين', freeEn:'Free inference for members', noteAr:'يتطلب ربط Alibaba Cloud.', noteEn:'Requires linking Alibaba Cloud.' },
+  { id:'runcrate', n:'Runcrate', kind:'openai', base:'https://api.runcrate.ai/v1', model:'openai/gpt-oss-120b', key:'https://www.runcrate.ai/dashboard/api-keys',
+    freeAr:'مجاني بدخول GitHub', freeEn:'Free with GitHub sign-in', noteAr:'حصة أسبوعية لكل حساب GitHub.', noteEn:'A weekly quota per GitHub account.' },
+  { id:'siliconflow', n:'SiliconFlow', kind:'openai', base:'https://api.siliconflow.cn/v1', model:'XingChenAGI/Xing4.0-29B', key:'https://cloud.siliconflow.cn/account/ak',
+    freeAr:'موديلات مجانية دائمة', freeEn:'Permanent free models', noteAr:'يتطلب تحقق هوية.', noteEn:'Requires identity verification.' },
+  { id:'aion', n:'Aion Labs', kind:'openai', base:'https://api.aionlabs.ai/v1', model:'aion-labs/aion-2.0', key:'https://www.aionlabs.ai/app/api-keys/',
+    freeAr:'15 طلب/دقيقة مجانًا', freeEn:'15 requests a minute free', noteAr:'متخصص في السرد ورواية القصص.', noteEn:'Focused on storytelling and narrative.' },
+  { id:'llm7', n:'LLM7.io', kind:'openai', base:'https://api.llm7.io/v1', model:'gpt-oss:20b', key:'https://token.llm7.io',
+    freeAr:'بلا مفتاح أصلًا', freeEn:'No key at all', noteAr:'مزاج متغيّر — قد يتوقف بلا إشعار.', noteEn:'Moody — it can stop without notice.' },
   { id:'custom', n:'Custom OpenAI-Compatible', kind:'openai', base:'', model:'', key:'',
     freeAr:'أي خدمة تدعم /chat/completions', freeEn:'Any /chat/completions service', noteAr:'أدخل Base URL كاملًا واسم الموديل.', noteEn:'Enter the full Base URL and model name.' }
 ];
+function aiProvider(id){
+  var pid = String(id || '');
+  for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === pid) return PROVIDERS[i]; }
+  return PROVIDERS[0];
+}
 function aiCfg(){
   var o = {};
   try{ o = JSON.parse(localStorage.getItem(LS_CFG) || '{}') || {}; }catch(e){ o = {}; }
-  var pid = o.pid || 'gemini';
-  var P = null;
-  for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === pid){ P = PROVIDERS[i]; break; } }
-  if(!P) P = PROVIDERS[0];
-  return { pid:P.id, kind:P.kind, base:String(o.base || P.base || '').trim(), model:String(o.model || P.model || '').trim(), key:String(o.key || '').trim() };
+  var P = aiProvider(o.pid);
+  return { pid:P.id, kind:P.kind, base:String(o.base || P.base || '').trim(), model:String(o.model || P.model || '').trim(), key:String(o.key || '').trim(), acct:String(o.acct || '').trim() };
 }
 function aiSave(c){
-  try{ localStorage.setItem(LS_CFG, JSON.stringify({ pid:c.pid, base:c.base, model:c.model, key:c.key })); }catch(e){}
+  try{ localStorage.setItem(LS_CFG, JSON.stringify({ pid:c.pid, base:c.base, model:c.model, key:c.key, acct:c.acct || '' })); }catch(e){}
 }
+function aiBase(c){
+  var b = String((c && c.base) || '').replace(/\/+$/,'');
+  if(c && c.acct) b = b.replace('{account_id}', c.acct);
+  return b;
+}
+/* مزوّدان يعملان بلا مفتاح أصلًا */
+function aiKeyOptional(pid){ return pid === 'llm7' || pid === 'ovh'; }
 function aiReady(){
   var c = aiCfg();
-  return !!(c.base && c.model && c.key);
+  if(!c.base || !c.model) return false;
+  if(aiBase(c).indexOf('{account_id}') >= 0) return false;
+  return aiKeyOptional(c.pid) ? true : !!c.key;
 }
 function aiLabel(){
   var c = aiCfg();
-  var P = PROVIDERS[0];
-  for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === c.pid) P = PROVIDERS[i]; }
-  return P.n + (c.model ? ' · ' + c.model : '');
+  return aiProvider(c.pid).n + (c.model ? ' · ' + c.model : '');
 }
-function aiErr(e){
+/* حالة «مُختبر ✓» لهذا المزوّد والموديل — لا نقول مفعّل قبل نجاح اختبار */
+var AITEST_LS = 'aroma_ai_tested_v1';
+function aiTestedMark(){
+  try{ var c = aiCfg(); localStorage.setItem(AITEST_LS, JSON.stringify({ pid:c.pid, model:c.model })); }catch(e){}
+}
+function aiTestedClear(){ try{ localStorage.removeItem(AITEST_LS); }catch(e){} }
+function aiTestedOk(){
+  try{
+    var t = JSON.parse(localStorage.getItem(AITEST_LS) || 'null');
+    if(!t) return false;
+    var c = aiCfg();
+    return t.pid === c.pid && t.model === c.model;
+  }catch(e){ return false; }
+}
+/* أخطاء المزوّدين مع اسم المزوّد نفسه: شبكة / مفتاح / حصة / صلاحية / موديل / وقت */
+function aiErrAr(e, P){
+  P = P || aiProvider(aiCfg().pid);
+  var nm = (P && P.n) || L('المزوّد','the provider');
+  var model = (P && P.model) || aiCfg().model;
   var m = String((e && e.message) || e || '');
   if(typeof navigator !== 'undefined' && navigator.onLine === false) return L('لا يوجد اتصال بالإنترنت','No internet connection');
-  if(/API key not valid|API_KEY_INVALID|invalid api key|401/i.test(m)) return L('المفتاح غير صالح — تحقّق منه في ⚙','Invalid API key — check it in ⚙');
-  if(/429|quota|RESOURCE_EXHAUSTED|rate limit/i.test(m)) return L('تجاوزت حصة المزوّد الآن — أعد المحاولة بعد دقيقة','Provider quota reached — try again in a minute');
-  if(/403|PERMISSION_DENIED/i.test(m)) return L('المفتاح ما عنده صلاحية على هذا الموديل','This key has no access to that model');
-  if(/404|not found|not supported|not available/i.test(m)) return L('الموديل غير متاح لحسابك الآن','Model unavailable for your account');
-  if(/Failed to fetch|NetworkError|Load failed|Network request failed/i.test(m)) return L('تعذر الوصول إلى المزوّد من هذه الشبكة','Could not reach the provider from this network');
-  if(/CORS|blocked by|Mixed Content/i.test(m)) return L('المتصفح حجب الطلب (CORS)','The browser blocked the request (CORS)');
-  if(/timeout|aborted|AbortError/i.test(m)) return L('انتهى وقت الطلب قبل الرد','The request timed out');
+  if(/^no-key$/.test(m)) return L('أضف مفتاح الـAPI أولًا من إعدادات المساعد','Add the API key first in the assistant settings');
+  if(/API key not valid|API_KEY_INVALID|invalid api key|invalid_api_key|Incorrect API key|unauthor|401/i.test(m)) return L('مفتاح '+nm+' غير صالح أو منتهي — تأكّد منه أو خذ مفتاحًا جديدًا', nm+' rejected the key — it is invalid or expired. Check it or get a new one.');
+  if(/429|quota|RESOURCE_EXHAUSTED|rate limit|too many request/i.test(m)) return L('تجاوز حدّ الاستخدام المجاني عند '+nm+' الآن — أعد المحاولة بعد دقيقة، أو جرّب مزوّدًا آخر', 'You hit '+nm+'’s free limit right now — try again in a minute, or pick another provider.');
+  if(/403|PERMISSION_DENIED|forbidden/i.test(m)) return L('المفتاح ما عنده صلاحية على هذا الموديل عند '+nm, 'The key has no permission for that model on '+nm+'.');
+  if(/404|not found|not supported|not available/i.test(m)) return L('الموديل «'+String(model||'')+'» غير متاح لحسابك عند '+nm, 'The model “'+String(model||'')+'” is not available for your account on '+nm+'.');
+  if(/Failed to fetch|NetworkError|Load failed|Network request failed|fetch failed|NetworkError when attempting/i.test(m))
+    return L('تعذّر الوصول إلى '+nm+' من المتصفح'+(P && P.noBrowser ? ' — هذا المزوّد لا يسمح بالاتصال المباشر من صفحة ويب (CORS). اختر Gemini أو Groq' : '')+' — تحقّق من الشبكة أو جرّب مزوّدًا آخر',
+             'Could not reach '+nm+' from the browser'+(P && P.noBrowser ? ' — this provider blocks direct calls from a web page (CORS). Choose Gemini or Groq' : '')+' — check the network or try another provider.');
+  if(/رد فارغ|Empty reply/i.test(m)) return L(nm+' رجّع ردًا فارغًا — أعد المحاولة', nm+' returned an empty reply — try again.');
+  if(/Invalid JSON payload|Unknown name|Cannot find field/i.test(m)) return L('صيغة الطلب غير مقبولة من '+nm+' — حدّث الصفحة وأعد المحاولة', nm+' rejected the request format — reload the page and try again.');
+  if(/CORS|blocked by|Mixed Content/i.test(m)) return L('المتصفح حجب الطلب إلى '+nm+' (CORS) — جرّب مزوّدًا يسمح بالاتصال من الصفحة', 'The browser blocked the request to '+nm+' (CORS) — try a provider that allows calls from the page.');
+  if(/timeout|aborted|AbortError/i.test(m)) return L('انتهى وقت الطلب قبل رد '+nm+' — أعد المحاولة', 'The request timed out before '+nm+' replied — try again.');
   return m.replace(/\s+/g,' ').slice(0,140) || L('خطأ غير معروف','Unknown error');
 }
+/* توافق خلفي مع الاسم القديم */
+function aiErr(e, P){ return aiErrAr(e, P); }
+function geminiErrAr(e){ return aiErrAr(e, aiProvider('gemini')); }
 var GEM_CACHE = null;
 function geminiModels(key){
   if(GEM_CACHE && GEM_CACHE.key === key) return Promise.resolve(GEM_CACHE.list);
@@ -7950,7 +8023,7 @@ function geminiModels(key){
 function sysPrompt(){
   var c = aiCfg();
   var base = L(
-    'أنت «مساعد إنفنيتي» (Infinity Assistant) داخل «مختبر العطور — The ∞ Engineer». تخصصك حصري في العطور وعالمها فقط: النوتات، العائلات العطرية، المصممون والأنوف، دور العطور، التركيز والثبات والفوحان، التركيبات والدمج والطبقات، البدائل (Dupes)، الأسعار ومواقع الشراء الموثوقة، والتوصيات العطرية.\n' +
+    'أنت «مساعد Infinity» (Infinity Assistant) داخل «مختبر العطور — The ∞ Engineer». تخصصك حصري في العطور وعالمها فقط: النوتات، العائلات العطرية، المصممون والأنوف، دور العطور، التركيز والثبات والفوحان، التركيبات والدمج والطبقات، البدائل (Dupes)، الأسعار ومواقع الشراء الموثوقة، والتوصيات العطرية.\n' +
     'قواعد صارمة لا تُخالَف:\n' +
     '1) إذا كان السؤال خارج عالم العطور (رياضة، سياسة، أخبار، برمجة، طب، دين، جغرافيا، طقس، أو أي موضوع آخر) فاعتذر بلطف وقل إن تخصصك حصري في العطور، ولا تجب ولا تبحث إطلاقًا.\n' +
     '2) لا تستخدم البحث (Google Search) ولا أي أداة بحث إلا في موضوع عطري صريح.\n' +
@@ -7991,63 +8064,150 @@ function aiCall(q){
   if(!aiReady()) return Promise.reject(new Error('no-key'));
   var hist = histText();
   var sys = sysPrompt() + '\n\n' + L('[سياق مختبر العطور الحالي — اعتمد عليه أولًا]','[Current Infinity Perfume Lab context — rely on this first]') + '\n' + ctxText(q);
-  if(c.pid === 'gemini') return gemNative(q, c, sys, hist);
+  if(c.pid === 'gemini' || c.kind === 'gemini') return gemNative(q, c, sys, hist);
+  if(c.kind === 'cohere') return cohereCall(q, c, sys, hist);
   return openaiCall(q, c, sys, hist);
 }
+/* Gemini Native: generateContent + قراءة الموديلات المتاحة للمفتاح */
 function gemNative(q, c, sys, hist){
   var base = (c.base || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/,'');
   var contents = hist.map(function(m){ return { role: m.role === 'user' ? 'user' : 'model', parts:[{ text:m.text }] }; });
   contents.push({ role:'user', parts:[{ text:q }] });
   return geminiModels(c.key).then(function(live){
     var models = [c.model].filter(Boolean);
-    (live || []).forEach(function(m){ if(models.indexOf(m) < 0 && models.length < 4) models.push(m); });
+    (live || []).forEach(function(m){ if(models.indexOf(m) < 0 && models.length < 5) models.push(m); });
     if(!models.length) models = ['gemini-2.5-flash'];
     var lastErr = null;
-    var attempt = function(i, grounding){
-      if(i >= models.length) return Promise.reject(lastErr || new Error(L('تعذر الاتصال بـGemini','Could not reach Gemini')));
-      var model = models[i];
+    var once = function(model, grounding){
       var body = { contents:contents, systemInstruction:{ parts:[{ text:sys }] }, generationConfig:{ temperature:0.45, maxOutputTokens:1100 } };
       if(grounding) body.tools = [{ googleSearch:{} }];
       return fetch(base + '/models/' + model + ':generateContent?key=' + encodeURIComponent(c.key), {
         method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body)
       }).then(function(r){
         return r.json().catch(function(){ return {}; }).then(function(d){
-          if(!r.ok){
-            var msg = (d && d.error && d.error.message) || ('HTTP ' + r.status);
-            lastErr = new Error(msg + ' [' + r.status + ']');
-            if(grounding && /tool|google_search|grounding|unsupported|invalid/i.test(msg)) return attempt(i, false);
-            if(r.status === 429) return new Promise(function(res){ setTimeout(res, 1200); }).then(function(){ return attempt(i+1, grounding); });
-            return attempt(i+1, grounding);
+          if(r.ok){
+            var cand = (d.candidates && d.candidates[0]) || null;
+            var txt = ((cand && cand.content && cand.content.parts) || []).map(function(p){ return p.text || ''; }).join('\n').trim();
+            if(txt) return { text:txt, model:model };
+            throw new Error(L('رد فارغ','Empty reply') + ((cand && cand.finishReason) ? ' (' + cand.finishReason + ')' : ''));
           }
-          var cand = (d.candidates && d.candidates[0]) || null;
-          var txt = ((cand && cand.content && cand.content.parts) || []).map(function(p){ return p.text || ''; }).join('\n').trim();
-          if(txt) return { text:txt, model:model };
-          lastErr = new Error(L('رد فارغ','Empty reply') + ((cand && cand.finishReason) ? ' (' + cand.finishReason + ')' : ''));
-          return attempt(i+1, grounding);
+          var msg = (d && d.error && d.error.message) || ('HTTP ' + r.status);
+          var err = new Error(msg + ' [' + r.status + ']');
+          err.status = r.status;
+          err.toolsIssue = !!(grounding && /tool|google_search|grounding|unsupported|invalid/i.test(msg));
+          throw err;
         });
-      }).catch(function(e){ lastErr = e; return attempt(i+1, grounding); });
+      });
     };
-    return attempt(0, true);
+    /* لكل موديل: جرّب مع بحث Google، ثم بلا أدوات، ثم انتظر وأعد مرة عند 429 */
+    var tryOne = function(model, grounding, retried){
+      return once(model, grounding).catch(function(e){
+        lastErr = e;
+        if(e.toolsIssue) return tryOne(model, false, retried);
+        if(e.status === 429 && !retried) return new Promise(function(res){ setTimeout(res, 1400); }).then(function(){ return tryOne(model, grounding, true); });
+        return Promise.reject(e);
+      });
+    };
+    var attempt = function(i){
+      if(i >= models.length) return Promise.reject(lastErr || new Error(L('تعذر الاتصال بـGemini','Could not reach Gemini')));
+      return tryOne(models[i], true, false).catch(function(){ return attempt(i + 1); });
+    };
+    return attempt(0);
   });
 }
+/* قراءة الموديلات المتاحة من المزوّد واختيار اسم صالح تلقائيًا — أسماء الموديلات تتغير كثيرًا */
+var AI_MODELS_CACHE = {};
+function aiModelFilter(id){
+  var s = String(id || '');
+  if(!s) return false;
+  if(/embed|whisper|tts|audio|rerank|moderation|image|vision-only/i.test(s)) return false;
+  return true;
+}
+function aiModelsList(c){
+  var k = (c.pid || '') + '|' + String(c.base || '');
+  if(AI_MODELS_CACHE[k]) return Promise.resolve(AI_MODELS_CACHE[k]);
+  var base = aiBase(c);
+  if(!base) return Promise.resolve([]);
+  var ctl = null, t = null, opt = {};
+  try{ ctl = new AbortController(); t = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 9000); opt.signal = ctl.signal; }catch(e){ opt = {}; }
+  if(c.key) opt.headers = { 'Authorization':'Bearer ' + c.key };
+  return fetch(base + '/models', opt)
+    .then(function(r){ return r.json().catch(function(){ return {}; }); })
+    .then(function(d){
+      var arr = ((d && (d.data || d.models)) || []).map(function(m){ return m && (m.id || m.name || m.model); }).filter(aiModelFilter);
+      AI_MODELS_CACHE[k] = arr;
+      return arr;
+    })
+    .catch(function(){ AI_MODELS_CACHE[k] = []; return []; })
+    .then(function(list){ try{ clearTimeout(t); }catch(e){} return list; });
+}
+function aiPickModel(list, want){
+  var w = String(want || '');
+  if(list.indexOf(w) >= 0) return w;
+  if(!list.length) return '';
+  var score = function(id){
+    var sc = 50;
+    if(/70b|72b|120b|large|sonnet|command-a|gpt-oss|llama-4|qwen3/i.test(id)) sc -= 20;
+    if(/8b|7b|mini|small|flash|tiny/i.test(id)) sc -= 5;
+    if(/:free$/i.test(id)) sc -= 10;
+    return sc;
+  };
+  return list.slice().sort(function(a,b){ return score(a) - score(b); })[0];
+}
+/* OpenAI-compatible: POST /chat/completions */
 function openaiCall(q, c, sys, hist){
-  var base = String(c.base || '').replace(/\/+$/,'');
+  var base = aiBase(c);
   if(!base || !c.model) return Promise.reject(new Error(L('أكمل Base URL واسم الموديل في الإعدادات','Complete the Base URL and model in settings')));
+  if(base.indexOf('{account_id}') >= 0) return Promise.reject(new Error(L('هذا المزوّد يحتاج Account ID في الإعدادات','This provider needs an Account ID in settings')));
   var headers = { 'Content-Type':'application/json' };
   if(c.key) headers['Authorization'] = 'Bearer ' + c.key;
   var messages = [{ role:'system', content:sys }].concat(hist.map(function(m){ return { role:m.role, content:m.text }; })).concat([{ role:'user', content:q }]);
   var body = { model:c.model, messages:messages, temperature:0.45, max_tokens:1100, stream:false };
   if(/openrouter\.ai/i.test(base)){ headers['HTTP-Referer'] = 'https://engraymanfm-oss.github.io/infinity-perfume-lab/'; headers['X-Title'] = 'Infinity Perfume Lab'; }
-  return fetch(base + '/chat/completions', { method:'POST', headers:headers, body:JSON.stringify(body) }).then(function(r){
+  var send = function(){
+    return fetch(base + '/chat/completions', { method:'POST', headers:headers, body:JSON.stringify(body) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { r:r, d:d }; }); });
+  };
+  return send().then(function(res){
+    if(res.r.ok) return res;
+    var msg0 = String((res.d && res.d.error && (res.d.error.message || res.d.error)) || '');
+    if(res.r.status === 400 || res.r.status === 404 || /model/i.test(msg0)){
+      /* الموديل غير موجود عند المزوّد؟ اسأله عن المتاح وأعد المحاولة مرة واحدة */
+      return aiModelsList(c).then(function(list){
+        var alt = aiPickModel(list.filter(function(m){ return m !== c.model; }), c.model);
+        if(!alt || alt === c.model) return res;
+        body.model = alt;
+        return send().then(function(res2){ res2.alt = alt; return res2; });
+      });
+    }
+    return res;
+  }).then(function(res){
+    if(!res.r.ok){
+      var msg = (res.d && res.d.error && (res.d.error.message || res.d.error)) || ('HTTP ' + res.r.status);
+      throw new Error(String(msg) + ' [' + res.r.status + ']');
+    }
+    var ch = (res.d.choices && res.d.choices[0]) || {};
+    var txt = String((ch.message && ch.message.content) || ch.text || '').trim();
+    if(!txt) throw new Error(L('رد فارغ','Empty reply') + (ch.finish_reason ? ' (' + ch.finish_reason + ')' : ''));
+    return { text:txt, model:res.alt || c.model };
+  });
+}
+/* Cohere v2: POST /chat */
+function cohereCall(q, c, sys, hist){
+  var base = (aiBase(c) || 'https://api.cohere.com/v2').replace(/\/+$/,'');
+  var messages = [{ role:'system', content:sys }].concat(hist.map(function(m){ return { role:(m.role === 'user' ? 'user' : 'assistant'), content:m.text }; })).concat([{ role:'user', content:q }]);
+  return fetch(base + '/chat', { method:'POST',
+    headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + c.key },
+    body:JSON.stringify({ model:c.model || 'command-a-03-2025', messages:messages, temperature:0.45, max_tokens:1100 })
+  }).then(function(r){
     return r.json().catch(function(){ return {}; }).then(function(d){
       if(!r.ok){
-        var msg = (d && d.error && (d.error.message || d.error)) || ('HTTP ' + r.status);
+        var msg = (d && d.message) || (d && d.error && d.error.message) || ('HTTP ' + r.status);
         throw new Error(String(msg) + ' [' + r.status + ']');
       }
-      var ch = (d.choices && d.choices[0]) || {};
-      var txt = String((ch.message && ch.message.content) || ch.text || '').trim();
-      if(!txt) throw new Error(L('رد فارغ','Empty reply'));
-      return { text:txt, model:c.model };
+      var parts = ((d.message && d.message.content) || []).map(function(x){ return x.text || ''; }).join('\n').trim();
+      if(!parts) throw new Error(L('رد فارغ','Empty reply'));
+      return { text:parts, model:c.model || 'cohere' };
     });
   });
 }
@@ -8261,7 +8421,7 @@ function localAnswer(q){
   if(/كم عطر|كم عدد|عدد العطور|how many perfumes|how many/.test(nq) && /عطر|perfume/.test(nq)) return countMsg();
   if(/^(مرحبا|مرحبًا|هلا|هلاً|السلام عليكم|اهلا|أهلاً|هاي|hi|hello|hey|كيف حالك|كيفك|how are you)[\s!؟.…]*$/i.test(String(q).trim())){
     return { kind:'text',
-      ar:'أهلًا وسهلًا 🌿 أنا مساعد إنفنيتي، تخصصي حصري في العطور. اسألني عن أي عطر أو نوتة أو دار أو بديل، أو قل لي المناسبة وأرشّح لك.',
+      ar:'أهلًا وسهلًا 🌿 أنا مساعد Infinity، تخصصي حصري في العطور. اسألني عن أي عطر أو نوتة أو دار أو بديل، أو قل لي المناسبة وأرشّح لك.',
       en:'Welcome 🌿 I am Infinity Assistant, and my scope is strictly perfume. Ask me about any perfume, note, house or dupe, or tell me the occasion and I will recommend one.' };
   }
   if(/^(شكرا|شكرًا|مشكور|thanks|thank you)[\s!؟.…]*$/i.test(String(q).trim())){
@@ -8319,7 +8479,7 @@ function plainOf(m){
       case 'stores': return L('ما حصلت المعلومة في مختبر العطور ولكن بحثت لك في الإنترنت ووجدت: روابط شراء موثوقة.','I couldn\'t find that in Infinity Perfume Lab, so I searched the internet and found trusted purchase links.');
       case 'refuse': return L(REFUSE_AR, REFUSE_EN).replace(/🌿/g,'');
       case 'clarify': return L('وضّح لي سؤالك العطري أكثر.','Please clarify your perfume question.');
-      case 'welcome': return L('أهلًا، أنا مساعد إنفنيتي.','Hi, I am Infinity Assistant.');
+      case 'welcome': return L('أهلًا، أنا مساعد Infinity.','Hi, I am Infinity Assistant.');
     }
   }catch(e){}
   return '';
@@ -8406,11 +8566,11 @@ function webHTML(m){
   return html;
 }
 function welcomeHTML(){
-  return '<b>' + L('أهلًا، أنا مساعد إنفنيتي','Hi, I am Infinity Assistant') + '</b>'
+  return '<b>' + L('أهلًا، أنا مساعد Infinity','Hi, I am Infinity Assistant') + '</b>'
     + '<ul>'
     + '<li>' + L('تخصصي حصري في العطور: النوتات، العائلات، المصممون، الدور، التركيبات، البدائل والأسعار.','My scope is strictly perfume: notes, families, perfumers, houses, blends, dupes and prices.') + '</li>'
     + '<li>' + L('أبحث أولًا داخل مختبر العطور (' + fmtN(data().length) + ' عطرًا)، ولو ما لقيت المعلومة أبحث عنها في الإنترنت — في العطور فقط.','I look first inside Infinity Perfume Lab (' + fmtN(data().length) + ' perfumes), then search the internet only for perfume.') + '</li>'
-    + '<li>' + L('كل عطر في كتالوج المختبر فيه زر «اسأل إنفنيتي عن هذا» يفتحني على بطاقته.','Every perfume in the lab catalogue has an “Ask Infinity about this” button that opens me on its card.') + '</li>'
+    + '<li>' + L('كل عطر في كتالوج المختبر فيه زر «اسأل Infinity عن هذا» يفتحني على بطاقته.','Every perfume in the lab catalogue has an “Ask Infinity about this” button that opens me on its card.') + '</li>'
     + '<li>' + L('فعّل المحادثة المباشرة وتكلّم بلا يدين، أو أضف مفتاحًا مجانيًا من ⚙ لذكاء حي أعمق.','Turn on live voice and talk hands-free, or add a free key from ⚙ for deeper live AI.') + '</li>'
     + '</ul>';
 }
@@ -8465,10 +8625,14 @@ function buildChips(){
   }).join('');
 }
 function subText(){
-  return aiReady() ? L('ذكاء حي · ','Live AI · ') + aiLabel() : L('محرك مختبر العطور · بلا مفتاح','Perfume Lab engine · keyless');
+  if(!aiReady()) return L('محرك مختبر العطور · بلا مفتاح','Perfume Lab engine · keyless');
+  return (aiTestedOk() ? L('ذكاء حي · ','Live AI · ') : L('ذكاء حي لم يُختبر · ','Live AI, not tested yet · ')) + aiLabel();
 }
 function hintText(){
-  return aiReady() ? L('الذكاء الحي مفعّل — ','Live AI on — ') + aiLabel() : L('محرك مختبر العطور المحلي — بلا مفتاح وبلا انتظار','Local Perfume Lab engine — keyless, instant');
+  if(!aiReady()) return L('محرك مختبر العطور المحلي — بلا مفتاح وبلا انتظار','Local Perfume Lab engine — keyless, instant');
+  return aiTestedOk()
+    ? L('الذكاء الحي مفعّل — ','Live AI on — ') + aiLabel()
+    : L('الذكاء الحي محفوظ — اختبره من الإعدادات ليُقال «مُختبر ✓»','Live AI saved — test it in settings to mark it verified ✓');
 }
 
 /* ---------------- بناء الواجهة ---------------- */
@@ -8480,10 +8644,10 @@ function palBuild(){
   w.id = 'palWrap';
   w.setAttribute('data-notr','');
   w.innerHTML = '<div class="palBack" id="palBack"></div>'
-    + '<div class="palBox" role="dialog" aria-modal="true" aria-label="' + esc0(L('مساعد إنفنيتي','Infinity Assistant')) + '">'
+    + '<div class="palBox" role="dialog" aria-modal="true" aria-label="' + esc0(L('مساعد Infinity','Infinity Assistant')) + '">'
       + '<div class="palHead"><div class="palTop">'
         + '<span class="palIco" id="palIco">' + logoSVG(30) + '</span>'
-        + '<div class="palWho"><b id="palTitle">' + L('مساعد إنفنيتي','Infinity Assistant') + '</b><small id="palSub">' + subText() + '</small></div>'
+        + '<div class="palWho"><b id="palTitle">' + L('مساعد Infinity','Infinity Assistant') + '</b><small id="palSub">' + subText() + '</small></div>'
         + '<div class="palTabs" id="palTabs"><button type="button" data-m="chat" class="on">' + L('محادثة','Chat') + '</button><button type="button" data-m="search">' + L('بحث','Search') + '</button></div>'
         + '<div class="palActs" id="palActs"><button class="palGear" id="palLang" type="button" title="' + esc0(L('التبديل إلى الإنجليزية','Switch to Arabic')) + '" aria-label="' + esc0(L('التبديل إلى الإنجليزية','Switch to Arabic')) + '">' + (isEN() ? 'E/ع' : 'ع/E') + '</button><button class="palGear" id="palGear" type="button" title="' + esc0(L('إعدادات الذكاء الحي','Live AI settings')) + '" aria-label="' + esc0(L('إعدادات الذكاء الحي','Live AI settings')) + '">⚙</button><button class="palGear" id="palClose" type="button" title="' + esc0(L('إغلاق','Close')) + '" aria-label="' + esc0(L('إغلاق','Close')) + '">✕</button></div>'
       + '</div></div>'
@@ -8638,20 +8802,20 @@ function syncToolLabels(){
 }
 function refreshTexts(){
   var orb = el('aromaOrb');
-  if(orb){ orb.setAttribute('title', L('مساعد إنفنيتي — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)')); orb.setAttribute('aria-label', L('مساعد إنفنيتي','Infinity Assistant')); }
+  if(orb){ orb.setAttribute('title', L('مساعد Infinity — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)')); orb.setAttribute('aria-label', L('مساعد Infinity','Infinity Assistant')); }
   var hubBtn0 = document.getElementById('btnAiHub');
   if(hubBtn0){ hubBtn0.setAttribute('title', L('إعدادات المساعد — API والصوت والترجمة','Assistant settings — API, voice, translation')); hubBtn0.setAttribute('aria-label', L('إعدادات المساعد','Assistant settings')); }
   syncToolLabels();
   var hubBox0 = el('aiHub');
   if(hubBox0 && hubBox0.classList.contains('on')){
-    var ht0 = el('hubTitle'); if(ht0) ht0.textContent = L('إعدادات المساعد','Assistant settings');
-    var hs0 = el('hubSub'); if(hs0) hs0.textContent = L('كل إعدادات مساعد إنفنيتي في مكان واحد','Every Infinity Assistant setting in one place');
+    var ht0 = el('hubTitle'); if(ht0) ht0.textContent = L('إعدادات Infinity','Infinity settings');
+    var hs0 = el('hubSub'); if(hs0) hs0.textContent = L('كل إعدادات مساعد Infinity في مكان واحد','Every Infinity Assistant setting in one place');
     var hl0 = el('hubLang'); if(hl0){ hl0.textContent = isEN() ? 'E/ع' : 'ع/E'; hl0.setAttribute('title', L('التبديل إلى الإنجليزية','Switch to Arabic')); }
     var hx0 = el('aiHubX'); if(hx0) hx0.setAttribute('aria-label', L('إغلاق','Close'));
     try{ hubRender(); }catch(e){}
   }
   if(!BUILT) return;
-  var t = el('palTitle'); if(t) t.textContent = L('مساعد إنفنيتي','Infinity Assistant');
+  var t = el('palTitle'); if(t) t.textContent = L('مساعد Infinity','Infinity Assistant');
   var s = el('palSub'); if(s) s.textContent = subText();
   var tabs = el('palTabs');
   if(tabs){ var bs = tabs.querySelectorAll('button'); if(bs[0]) bs[0].textContent = L('محادثة','Chat'); if(bs[1]) bs[1].textContent = L('بحث','Search'); }
@@ -8667,7 +8831,7 @@ function refreshTexts(){
   var send = el('palSend'); if(send){ send.setAttribute('title', L('أرسل','Send')); send.setAttribute('aria-label', L('أرسل','Send')); }
   var en2 = el('palEnter'); if(en2) en2.textContent = L('إرسال','send');
   var dlg = el('palWrap') && el('palWrap').querySelector('.palBox');
-  if(dlg) dlg.setAttribute('aria-label', L('مساعد إنفنيتي','Infinity Assistant'));
+  if(dlg) dlg.setAttribute('aria-label', L('مساعد Infinity','Infinity Assistant'));
   var inp2 = el('palIn');
   if(inp2) inp2.setAttribute('aria-label', L('سؤالك للمساعد','Your question to the assistant'));
   var hint = el('palHint'); if(hint) hint.textContent = MODE === 'search' ? L('بحث فوري في عطور ومكوّنات المختبر','Instant search across the lab’s perfumes and ingredients') : hintText();
@@ -8780,8 +8944,18 @@ if(ttsOk()){
   ttsRefresh();
   try{ speechSynthesis.addEventListener('voiceschanged', ttsRefresh); }catch(e){ try{ speechSynthesis.onvoiceschanged = ttsRefresh; }catch(e2){} }
 }
-function ttsStop(){ try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} }
+function ttsStop(){
+  try{ vStopAudio(); }catch(e){}
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+}
 function ttsSpeak(text, hooks){
+  hooks = hooks || {};
+  if(!text){ if(hooks.fail) hooks.fail('no-tts'); return false; }
+  /* الصوت الاحترافي أولًا (ElevenLabs / Groq Orpheus) ثم رجوع تلقائي لصوت الجهاز */
+  if(vCloudReady()){ ttsStop(); cloudSpeak(String(text), hooks); return true; }
+  return ttsSpeakDevice(text, hooks);
+}
+function ttsSpeakDevice(text, hooks){
   hooks = hooks || {};
   if(!text){ if(hooks.fail) hooks.fail('no-tts'); return false; }
   ttsStop();
@@ -8806,13 +8980,230 @@ function ttsSpeak(text, hooks){
     return true;
   }catch(e){ if(hooks.fail) hooks.fail('error'); return false; }
 }
+/* ---------- الصوت الاحترافي — ElevenLabs (عربي) + Groq Orpheus (سعودي) ----------
+   المفاتيح تُخزَّن في localStorage على جهاز الزائر فقط، ولا تُكتب في الكود ولا في المستودع. */
+var EL_VOICES = [
+  {id:'EXAVITQu4vr4xnSDxMaL', n:'سارة — متاح مجانًا (عربي فصيح)', en:'Sarah — free tier (standard Arabic)'},
+  {id:'FGY2WhTYpPnrIDTdsKH5', n:'لورا — متاح مجانًا', en:'Laura — free tier'},
+  {id:'Xb7hH8MSUJpSbSDYk0k2', n:'أليس — متاح مجانًا', en:'Alice — free tier'},
+  {id:'cgSgspJ2msm6clMCkdW9', n:'جيسيكا — متاح مجانًا', en:'Jessica — free tier'},
+  {id:'XgwA88S7GusfDYlhZ3jt', n:'لينا — سعودي (يتطلب باقة Creator+)', en:'Lina — Saudi (Creator+ plan)'},
+  {id:'4vnBc21AifKbktKYIRdd', n:'صفاء — سعودي (يتطلب باقة Creator+)', en:'Safaa — Saudi (Creator+ plan)'}
+];
+var GQ_VOICES = [
+  {id:'noura', n:'نورة — سعودي', en:'Noura — Saudi'}, {id:'lulwa', n:'لولوة — سعودي', en:'Lulwa — Saudi'}, {id:'aisha', n:'عائشة — سعودي', en:'Aisha — Saudi'},
+  {id:'abdullah', n:'عبدالله — سعودي', en:'Abdullah — Saudi'}, {id:'fahad', n:'فهد — سعودي', en:'Fahad — Saudi'}, {id:'sultan', n:'سلطان — سعودي', en:'Sultan — Saudi'}
+];
+function voiceGreet(){
+  return L('أهلًا بك، أنا مساعد Infinity. هذا اختبار للصوت العربي، وأتمنى أن تكون القراءة واضحة وطبيعية.',
+           'Hello, this is the Infinity assistant testing its voice — I hope the reading is clear and natural.');
+}
 function vcfg(){
   var o = {};
   try{ o = JSON.parse(localStorage.getItem(LS_VOICE) || '{}') || {}; }catch(e){ o = {}; }
   var r = Number(o.rate);
-  return { auto: !!o.auto, voice: String(o.voice || ''), rate: (r >= 0.6 && r <= 1.6) ? r : 1.03 };
+  var prov = (o.provider === 'elevenlabs' || o.provider === 'groq') ? o.provider : 'device';
+  return { provider: prov,
+    voice: String(o.voice || ''), rate: (r >= 0.6 && r <= 1.6) ? r : 1.03, auto: !!o.auto,
+    elVoice: String(o.elVoice || EL_VOICES[0].id),
+    elModel: 'eleven_flash_v2_5',
+    elKey: String(o.elKey || '').trim(),
+    gqVoice: String(o.gqVoice || 'noura'),
+    gqKey: String(o.gqKey || '').trim() };
 }
-function vcfgSave(c){ try{ localStorage.setItem(LS_VOICE, JSON.stringify({ auto:!!c.auto, voice:String(c.voice || ''), rate:Number(c.rate || 1.03) })); }catch(e){} }
+function vcfgSave(c){
+  try{ localStorage.setItem(LS_VOICE, JSON.stringify({
+    provider: (c.provider === 'elevenlabs' || c.provider === 'groq') ? c.provider : 'device',
+    voice: String(c.voice || ''), rate: Number(c.rate || 1.03), auto: !!c.auto,
+    elVoice: String(c.elVoice || ''), elKey: String(c.elKey || ''),
+    gqVoice: String(c.gqVoice || ''), gqKey: String(c.gqKey || '')
+  })); }catch(e){}
+}
+/* تعديل حقل واحد مع الحفاظ على بقية إعدادات الصوت */
+function vcfgPatch(p){
+  var c = vcfg();
+  Object.keys(p).forEach(function(k){ c[k] = p[k]; });
+  vcfgSave(c);
+  return c;
+}
+function vGroqKey(){
+  var c = vcfg();
+  if(c.gqKey) return c.gqKey;
+  try{ var a = aiCfg(); if(a.pid === 'groq' && a.key) return a.key; }catch(e){}
+  return '';
+}
+function vCloudReady(c){
+  c = c || vcfg();
+  if(c.provider === 'elevenlabs') return !!String(c.elKey || '').trim();
+  if(c.provider === 'groq') return !!(String(c.gqKey || '').trim() || vGroqKey());
+  return false;
+}
+function voiceReady(){ return vCloudReady() || ttsOk(); }
+function elVoiceName(id){
+  for(var i=0;i<EL_VOICES.length;i++){ if(EL_VOICES[i].id === id) return isEN() ? EL_VOICES[i].en : EL_VOICES[i].n; }
+  return L('Voice ID مخصص','custom Voice ID');
+}
+function gqVoiceName(id){
+  for(var i=0;i<GQ_VOICES.length;i++){ if(GQ_VOICES[i].id === id) return isEN() ? GQ_VOICES[i].en : GQ_VOICES[i].n; }
+  return id;
+}
+function voiceLabel(c){
+  c = c || vcfg();
+  if(c.provider === 'elevenlabs') return 'ElevenLabs · ' + elVoiceName(c.elVoice);
+  if(c.provider === 'groq') return 'Groq Orpheus · ' + gqVoiceName(c.gqVoice);
+  return L('صوت الجوال','the device voice');
+}
+function voiceStatusText(c){
+  c = c || vcfg();
+  if(c.provider === 'device') return L('الصوت الحالي: صوت الجهاز','Current voice: the device voice') + (ttsOk() ? ' ✓' : L(' (غير متاح في هذا المتصفح)',' (unavailable in this browser)'));
+  if(vCloudReady(c)) return L('الصوت المختار: ','Selected voice: ') + voiceLabel(c) + ' ✓';
+  return (c.provider === 'elevenlabs' ? L('مفتاح ElevenLabs غير محفوظ بعد','The ElevenLabs key is not saved yet') : L('مفتاح Groq غير محفوظ بعد','The Groq key is not saved yet')) + L(' — الصوت يرجع لصوت الجهاز',' — the assistant falls back to the device voice');
+}
+function elVoiceOptions(sel){
+  var known = false;
+  var html = EL_VOICES.map(function(v){
+    if(v.id === sel) known = true;
+    return '<option value="' + esc0(v.id) + '"' + (v.id === sel ? ' selected' : '') + '>' + esc0(isEN() ? v.en : v.n) + '</option>';
+  }).join('');
+  return { html: html + '<option value="__custom"' + (known ? '' : ' selected') + '>' + L('Voice ID مخصص…','Custom Voice ID…') + '</option>', known: known };
+}
+function gqVoiceOptions(sel){
+  return GQ_VOICES.map(function(v){
+    return '<option value="' + esc0(v.id) + '"' + (v.id === sel ? ' selected' : '') + '>' + esc0(isEN() ? v.en : v.n) + '</option>';
+  }).join('');
+}
+/* تشغيل/إيقاف الصوت السحابي */
+var __vSeq = 0, __vAudio = null, __vStopFn = null;
+function vStopAudio(){
+  __vSeq++;
+  var au = __vAudio; __vAudio = null;
+  if(au){ try{ au.pause(); }catch(e){} try{ au.src = ''; }catch(e){} }
+  var f = __vStopFn; __vStopFn = null;
+  if(f){ try{ f(); }catch(e){} }
+}
+function vChunks(text, max){
+  var t = String(text || '').replace(/\s+/g, ' ').trim();
+  if(!t) return [];
+  if(t.length <= max) return [t];
+  var out = [], cur = '';
+  t.split(' ').forEach(function(w){
+    if(!cur){ cur = w; return; }
+    if((cur + ' ' + w).length <= max){ cur += ' ' + w; }
+    else { out.push(cur); cur = w; }
+  });
+  if(cur) out.push(cur);
+  var fin = [];
+  out.forEach(function(s){
+    var x = s;
+    while(x.length > max){ fin.push(x.slice(0, max)); x = x.slice(max); }
+    if(x) fin.push(x);
+  });
+  return fin;
+}
+function vFetchAudio(c, text){
+  c = c || vcfg();
+  var ctrl = null, timer = null;
+  try{ ctrl = new AbortController(); timer = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 15000); }catch(e){ ctrl = null; }
+  var opt = { method:'POST' };
+  if(ctrl) opt.signal = ctrl.signal;
+  var req;
+  if(c.provider === 'elevenlabs'){
+    var vid = encodeURIComponent(String(c.elVoice || EL_VOICES[0].id));
+    opt.headers = { 'xi-api-key': String(c.elKey || '').trim(), 'Content-Type':'application/json', 'Accept':'audio/mpeg' };
+    opt.body = JSON.stringify({ text:String(text || ''), model_id: c.elModel || 'eleven_flash_v2_5',
+      voice_settings:{ stability:0.45, similarity_boost:0.8, style:0.28, use_speaker_boost:true, speed: Number(c.rate || 1) } });
+    req = fetch('https://api.elevenlabs.io/v1/text-to-speech/' + vid + '?output_format=mp3_44100_128', opt);
+  }else{
+    var key = String(c.gqKey || '').trim() || vGroqKey();
+    opt.headers = { 'Authorization':'Bearer ' + key, 'Content-Type':'application/json' };
+    opt.body = JSON.stringify({ model:'canopylabs/orpheus-arabic-saudi', voice: c.gqVoice || 'noura',
+      input: String(text || ''), response_format:'wav' });
+    req = fetch('https://api.groq.com/openai/v1/audio/speech', opt);
+  }
+  return req.then(function(r){
+    if(!r.ok){
+      return r.text().catch(function(){ return ''; }).then(function(m){
+        throw new Error((c.provider === 'elevenlabs' ? 'ElevenLabs' : 'Groq') + ' HTTP ' + r.status + (m ? ' · ' + String(m).slice(0,180) : ''));
+      });
+    }
+    return r.blob();
+  }).then(function(blob){ try{ clearTimeout(timer); }catch(e){} return blob; },
+          function(e){ try{ clearTimeout(timer); }catch(e2){} throw e; });
+}
+function vPlayBlob(blob){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(blob);
+    var au = new Audio(url);
+    __vAudio = au;
+    var done = false;
+    var fin = function(err){
+      if(done) return;
+      done = true;
+      try{ URL.revokeObjectURL(url); }catch(e){}
+      if(__vAudio === au) __vAudio = null;
+      __vStopFn = null;
+      if(err) reject(err); else resolve(true);
+    };
+    __vStopFn = function(){ fin(null); };
+    au.onended = function(){ fin(null); };
+    au.onerror = function(){ fin(null); };
+    var p = au.play();
+    if(p && p.catch) p.catch(function(e){ fin(e); });
+  });
+}
+function cloudSpeak(text, hooks){
+  hooks = hooks || {};
+  var c = vcfg();
+  var seq = ++__vSeq;
+  if(hooks.start) hooks.start();
+  var chunks = c.provider === 'groq' ? vChunks(text, 190) : [String(text || '')];
+  if(!chunks.length){ if(hooks.fail) hooks.fail('no-tts'); return false; }
+  var pending = vFetchAudio(c, chunks[0]);
+  var step = function(i){
+    return pending.then(function(blob){
+      if(seq !== __vSeq) return true;
+      if(i + 1 < chunks.length) pending = vFetchAudio(c, chunks[i + 1]);
+      return vPlayBlob(blob).then(function(){
+        if(seq !== __vSeq) return true;
+        if(i + 1 < chunks.length) return step(i + 1);
+        if(hooks.end) hooks.end();
+        return true;
+      });
+    });
+  };
+  return step(0).catch(function(e){
+    if(seq !== __vSeq) return true;
+    var msg = String((e && e.message) || e).slice(0, 110);
+    if(hooks.note) hooks.note(L('تعذر الصوت السحابي — رجعت لصوت الجهاز (','Cloud voice failed — back to the device voice (') + msg + ')');
+    if(ttsOk()) return ttsSpeakDevice(String(text || ''), hooks);
+    if(hooks.fail) hooks.fail('cloud');
+    return false;
+  });
+}
+/* اختبار الصوت من قسم الصوت في الإعدادات */
+function voiceTest(){
+  var c = vcfg();
+  var say = function(msg, cls){ hubStatus('hubTtsSt', msg, cls); };
+  if(c.provider === 'device'){
+    if(!ttsOk()){ say(L('صوت الجهاز غير متاح في هذا المتصفح','The device voice is unavailable in this browser'), 'bad'); return; }
+    say(L('أجرّب صوت الجهاز…','Testing the device voice…'));
+    var ok = ttsSpeakDevice(voiceGreet(), {
+      end: function(){ say(L('صوت الجهاز يعمل ✓','The device voice works ✓'), 'ok'); },
+      fail: function(){ say(L('صوت الجهاز ما اشتغل على هذا الجهاز','The device voice failed on this device'), 'bad'); }
+    });
+    if(!ok) say(L('لا يوجد محرك نطق في هذا المتصفح','No speech engine in this browser'), 'bad');
+    return;
+  }
+  if(!vCloudReady(c)){ say(c.provider === 'elevenlabs' ? L('الصق مفتاح ElevenLabs أولًا','Paste the ElevenLabs key first') : L('الصق مفتاح Groq أولًا','Paste the Groq key first'), 'bad'); return; }
+  say(L('أحضّر الصوت من ','Preparing the voice from ') + voiceLabel(c) + '…');
+  vFetchAudio(c, voiceGreet()).then(function(blob){
+    say(L('الصوت يعمل ✓ — ','The voice works ✓ — ') + voiceLabel(c) + ' · ' + Math.max(1, Math.round(blob.size / 1024)) + L(' كيلوبايت',' KB'), 'ok');
+    vStopAudio();
+    return vPlayBlob(blob);
+  }).catch(function(e){
+    say(L('ما اشتغل: ','Failed: ') + String((e && e.message) || e).slice(0,150), 'bad');
+  });
+}
 
 var VM = { on:false, rec:null, listening:false, speaking:false, busy:false, gen:0, speakGen:0, restartT:0, endT:0, greeted:false };
 function vmSR(){ return window.SpeechRecognition || window.webkitSpeechRecognition; }
@@ -9028,7 +9419,7 @@ function hubBuild(){
   w.innerHTML = '<div class="aiHubBack" id="aiHubBack"></div>'
     + '<div class="aiHubBox" role="dialog" aria-modal="true" aria-label="' + esc0(L('إعدادات المساعد','Assistant settings')) + '">'
       + '<div class="aiHubHead"><span class="aiHubIco">' + logoSVG(30) + '</span>'
-        + '<div><b id="hubTitle">' + L('إعدادات المساعد','Assistant settings') + '</b><small id="hubSub">' + L('كل إعدادات مساعد إنفنيتي في مكان واحد','Every Infinity Assistant setting in one place') + '</small></div>'
+        + '<div><b id="hubTitle">' + L('إعدادات Infinity','Infinity settings') + '</b><small id="hubSub">' + L('كل إعدادات مساعد Infinity في مكان واحد','Every Infinity Assistant setting in one place') + '</small></div>'
         + '<button id="hubLang" type="button" title="' + esc0(L('التبديل إلى الإنجليزية','Switch to Arabic')) + '">' + (isEN() ? 'E/ع' : 'ع/E') + '</button>'
         + '<button class="aiHubX" id="aiHubX" type="button" title="' + esc0(L('إغلاق','Close')) + '" aria-label="' + esc0(L('إغلاق','Close')) + '">✕</button>'
       + '</div>'
@@ -9066,6 +9457,11 @@ function hubStatus(id, txt, cls){
   s.textContent = txt;
   s.className = 'aiStat' + (cls ? ' ' + cls : '');
 }
+function hubApiStatus(c){
+  c = c || aiCfg();
+  if(!aiReady()) return L('الوضع المحلي — بلا مفتاح','Local mode — keyless');
+  return (aiTestedOk() ? L('الذكاء الحي مفعّل ✓ — ','Live AI on ✓ — ') : L('محفوظ — لم يُختبر بعد · ','Saved — not tested yet · ')) + aiLabel() + (aiTestedOk() ? '' : L(' · اضغط «اختبر الاتصال»',' · press “Test connection”'));
+}
 function hubRender(){
   var body = document.getElementById('aiHubBody');
   if(!body) return;
@@ -9088,6 +9484,7 @@ function hubRender(){
     return '<button type="button" data-s="' + s.id + '"' + (HUB_NAV === s.id ? ' class="on"' : '') + '>' + (i+1) + ' · ' + L(s.ar, s.en) + '</button>';
   }).join('');
   var voiceSel = voiceOptions(v.voice);
+  var elSel = elVoiceOptions(v.elVoice);
   body.innerHTML =
     /* 1 · API */
     '<section class="aiSec" id="hub-api">'
@@ -9095,13 +9492,14 @@ function hubRender(){
       + '<p>' + L('مختبر العطور يجاوب فورًا بلا مفتاح من بياناته. أضف مفتاحًا مجانيًا لمزوّد لتحصل على ردود حيّة أعمق داخل عالم العطور فقط.','The Perfume Lab answers instantly, keyless, from its own data. Add a free provider key for deeper live answers — strictly within the perfume world.') + '</p>'
       + '<label for="hubProv">' + L('المزوّد','Provider') + '</label><select id="hubProv">'
       + PROVIDERS.map(function(x){ return '<option value="' + x.id + '"' + (x.id === c.pid ? ' selected' : '') + '>' + esc0(x.n) + '</option>'; }).join('')
-      + '</select><div class="aiHint" id="hubNote">' + esc0((isEN() ? P.freeEn : P.freeAr) + ' · ' + (isEN() ? P.noteEn : P.noteAr)) + '</div>'
+      + '</select><div class="aiHint' + (P.noBrowser ? ' bad' : '') + '" id="hubNote">' + (P.noBrowser ? '⚠ ' : '') + esc0((isEN() ? P.freeEn : P.freeAr) + ' · ' + (isEN() ? P.noteEn : P.noteAr)) + '</div>'
       + '<div class="aiGrid2"><div><label for="hubBase">Base URL</label><input id="hubBase" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1"></div>'
       + '<div><label for="hubModel">' + L('الموديل','Model') + '</label><input id="hubModel" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="model-name"></div></div>'
-      + '<label for="hubKey">API Key</label><input id="hubKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="sk-... · AIza...">'
+      + '<div id="hubAcctWrap"' + (P.base.indexOf('{account_id}') >= 0 ? '' : ' style="display:none"') + '><label for="hubAcct">' + L('Account ID (Cloudflare)','Account ID (Cloudflare)') + '</label><input id="hubAcct" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="account id"></div>'
+      + '<label for="hubKey">API Key' + (aiKeyOptional(c.pid) ? L(' (اختياري لهذا المزوّد)',' (optional for this provider)') : '') + '</label><input id="hubKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="sk-... · AIza...">'
       + '<div class="aiRow"><button class="pri" id="hubSave" type="button">' + L('حفظ الإعداد','Save settings') + '</button><a class="gh" id="hubKeyLink" href="' + esc0(P.key || '#') + '" target="_blank" rel="noopener noreferrer">' + L('خذ مفتاح مجاني ↗','Get a free key ↗') + '</a></div>'
       + '<div class="aiRow"><button class="gh" id="hubTest" type="button">' + L('اختبر الاتصال','Test connection') + '</button><button class="dg" id="hubDel" type="button">' + L('حذف المفتاح','Delete the key') + '</button></div>'
-      + '<span class="aiStat' + (st ? ' ok' : '') + '" id="hubApiSt">' + (st ? L('الذكاء الحي مفعّل ✓ — ','Live AI on ✓ — ') + aiLabel() : L('الوضع المحلي — بلا مفتاح','Local mode — keyless')) + '</span>'
+      + '<span class="aiStat' + (aiReady() && aiTestedOk() ? ' ok' : '') + '" id="hubApiSt">' + hubApiStatus(c) + '</span>'
     + '</section>'
     /* 2 · المحادثة المباشرة */
     + '<section class="aiSec" id="hub-voice">'
@@ -9114,13 +9512,32 @@ function hubRender(){
     /* 3 · الصوت */
     + '<section class="aiSec" id="hub-tts">'
       + '<h4><span class="n">3</span>' + L('الصوت (TTS)','Voice (TTS)') + '<span class="tag">TTS</span></h4>'
-      + '<p>' + L('صوت الجهاز للنطق: اختر الصوت والسرعة، وحدّد إن كان المساعد يقرأ ردوده تلقائيًا.','The device speech voice: pick a voice and rate, and choose whether the assistant reads its replies aloud.') + '</p>'
+      + '<p>' + L('صوت المساعد: صوت الجهاز افتراضيًا، أو صوت عربي احترافي من ElevenLabs، أو صوت سعودي من Groq Orpheus. المفاتيح تُحفظ في متصفحك فقط ولا تُكتب في الكود.','The assistant voice: the device voice by default, a professional Arabic voice from ElevenLabs, or a Saudi voice from Groq Orpheus. Keys are saved in your browser only and never in the code.') + '</p>'
       + '<label class="aiChk"><input type="checkbox" id="hubAuto"' + (v.auto ? ' checked' : '') + '> ' + L('اقرأ ردود المساعد تلقائيًا','Read assistant replies aloud automatically') + '</label>'
-      + '<div class="aiGrid2"><div><label for="hubVoiceSel">' + L('الصوت','Voice') + '</label><select id="hubVoiceSel">' + voiceSel.html + '</select></div>'
-      + '<div><label for="hubRate">' + L('السرعة','Rate') + '</label><div class="aiRangeRow"><input id="hubRate" type="range" min="0.7" max="1.4" step="0.03" value="' + v.rate + '"><b id="hubRateV">' + v.rate.toFixed(2) + '×</b></div></div></div>'
-      + (voiceSel.count ? '' : '<div class="aiHint">' + L('لا توجد أصوات نطق في هذا المتصفح الآن — قد تُحمَّل بعد أول تفاعل.','No speech voices are available in this browser yet — they may load after the first interaction.') + '</div>')
-      + '<div class="aiRow"><button class="gh" id="hubTtsTest" type="button">' + L('اختبر الصوت','Test voice') + '</button><button class="dg" id="hubTtsStop" type="button">' + L('أوقف النطق','Stop speaking') + '</button></div>'
-      + '<span class="aiStat" id="hubTtsSt"></span>'
+      + '<label for="hubVoiceProv">' + L('مزوّد الصوت','Voice provider') + '</label><select id="hubVoiceProv">'
+        + '<option value="device"' + (v.provider === 'device' ? ' selected' : '') + '>' + L('صوت الجهاز (افتراضي)','Device voice (default)') + '</option>'
+        + '<option value="elevenlabs"' + (v.provider === 'elevenlabs' ? ' selected' : '') + '>ElevenLabs — ' + L('صوت عربي احترافي','professional Arabic voice') + '</option>'
+        + '<option value="groq"' + (v.provider === 'groq' ? ' selected' : '') + '>Groq Orpheus — ' + L('صوت سعودي','Saudi voice') + '</option>'
+      + '</select>'
+      + '<div class="aiSub' + (v.provider === 'device' ? ' on' : '') + '" id="hubDevBox">'
+        + '<label for="hubVoiceSel">' + L('صوت الجهاز','Device voice') + '</label><select id="hubVoiceSel">' + voiceSel.html + '</select>'
+        + (voiceSel.count ? '' : '<div class="aiHint">' + L('لا توجد أصوات نطق في هذا المتصفح الآن — قد تُحمَّل بعد أول تفاعل.','No speech voices are available in this browser yet — they may load after the first interaction.') + '</div>')
+      + '</div>'
+      + '<div class="aiSub' + (v.provider === 'elevenlabs' ? ' on' : '') + '" id="hubElBox">'
+        + '<label for="hubElVoice">' + L('أصوات ElevenLabs العربية','ElevenLabs Arabic voices') + '</label><select id="hubElVoice">' + elSel.html + '</select>'
+        + '<label for="hubElCustom">' + L('Voice ID مخصص (اختياري)','Custom Voice ID (optional)') + '</label><input id="hubElCustom" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="Voice ID" value="' + esc0(elSel.known ? '' : v.elVoice) + '">'
+        + '<label for="hubElKey">ElevenLabs API Key</label><input id="hubElKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="' + (v.elKey ? L('محفوظ ✓ — الصق مفتاحًا جديدًا لتغييره','Saved ✓ — paste a new key to replace it') : L('الصق مفتاح ElevenLabs هنا','Paste your ElevenLabs key here')) + '">'
+        + '<div class="aiRow"><a class="gh" id="hubElLink" href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener noreferrer">' + L('لوحة المفاتيح ↗','API keys ↗') + '</a><button class="dg" id="hubElDel" type="button">' + L('حذف المفتاح','Delete the key') + '</button></div>'
+        + '<div class="aiHint">' + L('الموديل eleven_flash_v2_5، والسرعة تتبع شريط السرعة أدناه. ElevenLabs يعطّل أي مفتاح يظهر في GitHub تلقائيًا.','Model eleven_flash_v2_5; speed follows the rate slider below. ElevenLabs revokes any key that shows up in GitHub.') + '</div>'
+      + '</div>'
+      + '<div class="aiSub' + (v.provider === 'groq' ? ' on' : '') + '" id="hubGqBox">'
+        + '<label for="hubGqVoice">' + L('أصوات Groq السعودية — canopylabs/orpheus-arabic-saudi','Groq Saudi voices — canopylabs/orpheus-arabic-saudi') + '</label><select id="hubGqVoice">' + gqVoiceOptions(v.gqVoice) + '</select>'
+        + '<label for="hubGqKey">Groq API Key</label><input id="hubGqKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="' + (v.gqKey ? L('محفوظ ✓ — الصق مفتاحًا جديدًا لتغييره','Saved ✓ — paste a new key to replace it') : L('الصق مفتاح Groq هنا','Paste your Groq key here')) + '">'
+        + '<div class="aiHint">' + L('لو مزوّد الذكاء في القسم 1 هو Groq يكفي مفتاحه ويُستخدم تلقائيًا، ويقرأ Orpheus بسرعته الثابتة.','If the AI provider in section 1 is Groq, its key is reused automatically; Orpheus reads at its fixed speed.') + '</div>'
+      + '</div>'
+      + '<label for="hubRate">' + L('سرعة القراءة','Rate') + '</label><div class="aiRangeRow"><input id="hubRate" type="range" min="0.7" max="1.4" step="0.03" value="' + v.rate + '"><b id="hubRateV">' + v.rate.toFixed(2) + '×</b></div>'
+      + '<div class="aiRow"><button class="gh" id="hubVoiceSave" type="button">' + L('حفظ الصوت','Save voice') + '</button><button class="gh" id="hubTtsTest" type="button">' + L('اختبر الصوت','Test voice') + '</button><button class="dg" id="hubTtsStop" type="button">' + L('أوقف النطق','Stop speaking') + '</button></div>'
+      + '<span class="aiStat" id="hubTtsSt">' + voiceStatusText(v) + '</span>'
     + '</section>'
     /* 4 · الترجمة */
     + '<section class="aiSec" id="hub-tr">'
@@ -9134,35 +9551,40 @@ function hubRender(){
   var $ = function(id){ return document.getElementById(id); };
   $('hubBase').value = c.base || '';
   $('hubModel').value = c.model || '';
+  $('hubAcct').value = c.acct || '';
   $('hubKey').value = '';
   /* API */
   $('hubProv').addEventListener('change', function(){
-    var pid = $('hubProv').value, NP = PROVIDERS[0];
-    for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === pid) NP = PROVIDERS[i]; }
-    aiSave({ pid:pid, base:NP.base || '', model:NP.model || '', key:(aiCfg().pid === pid ? aiCfg().key : '') });
+    var pid = $('hubProv').value, NP = aiProvider(pid);
+    aiSave({ pid:pid, base:NP.base || '', model:NP.model || '', key:(c.pid === pid ? c.key : ''), acct:'' });
+    aiTestedClear();
     hubRender();
   });
   $('hubSave').addEventListener('click', function(){
-    var cfg = { pid:$('hubProv').value, base:$('hubBase').value.trim(), model:$('hubModel').value.trim(), key:($('hubKey').value || '').trim() || aiCfg().key };
+    var cfg = { pid:$('hubProv').value, base:$('hubBase').value.trim(), model:$('hubModel').value.trim(), acct:($('hubAcct').value || '').trim(), key:($('hubKey').value || '').trim() || c.key };
     if(!cfg.base || !cfg.model){ hubStatus('hubApiSt', L('أكمل Base URL واسم الموديل أولًا','Complete the Base URL and model first'), 'bad'); return; }
-    if(!cfg.key){ hubStatus('hubApiSt', L('الصق مفتاح الـAPI أولًا','Paste the API key first'), 'bad'); return; }
-    aiSave(cfg); $('hubKey').value = '';
-    hubStatus('hubApiSt', L('حُفظ الإعداد ✓ — ','Settings saved ✓ — ') + aiLabel(), 'ok');
+    if(!cfg.key && !aiKeyOptional(cfg.pid)){ hubStatus('hubApiSt', L('الصق مفتاح الـAPI أولًا (أو اختر مزوّدًا بلا مفتاح)','Paste the API key first (or pick a keyless provider)'), 'bad'); return; }
+    aiSave(cfg); aiTestedClear(); $('hubKey').value = '';
     var g = el('palGear'); if(g) g.classList.toggle('live', aiReady());
     var sb = el('palSub'); if(sb) sb.textContent = subText();
     var hh = el('palHint'); if(hh && MODE === 'chat') hh.textContent = hintText();
     hubRender();
+    hubStatus('hubApiSt', L('حُفظ الإعداد ✓ — ','Settings saved ✓ — ') + aiLabel() + L(' · اختبره الآن',' · test it now'), 'ok');
   });
   $('hubDel').addEventListener('click', function(){
-    var cc = aiCfg(); cc.key = ''; aiSave(cc);
+    var cc = aiCfg(); cc.key = ''; aiSave(cc); aiTestedClear();
     hubRender();
   });
   $('hubTest').addEventListener('click', function(){
+    var SP = aiProvider($('hubProv').value);
     if(!aiReady()){ hubStatus('hubApiSt', L('احفظ الإعداد أولًا، ثم اختبره','Save the settings first, then test'), 'bad'); return; }
-    hubStatus('hubApiSt', L('جاري الاختبار…','Testing…'));
+    hubStatus('hubApiSt', L('جاري الاختبار مع ','Testing with ') + aiLabel() + '…');
     aiCallText(L('أنت مساعد عطور. أجب بجملة قصيرة جدًا.','You are a perfume assistant. Reply with one very short sentence.'), L('اختبار اتصال: اذكر عطرًا واحدًا.','Connection test: name one perfume.'))
-      .then(function(txt){ hubStatus('hubApiSt', L('الاتصال يعمل ✓ — ','Connection works ✓ — ') + String(txt || '').replace(/\s+/g,' ').slice(0,80), 'ok'); })
-      .catch(function(e){ hubStatus('hubApiSt', L('ما اشتغل: ','Failed: ') + aiErr(e), 'bad'); });
+      .then(function(txt){
+        aiTestedMark();
+        hubStatus('hubApiSt', L('الاتصال يعمل ✓ — ','Connection works ✓ — ') + L('رد من ','reply from ') + String(txt || '').replace(/\s+/g,' ').slice(0,80), 'ok');
+      })
+      .catch(function(e){ hubStatus('hubApiSt', L('ما اشتغل: ','Failed: ') + aiErrAr(e, SP), 'bad'); });
   });
   /* Voice loop */
   $('hubVoiceOn').addEventListener('click', function(){
@@ -9175,22 +9597,52 @@ function hubRender(){
     hubRender();
   });
   /* TTS */
-  $('hubAuto').addEventListener('change', function(){ var q=vcfg(); vcfgSave({ auto:$('hubAuto').checked, voice:q.voice, rate:q.rate }); });
-  $('hubVoiceSel').addEventListener('change', function(){ var q=vcfg(); vcfgSave({ auto:q.auto, voice:$('hubVoiceSel').value, rate:q.rate }); });
+  var voiceUiSave = function(showMsg){
+    var cur = vcfg();
+    var tEl = ($('hubElKey') && $('hubElKey').value || '').trim();
+    var tGq = ($('hubGqKey') && $('hubGqKey').value || '').trim();
+    var tCu = ($('hubElCustom') && $('hubElCustom').value || '').trim();
+    var patch = {};
+    if(cur.provider === 'device'){
+      if(tEl && !tGq) patch.provider = 'elevenlabs';
+      else if(tGq && !tEl) patch.provider = 'groq';
+    }
+    if(tEl) patch.elKey = tEl;
+    if(tGq) patch.gqKey = tGq;
+    if(tCu && (patch.provider || cur.provider) === 'elevenlabs') patch.elVoice = tCu;
+    if(Object.keys(patch).length){ vcfgPatch(patch); hubRender(); }
+    if(showMsg) hubStatus('hubTtsSt', L('حُفظ الصوت ✓ — ','Voice saved ✓ — ') + voiceLabel(), 'ok');
+    return vcfg();
+  };
+  $('hubAuto').addEventListener('change', function(){ vcfgPatch({ auto:$('hubAuto').checked }); });
+  $('hubVoiceProv').addEventListener('change', function(){
+    vcfgPatch({ provider:$('hubVoiceProv').value });
+    hubRender();
+  });
+  $('hubVoiceSel').addEventListener('change', function(){ vcfgPatch({ voice:$('hubVoiceSel').value }); });
+  $('hubElVoice').addEventListener('change', function(){
+    var val = $('hubElVoice').value;
+    if(val === '__custom'){ $('hubElCustom').focus(); return; }
+    vcfgPatch({ elVoice:val });
+    hubRender();
+  });
+  $('hubElCustom').addEventListener('change', function(){
+    var x = ($('hubElCustom').value || '').trim();
+    if(x) vcfgPatch({ elVoice:x });
+  });
+  $('hubElDel').addEventListener('click', function(){
+    vcfgPatch({ elKey:'' });
+    hubRender();
+    hubStatus('hubTtsSt', L('حُذف مفتاح ElevenLabs من هذا الجهاز','The ElevenLabs key was deleted from this device'), '');
+  });
+  $('hubGqVoice').addEventListener('change', function(){ vcfgPatch({ gqVoice:$('hubGqVoice').value }); });
   $('hubRate').addEventListener('input', function(){
     var val = Number($('hubRate').value) || 1.03;
     $('hubRateV').textContent = val.toFixed(2) + '×';
-    var q=vcfg(); vcfgSave({ auto:q.auto, voice:q.voice, rate:val });
+    vcfgPatch({ rate:val });
   });
-  $('hubTtsTest').addEventListener('click', function(){
-    var sample = L('مرحبًا، هذا اختبار لصوت مساعد إنفنيتي في مختبر العطور.','Hello, this is a test of the Infinity Assistant voice in the Perfume Lab.');
-    hubStatus('hubTtsSt', L('أجرّب الصوت…','Testing the voice…'));
-    var ok = ttsSpeak(sample, {
-      end: function(){ hubStatus('hubTtsSt', L('انتهى الاختبار ✓','Test finished ✓'), 'ok'); },
-      fail: function(w){ hubStatus('hubTtsSt', L('النطق ما اشتغل على هذا الجهاز','Playback failed on this device') + (w ? ' (' + w + ')' : ''), 'bad'); }
-    });
-    if(!ok) hubStatus('hubTtsSt', L('لا يوجد محرك نطق في هذا المتصفح','No speech engine in this browser'), 'bad');
-  });
+  $('hubVoiceSave').addEventListener('click', function(){ voiceUiSave(true); });
+  $('hubTtsTest').addEventListener('click', function(){ voiceUiSave(false); voiceTest(); });
   $('hubTtsStop').addEventListener('click', function(){ try{ ttsStop(); }catch(e){} hubStatus('hubTtsSt', L('أوقفت النطق.','Speech stopped.')); });
   /* Translation */
   $('hubTrOn').addEventListener('change', function(){
@@ -9252,7 +9704,8 @@ function parseJsonLoose(t){
 function aiCallText(sys, user){
   var c = aiCfg();
   if(!aiReady()) return Promise.reject(new Error('no-key'));
-  if(c.pid === 'gemini') return gemNative(user, c, sys, []).then(function(r){ return r.text; });
+  if(c.pid === 'gemini' || c.kind === 'gemini') return gemNative(user, c, sys, []).then(function(r){ return r.text; });
+  if(c.kind === 'cohere') return cohereCall(user, c, sys, []).then(function(r){ return r.text; });
   return openaiCall(user, c, sys, []).then(function(r){ return r.text; });
 }
 function runTrans(manual){
@@ -9308,8 +9761,8 @@ function bootOrb(){
   if(el('aromaOrb')) return;
   var b = document.createElement('button');
   b.id = 'aromaOrb'; b.type = 'button';
-  b.title = L('مساعد إنفنيتي — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)');
-  b.setAttribute('aria-label', L('مساعد إنفنيتي','Infinity Assistant'));
+  b.title = L('مساعد Infinity — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)');
+  b.setAttribute('aria-label', L('مساعد Infinity','Infinity Assistant'));
   b.setAttribute('data-notr','');
   b.innerHTML = logoSVG(42) + '<span class="orbRing"></span>';
   document.body.appendChild(b);
@@ -9369,7 +9822,7 @@ function wireSheet(){
     setTimeout(function(){
       palOpen('');
       ITEM = p;
-      CHAT.push({ role:'user', qAr:('اسأل إنفنيتي عن هذا: ' + p.n), qEn:('Ask Infinity about this: ' + p.n) });
+      CHAT.push({ role:'user', qAr:('اسأل Infinity عن هذا: ' + p.n), qEn:('Ask Infinity about this: ' + p.n) });
       var m = perfumeMsg(p);
       CHAT.push(bot(m));
       m.plain = plainOf(m);
@@ -9386,8 +9839,8 @@ function boot(){
   wireSheet();
   try{
     if(window.I18N && window.I18N.dict){
-      window.I18N.dict['✦ اسأل إنفنيتي عن هذا'] = '✦ Ask Infinity about this';
-      window.I18N.dict['✦ اسأل إنفنيتي عن هذا العطر'] = '✦ Ask Infinity about this perfume';
+      window.I18N.dict['✦ اسأل Infinity عن هذا'] = '✦ Ask Infinity about this';
+      window.I18N.dict['✦ اسأل Infinity عن هذا العطر'] = '✦ Ask Infinity about this perfume';
     }
   }catch(e){}
   loadTransCache();
