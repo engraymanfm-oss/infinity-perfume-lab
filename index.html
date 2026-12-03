@@ -1640,7 +1640,7 @@ body.trayOpen #aromaOrb{bottom:96px}
 .chatChips{display:flex;gap:6px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none;flex:0 0 auto}
 .chatChips::-webkit-scrollbar{display:none}
 .chatChips button{background:rgba(8,59,113,.45);border:1px solid rgba(127,178,229,.32);color:var(--sky);border-radius:99px;
-  padding:6px 11px;font-family:inherit;font-size:11px;cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:border-color .16s,color .16s}
+  padding:6px 10px;font-family:inherit;font-size:10.5px;cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:border-color .16s,color .16s}
 .chatChips button:hover{border-color:var(--gold);color:var(--gold)}
 .palFoot{padding:8px 12px 10px;border-top:1px solid rgba(240,225,196,.10);background:rgba(5,5,6,.35)}
 .palCompose{display:flex;align-items:center;gap:8px;background:rgba(5,5,6,.55);border:1px solid rgba(240,225,196,.18);
@@ -8032,7 +8032,7 @@ function perfumeCard(p, intro){
 }
 function rowHTML(r, pct){
   var p = r.p;
-  var meta = esc0(famName(p)) + ' · ★ ' + (p.r||0).toFixed(2) + ' · ' + esc0(layerNotes2(p,2).slice(0,2).map(noteName).join(isEN() ? ', ' : '، '));
+  var meta = esc0(famName(p)) + ' · ' + esc0(layerNotes2(p,2).slice(0,2).map(noteName).join(isEN() ? ', ' : '، '));
   return '<button type="button" class="palRow" data-open="' + esc0(p.id) + '">'
     + '<img src="' + esc0(img(p)) + '" alt="" loading="lazy" decoding="async">'
     + '<span class="plTx"><b>' + esc0(p.n) + '</b><small>' + meta + (r.why ? ' · ' + esc0(r.why) : '') + '</small></span>'
