@@ -1558,12 +1558,12 @@ html[dir="ltr"] .libFilterPanel .facetLabel{flex-basis:100%;white-space:normal}
 #aromaOrb:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 16px 34px rgba(0,0,0,.66)}
 #aromaOrb:active{transform:translateY(0) scale(.98)}
 #aromaOrb:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#aromaOrb svg{width:42px;height:42px;display:block;pointer-events:none}
+#aromaOrb svg{width:46px;height:46px;display:block;pointer-events:none}
 #aromaOrb .orbRing{position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(240,225,196,.34);
   animation:orbPulse 3.6s ease-out infinite;pointer-events:none}
 @keyframes orbPulse{0%{transform:scale(.9);opacity:.85}70%{transform:scale(1.16);opacity:0}100%{opacity:0}}
 body.trayOpen #aromaOrb{bottom:96px}
-@media (max-width:520px){#aromaOrb{width:54px;height:54px;inset-inline-end:12px;bottom:14px}#aromaOrb svg{width:36px;height:36px}body.trayOpen #aromaOrb{bottom:88px}}
+@media (max-width:520px){#aromaOrb{width:54px;height:54px;inset-inline-end:12px;bottom:14px}#aromaOrb svg{width:40px;height:40px}body.trayOpen #aromaOrb{bottom:88px}}
 @media (prefers-reduced-motion:reduce){#aromaOrb .orbRing{animation:none}}
 
 #palWrap{position:fixed;inset:0;z-index:520;display:none}
@@ -7518,7 +7518,7 @@ function famIn(q){
   return null;
 }
 var PERF_RE = /(عطر|عطور|عطري|عطريه|نوت|نوته|نوتات|مسك|عود|عنبر|ورد|ياسمين|فانيل|فانيلا|خشب|أخشاب|اخشاب|حمضيات|زهري|شرقي|جورماند|غورماند|جلدي|مائي|بودري|تشيبر|فوجير|ارومات|أرومات|توابل|حار|مسكي|عنبري|فاكهي|ترابي|بلسمي|ريحان|زعفران|برغموت|صندل|باتشولي|فيتيفر|لافندر|مصمم عطور|مصممه عطور|مصمم العطر|من صمم|دار عطور|دور عطور|تركيز|ثبات|فوحان|بخور|بيكر|خلطه|خلطة|دمج|بديل|ديوب|ايفيور|بارفان|perfume|fragrance|parfum|scent|cologne|eau de|edt|edp|oud|amber|musk|rose|jasmine|vanilla|sandalwood|patchouli|vetiver|sillage|longevity|layering|dupe|perfumer|flanker|decant|sample)/i;
-var OFF_RE = /(برشلون|ريال مدريد|مبار[اةه]|هداف|الدوري|كورة|كره القدم|football|soccer|barcelona|سياس[ةه]|انتخابات|رئيس|رئيسة|وزير|حكوم[ةه]|عاصم[ةه]|دول[ةه]|اقتصاد|بيتكوين|bitcoin|اسهم|أأسهم|بورص[ةه]|طقس|امطار|أمطار|برمج[ةه]|كود|javascript|python|html|css|سيرفر|بريد|ايميل|فيلم|مسلسل|انمي|أنمي|لعبة|لعبه|موسيقى|اغني[ةه]|أغنية|صح[ةه]|دواء|مرض|طبيب|دين|صلاه|صلاة|قران|قرآن|حديث شريف|تاريخ|جغرافيا|رياضيات|معادلة|فيزياء|كيمياء|سيار[ةه]|سفر|فندق|طيران|وظيف[ةه]|راتب|جامع[ةه]|دراس[ةه]|امتحان|زواج|اطفال|أطفال|طبخ|اكل|أكل|مطعم|قهو[ةه]|هاتف|جوال|ايفون|iphone|samsung|كمبيوتر|لابتوب|chatgpt|openai|javascript|excel|bitcoin)/i;
+var OFF_RE = /(برشلون|ريال مدريد|مبار[اةه]|هداف|الدوري|كورة|كره القدم|لاعب|لاعبة|منتخب|كاس العالم|كأس العالم|football|soccer|barcelona|سياس[ةه]|انتخابات|رئيس|رئيسة|وزير|حكوم[ةه]|عاصم[ةه]|دول[ةه]|اقتصاد|بيتكوين|bitcoin|اسهم|أأسهم|بورص[ةه]|طقس|امطار|أمطار|برمج[ةه]|كود|javascript|python|html|css|سيرفر|بريد|ايميل|اخبار|أخبار|news|فيلم|مسلسل|انمي|أنمي|لعبة|لعبه|موسيقى|اغني[ةه]|أغنية|صح[ةه]|دواء|مرض|طبيب|دين|صلاه|صلاة|قران|قرآن|حديث شريف|تاريخ|جغرافيا|رياضيات|معادلة|فيزياء|كيمياء|سيار[ةه]|سفر|فندق|طيران|وظيف[ةه]|راتب|جامع[ةه]|دراس[ةه]|امتحان|زواج|اطفال|أطفال|طبخ|اكل|أكل|مطعم|قهو[ةه]|هاتف|جوال|ايفون|iphone|samsung|كمبيوتر|لابتوب|chatgpt|openai|excel|ناسا|فضاء)/i;
 function scopeOf(q){
   var perf = PERF_RE.test(String(q || ''));
   var off = OFF_RE.test(N(q));
@@ -7542,6 +7542,7 @@ function logoSVG(size){
     + '<circle cx="32" cy="32" r="31" fill="url(#' + d + ')"/>'
     + '<rect x="25" y="4.6" width="14" height="9.4" rx="3" fill="url(#' + a + ')"/>'
     + '<rect x="27.4" y="13.6" width="9.2" height="3.2" rx="1.2" fill="url(#' + a + ')" opacity="0.95"/>'
+    + '<rect x="29.4" y="16.4" width="5.2" height="7" rx="1.2" fill="url(#' + a + ')" opacity="0.9"/>'
     + '<path d="M18.8 28.6c0-3.9 3.2-6.3 6.9-6.3h12.6c3.7 0 6.9 2.4 6.9 6.3v19.1c0 6.1-4.8 10.9-10.9 10.9h-4.6c-6.1 0-10.9-4.8-10.9-10.9z" fill="url(#' + b + ')" stroke="url(#' + a + ')" stroke-width="2"/>'
     + '<path d="M21 39h22v8.7c0 4.6-3.6 8.2-8.2 8.2h-5.6c-4.6 0-8.2-3.6-8.2-8.2z" fill="url(#' + c + ')"/>'
     + '<path d="M21 39h22" stroke="#FFF8EA" stroke-opacity="0.55" stroke-width="1"/>'
@@ -7936,6 +7937,14 @@ function randomMsg(){
 function localAnswer(q){
   var nq = N(q);
   if(/كم عطر|كم عدد|عدد العطور|how many perfumes|how many/.test(nq) && /عطر|perfume/.test(nq)) return countMsg();
+  if(/^(مرحبا|مرحبًا|هلا|هلاً|السلام عليكم|اهلا|أهلاً|هاي|hi|hello|hey|كيف حالك|كيفك|how are you)[\s!؟.…]*$/i.test(String(q).trim())){
+    return { kind:'text',
+      ar:'أهلًا وسهلًا 🌿 أنا مساعد إنفنيتي، تخصصي حصري في العطور. اسألني عن أي عطر أو نوتة أو دار أو بديل، أو قل لي المناسبة وأرشّح لك.',
+      en:'Welcome 🌿 I am Infinity Assistant, and my scope is strictly perfume. Ask me about any perfume, note, house or dupe, or tell me the occasion and I will recommend one.' };
+  }
+  if(/^(شكرا|شكرًا|مشكور|thanks|thank you)[\s!؟.…]*$/i.test(String(q).trim())){
+    return { kind:'text', ar:'العفو 🌿 وأنا حاضر لأي سؤال عطري.', en:'You are welcome 🌿 I am here for any perfume question.' };
+  }
   var ntsEarly = notesIn(q);
   if(ntsEarly.length && ntsEarly[0].ps.length && /فيها|فيه|يحتوي|تحتوي|contains|have|has|with|بنوتة|نوتة|نوتات|based on|قائم على/.test(nq)){
     return listMsg(topList(ntsEarly[0].ps,6), 'عطور تحتوي ' + (isEN() ? T(ntsEarly[0].label) : ntsEarly[0].label), 'Perfumes with ' + T(ntsEarly[0].label), 'مرتبة بالتقييم من بيانات المختبر.', 'Ranked by rating from the lab data.');
@@ -8118,7 +8127,7 @@ function renderChat(){
   var log = document.getElementById('chatLog');
   if(!log) return;
   log.innerHTML = CHAT.map(function(m,i){
-    if(m.role === 'bot' && !m.pending){ try{ m.plain = plainOf(m); }catch(e){} }
+    if(m.role === 'bot' && !m.pending && m.kind !== 'welcome'){ try{ m.plain = plainOf(m); }catch(e){} }
     var say = (m.role === 'bot' && !m.pending && m.plain) ? '<button type="button" class="msgSay" data-say="' + i + '">🔊 ' + L('اسمع الرد','Listen') + '</button>' : '';
     var err = (m.err || m._err) ? '<div class="aiErr">' + esc0(m.err || m._err) + '</div>' : '';
     return '<div class="msg ' + (m.role === 'user' ? 'user' : 'bot') + '">' + msgHTML(m) + err + say + '</div>';
