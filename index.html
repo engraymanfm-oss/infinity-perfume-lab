@@ -1562,12 +1562,12 @@ html[dir="ltr"] .libFilterPanel .facetLabel{flex-basis:100%;white-space:normal}
 #aromaOrb:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 16px 34px rgba(0,0,0,.66)}
 #aromaOrb:active{transform:translateY(0) scale(.98)}
 #aromaOrb:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#aromaOrb svg{width:46px;height:46px;display:block;pointer-events:none}
+#aromaOrb svg,#aromaOrb img{width:46px;height:46px;display:block;pointer-events:none;border-radius:50%}
 #aromaOrb .orbRing{position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(201,162,39,.34);
   animation:orbPulse 3.6s ease-out infinite;pointer-events:none}
 @keyframes orbPulse{0%{transform:scale(.9);opacity:.85}70%{transform:scale(1.16);opacity:0}100%{opacity:0}}
 body.trayOpen #aromaOrb{bottom:96px}
-@media (max-width:520px){#aromaOrb{width:54px;height:54px;inset-inline-end:12px;bottom:14px}#aromaOrb svg{width:40px;height:40px}body.trayOpen #aromaOrb{bottom:88px}}
+@media (max-width:520px){#aromaOrb{width:54px;height:54px;inset-inline-end:12px;bottom:14px}#aromaOrb svg,#aromaOrb img{width:40px;height:40px}body.trayOpen #aromaOrb{bottom:88px}}
 @media (prefers-reduced-motion:reduce){#aromaOrb .orbRing{animation:none}}
 
 #palWrap{position:fixed;inset:0;z-index:520;display:none}
@@ -7856,6 +7856,10 @@ function scopeOf(q){
 
 /* ---------------- شعار الزجاجة (SVG) ---------------- */
 var uid = 0;
+function assistantLogo(size){
+  var px = (size||42);
+  return '<img src="icons/assistant-infinity.png?v=1" alt="" aria-hidden="true" width="'+px+'" height="'+px+'" style="width:'+px+'px;height:'+px+'px;display:block;pointer-events:none" decoding="async">';
+}
 function logoSVG(size){
   uid++;
   var a = 'ag' + uid, b = 'ab' + uid, c = 'al' + uid, d = 'ah' + uid;
@@ -8646,7 +8650,7 @@ function palBuild(){
   w.innerHTML = '<div class="palBack" id="palBack"></div>'
     + '<div class="palBox" role="dialog" aria-modal="true" aria-label="' + esc0(L('مساعد Infinity','Infinity Assistant')) + '">'
       + '<div class="palHead"><div class="palTop">'
-        + '<span class="palIco" id="palIco">' + logoSVG(30) + '</span>'
+        + '<span class="palIco" id="palIco">' + assistantLogo(30) + '</span>'
         + '<div class="palWho"><b id="palTitle">' + L('مساعد Infinity','Infinity Assistant') + '</b><small id="palSub">' + subText() + '</small></div>'
         + '<div class="palTabs" id="palTabs"><button type="button" data-m="chat" class="on">' + L('محادثة','Chat') + '</button><button type="button" data-m="search">' + L('بحث','Search') + '</button></div>'
         + '<div class="palActs" id="palActs"><button class="palGear" id="palLang" type="button" title="' + esc0(L('التبديل إلى الإنجليزية','Switch to Arabic')) + '" aria-label="' + esc0(L('التبديل إلى الإنجليزية','Switch to Arabic')) + '">' + (isEN() ? 'E/ع' : 'ع/E') + '</button><button class="palGear" id="palGear" type="button" title="' + esc0(L('إعدادات الذكاء الحي','Live AI settings')) + '" aria-label="' + esc0(L('إعدادات الذكاء الحي','Live AI settings')) + '">⚙</button><button class="palGear" id="palClose" type="button" title="' + esc0(L('إغلاق','Close')) + '" aria-label="' + esc0(L('إغلاق','Close')) + '">✕</button></div>'
@@ -9418,7 +9422,7 @@ function hubBuild(){
   w.setAttribute('data-notr','');
   w.innerHTML = '<div class="aiHubBack" id="aiHubBack"></div>'
     + '<div class="aiHubBox" role="dialog" aria-modal="true" aria-label="' + esc0(L('إعدادات المساعد','Assistant settings')) + '">'
-      + '<div class="aiHubHead"><span class="aiHubIco">' + logoSVG(30) + '</span>'
+      + '<div class="aiHubHead"><span class="aiHubIco">' + assistantLogo(30) + '</span>'
         + '<div><b id="hubTitle">' + L('إعدادات Infinity','Infinity settings') + '</b><small id="hubSub">' + L('كل إعدادات مساعد Infinity في مكان واحد','Every Infinity Assistant setting in one place') + '</small></div>'
         + '<button id="hubLang" type="button" title="' + esc0(L('التبديل إلى الإنجليزية','Switch to Arabic')) + '">' + (isEN() ? 'E/ع' : 'ع/E') + '</button>'
         + '<button class="aiHubX" id="aiHubX" type="button" title="' + esc0(L('إغلاق','Close')) + '" aria-label="' + esc0(L('إغلاق','Close')) + '">✕</button>'
@@ -9764,7 +9768,7 @@ function bootOrb(){
   b.title = L('مساعد Infinity — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)');
   b.setAttribute('aria-label', L('مساعد Infinity','Infinity Assistant'));
   b.setAttribute('data-notr','');
-  b.innerHTML = logoSVG(42) + '<span class="orbRing"></span>';
+  b.innerHTML = assistantLogo(42) + '<span class="orbRing"></span>';
   document.body.appendChild(b);
   b.addEventListener('click', function(){ palOpen(''); });
   addEventListener('keydown', function(e){
