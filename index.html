@@ -1861,7 +1861,7 @@ header.top{background:rgba(7,11,24,.97);border-bottom:1px solid var(--line)}
 .badgeCount{background:var(--gold-hi);color:var(--ink);font-weight:800}
 
 /* ---------- التبويبات (حبة واحدة، بلا وهج) ---------- */
-.tabs{background:var(--surface);border:1px solid var(--line);padding:4px;box-shadow:none}
+.tabs{background:var(--surface);border:1px solid var(--line);padding:4px;box-shadow:none;position:static;transform:none;margin-inline:auto}
 .tabs .tabLeaf{
   background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.55);box-shadow:none;
 }
@@ -2000,7 +2000,6 @@ footer.foot span:first-child{color:var(--txt)}
 
 /* ---------- الجوال: الأدوات صفًّا كاملا بأسماء مقروءة ---------- */
 @media (max-width:1180px){
-  .tabs{position:static;transform:none}
   .topIn{height:70px;gap:12px}
   .icobtn{padding:0 9px;gap:6px}
   .icoLab{font-size:11.5px}
@@ -2224,7 +2223,7 @@ footer.foot span:first-child{color:var(--txt)}
       <button class="langBtn" id="btnLang" type="button" data-notr title="Switch to English" aria-label="Switch to English" aria-pressed="false"><span class="lA">ع</span><span class="lS">/</span><span class="lE">E</span></button>
       <button class="icobtn" id="btnCmp" title="قارن عطرين" aria-label="مقارنة العطور">
         <svg viewBox="0 0 24 24"><path d="M12 3v18M7 6h10M5 6l-2 5a3 3 0 0 0 6 0L7 6M17 6l-2 5a3 3 0 0 0 6 0l-2-5"/><path d="M8 21h8"/></svg>
-        <span class="icoLab">قارن</span>
+        <span class="icoLab">مقارنة</span>
         <span class="badgeCount" id="cmpBadge" hidden>0</span>
       </button>
       <button class="icobtn" id="btnFavs" title="المفضلة والخلطات" aria-label="المفضلة والخلطات">
