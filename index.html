@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>/* v2.0 · يطبّق اللغة المحفوظة قبل الرسم لمنع وميض الاتجاه */
+try{if(localStorage.getItem('aroma_lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050506">
@@ -1525,6 +1527,21 @@ body.sheetOpenObs .cmpTray{display:none!important}
 
 
 </style>
+
+<style>
+/* ===== v2.0 · زر تبديل اللغة ع/E ===== */
+.langBtn{height:40px;width:auto;min-width:44px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+  gap:0;line-height:1;font-family:'STC Forward','Cairo',sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;
+  color:var(--sand);border:1px solid transparent;background:transparent;transition:.2s;cursor:pointer;flex:0 0 auto}
+.langBtn:hover,.langBtn:focus-visible{border-color:var(--line-strong);background:rgba(240,225,196,.06);color:var(--gold);outline:none}
+.langBtn .lA{font-family:'STC Forward','Cairo',sans-serif;font-size:14px;font-weight:700;transition:opacity .2s}
+.langBtn .lS{opacity:.40;font-weight:400;font-size:11px;margin:0 2px;transition:opacity .2s}
+.langBtn .lE{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:600;letter-spacing:.02em;transition:opacity .2s}
+.langBtn[data-lang="en"]{border-color:rgba(240,225,196,.26);color:var(--gold)}
+@media (max-width:520px){.langBtn{height:34px;min-width:38px;padding:0 7px}.langBtn .lA{font-size:12.5px}.langBtn .lE{font-size:14px}}
+html[dir="ltr"] footer.foot{direction:ltr}
+html[dir="ltr"] .cardName,html[dir="ltr"] .dnaDesc,html[dir="ltr"] .pfBio{letter-spacing:0}
+</style>
 </head>
 <body>
 <!-- ===== v1.8.2 · الانترو الصوتي: #splash ثابت في رأس الصفحة، وعنصر الصوت
@@ -1708,6 +1725,7 @@ body.sheetOpenObs .cmpTray{display:none!important}
       <button role="tab" id="tabLab" aria-selected="false" data-view="lab">اصنع عطرك</button>
     </div>
     <div class="tools">
+      <button class="langBtn" id="btnLang" type="button" data-notr title="Switch to English" aria-label="Switch to English" aria-pressed="false"><span class="lA">ع</span><span class="lS">/</span><span class="lE">E</span></button>
       <button class="icobtn" id="btnCmp" title="قارن عطرين" aria-label="مقارنة العطور">
         <svg viewBox="0 0 24 24"><path d="M12 3v18M7 6h10M5 6l-2 5a3 3 0 0 0 6 0L7 6M17 6l-2 5a3 3 0 0 0 6 0l-2-5"/><path d="M8 21h8"/></svg>
         <span class="badgeCount" id="cmpBadge" hidden>0</span>
@@ -4542,11 +4560,13 @@ function dupesFor(p, k){
   return out.slice(0, k);
 }
 function sharedTxt(sim, p){
+  const EN = !!(window.I18N && window.I18N.en());
+  const T = s => EN ? window.I18N.t(s) : s;
   if(sim.shared.length){
-    const names = sim.shared.map(k=>NOTE_LABEL.get(k) || k).slice(0,3);
-    return "مشترك: " + names.join(" · ") + (sim.shared.length>3 ? " +"+(sim.shared.length-3) : "");
+    const names = sim.shared.map(k=>NOTE_LABEL.get(k) || k).slice(0,3).map(T);
+    return (EN ? "Shared: " : "مشترك: ") + names.join(" · ") + (sim.shared.length>3 ? " +"+(sim.shared.length-3) : "");
   }
-  return "عائلات متقاربة: " + plab(profOf(p));
+  return (EN ? "Similar families: " : "عائلات متقاربة: ") + T(plab(profOf(p)));
 }
 
 /* ---------- التقاء العائلات للترشّي ---------- */
@@ -4676,9 +4696,26 @@ function cmpChips(p, layer, sharedSet){
 function verdict(a, b, sim){
   const pa = profOf(a), pb = profOf(b);
   const fa = plab(pa), fb = plab(pb);
+  const EN = !!(window.I18N && window.I18N.en());
+  const T = s => EN ? window.I18N.t(s) : s;
   const out = [];
   const aBase = pa.layer[2], bBase = pb.layer[2], aTop = pa.layer[0], bTop = pb.layer[0];
-  out.push(`<b>${esc(a.n)}</b> ${esc(fa)} · <b>${esc(b.n)}</b> ${esc(fb)}.`);
+  out.push(`<b>${esc(a.n)}</b> ${esc(T(fa))} · <b>${esc(b.n)}</b> ${esc(T(fb))}.`);
+  if(EN){
+    if(sim.pct >= 78){
+      out.push(`They are <b>${sim.pct}%</b> alike: they share ${sim.shared.length} notes and do almost the same job — one of them is enough unless you want a difference in ${aBase>bBase? "the weight of the base" : "the freshness of the opening"}.`);
+    }else if(fa === fb){
+      out.push(`They come from the same family (<b>${esc(T(fa))}</b>) yet are only <b>${sim.pct}%</b> alike, so each reads the family differently.`);
+    }else{
+      out.push(`Two different families (<b>${esc(T(fa))}</b> and <b>${esc(T(fb))}</b>) with <b>${sim.pct}%</b> similarity — neither covers the other.`);
+    }
+    out.push(`${esc(a.n)} ${aBase>bBase? "has the heavier base" : "has the lighter base"} and ${aTop>bTop? "a fresher opening" : "a calmer opening"}, while ${esc(b.n)} ${bBase>aBase? "sits deeper in the base" : "starts lighter"}.`);
+    if(Math.abs(a.r - b.r) >= 0.25){
+      const win = a.r > b.r ? a : b, lose = a.r > b.r ? b : a;
+      out.push(`The rating leans to <b>${esc(win.n)}</b> (${win.r.toFixed(2)} against ${lose.r.toFixed(2)}).`);
+    }
+    return out.join(" ");
+  }
   if(sim.pct >= 78){
     out.push(`تشابههما <b>${sim.pct}%</b>: يتقاطعان في ${sim.shared.length} نوتة، ويقومان بالدور نفسه تقريبًا — اقتناء أحدهما يكفي إلا إذا أردت فرقًا في ${aBase>bBase? "ثقل القاعدة" : "انتعاش الافتتاحية"}.`);
   }else if(fa === fb){
@@ -4845,15 +4882,19 @@ function layerRecs(base, k){
 }
 function layerWhy(base, q, ev){
   const pa = profOf(base), pb = profOf(q);
+  const EN = !!(window.I18N && window.I18N.en());
+  const T = s => EN ? window.I18N.t(s) : s;
   const parts = [];
   if(pb.layer[0] > pa.layer[0] + 0.06 && pb.layer[0] > 0.26)
-    parts.push(`يفتح بطبقة ${plab(pb)} فوق ${plab(pa)}`);
+    parts.push(EN ? `opens with a ${T(plab(pb))} layer over ${T(plab(pa))}` : `يفتح بطبقة ${plab(pb)} فوق ${plab(pa)}`);
   if(pa.layer[2] > 0.42 && pb.layer[2] < 0.30)
-    parts.push("قاعدته أخف فلا تُثقل قاعدة عطرك");
+    parts.push(EN ? "its base is lighter, so it won't weigh down yours" : "قاعدته أخف فلا تُثقل قاعدة عطرك");
   if(ev.sharedAcc.length)
-    parts.push(`يتشاركان ${accLabel(base, ev.sharedAcc[0])} فيتماسكان بلا تصادم`);
+    parts.push(EN ? `they share ${T(accLabel(base, ev.sharedAcc[0]))}, so they hold together without clashing`
+                  : `يتشاركان ${accLabel(base, ev.sharedAcc[0])} فيتماسكان بلا تصادم`);
   if(!parts.length)
-    parts.push(`ثنائية ${plab(pa)} و${plab(pb)} تمنح العطر عمقًا جديدًا`);
+    parts.push(EN ? `the pairing of ${T(plab(pa))} and ${T(plab(pb))} gives the scent a new depth`
+                  : `ثنائية ${plab(pa)} و${plab(pb)} تمنح العطر عمقًا جديدًا`);
   return parts.slice(0,2).join(" · ");
 }
 function renderLayer(){
@@ -5193,7 +5234,7 @@ function envHTML(bl){
     <div class="envBody">
       <div class="envStats">
         <div class="envStat"><span>الملاءمة</span><b>${sel.m.suit}%</b><div class="envBar"><i style="width:${sel.m.suit}%"></i></div></div>
-        <div class="envStat"><span>الثبات المتوقع</span><b>${sel.m.lon}<small>ساعة</small></b><div class="envBar"><i style="width:${Math.min(100, sel.m.lon/14*100)}%"></i></div></div>
+        <div class="envStat"><span>الثبات المتوقع</span><b>${sel.m.lon}<small>${(window.I18N && window.I18N.en()) ? " hours" : "ساعة"}</small></b><div class="envBar"><i style="width:${Math.min(100, sel.m.lon/14*100)}%"></i></div></div>
         <div class="envStat"><span>الفوحان المتوقع</span><b>${sel.m.sil}%</b><div class="envBar"><i style="width:${sel.m.sil}%"></i></div></div>
       </div>
       <div class="envTip${tipCls}"><i>${tip[0]==="bad"?"⚠️":tip[0]==="warn"?"💡":"✅"}</i><span>${esc(tip[1])}</span></div>
@@ -5365,6 +5406,1749 @@ init();
     }
   }, true);
 })();
+</script>
+<script>
+/* ===== v2.0 · الترجمة الثنائية: العربية (افتراضي) ↔ English ===== */
+(function(){
+'use strict';
+
+var LS = 'aroma_lang';
+var DICT = {
+"+افتتاحية": "+Top Notes",
+"2 إلى 10 عطور": "2 to 10 perfumes",
+"29 نوفمبر 2026": "November 29, 2026",
+": كل عطر يدخل بكل نوتاته، والنسب تُحسب على أثلاث الهرم.": ": each perfume joins with all its notes, and ratios are counted across the three pyramid layers.",
+"Infinity Platform — المنصة الشاملة (يفتح في تبويب جديد)": "Infinity Platform — the all-in-one platform (opens in a new tab)",
+"Leatherwood": "Leatherwood",
+"Pomarose": "Pomarose",
+"The Leather — العربية للعود": "The Leather — Arabian Oud",
+"The ∞ Engineer — مختبر العطور": "The ∞ Engineer — Perfume Lab",
+"، لتكون مختبرك الإبداعي لعالم العطور.": ", to be your creative lab in the world of fragrance.",
+"، وتركه": ", and leave it",
+"؛ لتتداخل الجزيئات العطرية وتتجانس بعمق وتصل إلى أعلى ثبات ونقاء.": " so that the aromatic molecules interlace and blend deeply, reaching the highest longevity and clarity.",
+"آمبر اكستريم": "Amber Extreme",
+"أبجديًا": "Alphabetically",
+"أبريل": "April",
+"أبيرول": "Aperol",
+"أجمل": "Ajmal",
+"أحمد المغربي": "Ahmed Al Maghribi",
+"أحمد للعطور": "Ahmed Perfumes",
+"أخشاب": "Woods",
+"أخشاب الأبنوس": "Ebony Wood",
+"أخشاب البتولا": "Birch Wood",
+"أخشاب البرتقال": "Orange Wood",
+"أخشاب الغاياك": "Gaiac Wood",
+"أخشاب الكشمير": "Cashmere Wood",
+"أخشاب الماسويا": "Massoya Wood",
+"أخشاب الماهوجني": "Mahogany Wood",
+"أخشاب كاشمير": "Cashmeran Wood",
+"أخضر ونظيف": "green and clean",
+"أرز أطلسي": "Atlas Cedar",
+"أرز، صندل، فيتيفر وغاياك: طابع جاف رصين.": "Cedar, sandalwood, vetiver and gaiac: a dry, composed character.",
+"أرسل الخلطة إلى البيكر": "Send Blend to Beaker",
+"أرض الظفران": "Ard Al Zaafaran",
+"أرماف": "Armaf",
+"أروماتك": "Aromatic",
+"أروماتك - حار": "Aromatic - Spicy",
+"أروماتك - عشبي": "Aromatic - Herbal",
+"أروماتك - فواكه": "Aromatic - Fruity",
+"أروماتك - فوچير": "Aromatic - Fougère",
+"أروماتك - مائي": "Aromatic - Aquatic",
+"أروماتيك": "Aromatic",
+"أزارو": "Azzaro",
+"أزهار بخور مريم الحمراء": "Red Anemone Flowers",
+"أستوائي": "Tropical",
+"أشجار الأبنوس": "Ebony Trees",
+"أشجار الأرز": "Cedar Trees",
+"أشجار التين": "Fig Trees",
+"أشجار الزيتون": "Olive Trees",
+"أشجار السرو": "Cypress Trees",
+"أشجار السرو الإيطالي": "Italian Cypress",
+"أشجار الصنوبر": "Pine Trees",
+"أشجار الليمون": "Lemon Trees",
+"أشجار بيلامبرا": "Pilambra Trees",
+"أشواك الصنوبر": "Pine Needles",
+"أصماغ التنوب": "Fir Resin",
+"أضف إلى البيكر": "Add to beaker",
+"أضف إلى البيكر للدمج": "Add to beaker to blend",
+"أضف إلى المفضلة": "Add to favorites",
+"أضف إلى المقارنة": "Add to compare",
+"أضف العطرين إلى البيكر": "Add both perfumes to the beaker",
+"أضف عطرين بزر ⚖️ على البطاقات": "Add two perfumes with the ⚖️ button on the cards",
+"أضف عطرين|": "Add two perfumes",
+"أضف للمقارنة": "Add to compare",
+"أضف مكوّنًا": "Add ingredient",
+"أضف مكوّنًا آخر لتبدأ التركيبة": "Add one more ingredient to start the formula",
+"أضف مكوّنًا أو عطرًا أولًا": "Add an ingredient or perfume first",
+"أضف مكوّنًا ثم حرّك المؤشر ليتغيّر التوازن فعليًا": "Add an ingredient, then move the dial to shift the balance",
+"أعشاب": "Herbs",
+"أعشاب ومائية": "Herbs & Aquatic",
+"أغسطس": "August",
+"أفضل 5 عطور تُرشّ فوقه": "Top 5 perfumes to spray over it",
+"أفنان": "Afnan",
+"أقسام المختبر": "Lab sections",
+"أكتوبر": "October",
+"أكوا دي بارما": "Acqua di Parma",
+"أكورد مشترك": "Shared Accord",
+"أكوزون": "Aquozone",
+"أكيجالاوود": "Akigalawood",
+"أكيغالاوود": "Akigalawood",
+"ألدهيد": "Aldehyde",
+"أمازون السعودية": "Amazon Saudi Arabia",
+"أمبرماكس": "Ambermax",
+"أمبروفيكس": "Ambrofix",
+"أمبروكسان": "Ambroxan",
+"أمبريتوليد": "Ambrettolide",
+"أملاح البحر": "Sea Salt",
+"أمواج": "Amouage",
+"أناناس محمص": "Roasted Pineapple",
+"أناناس، تفاح، خوخ: انطلاقة عصيرية.": "Pineapple, apple, peach: a juicy opening.",
+"أهلاً بك في": "Welcome to",
+"أوراق الأناناس": "Pineapple Leaves",
+"أوراق الباتشولي الإندونيسي": "Indonesian Patchouli Leaves",
+"أوراق البارجاموت": "Bergamot Leaves",
+"أوراق البتولا": "Birch Leaves",
+"أوراق البنفسج": "Violet Leaves",
+"أوراق البيمينتو": "Pimento Leaves",
+"أوراق التبغ": "Tobacco Leaves",
+"أوراق التين": "Fig Leaves",
+"أوراق الراوند": "Rhubarb Leaves",
+"أوراق الشاي": "Tea Leaves",
+"أوراق الطماطم": "Tomato Leaves",
+"أوراق الكزبره": "Coriander Leaves",
+"أوراق الكشمش الأسود": "Black Currant Leaves",
+"أوراق اليوسفي": "Mandarin Leaves",
+"أوراق توت العليق": "Raspberry Leaves",
+"أوركيد الفانيلا": "Vanilla Orchid",
+"أوريس (السوسن)": "Iris",
+"أوريس (جذور السوسن)": "Orris (Iris Root)",
+"أوريس ومسك بودري: نعومة ناعمة على الجلد.": "Orris and powdery musk: gentle softness on the skin.",
+"أوزان الطبقات": "Layer Weights",
+"أوزوني": "Ozonic",
+"أوسمانثوس": "Osmanthus",
+"أول 15 إلى 30 دقيقة": "First 15 to 30 minutes",
+"أول 15–30 دقيقة": "First 15–30 minutes",
+"أيزو إي سوبر": "Iso E Super",
+"أُزيل من المقارنة": "Removed from comparison",
+"أُضيف إلى المفضلة": "Added to favorites",
+"أُضيف للمقارنة، اختر عطرًا ثانيًا": "Added to compare — pick a second perfume",
+"إبراهيم القرشي": "Ibraheem AlQurashi",
+"إبره الراعي": "Geranium",
+"إبره الراعي الأفريقيه": "African Geranium",
+"إبره الراعي الوردية": "Rose Geranium",
+"إجمالي التركيز": "Total Concentration",
+"إرشاد التعتيق": "Maceration Guidance",
+"إزالة": "Remove",
+"إزالة كل الفلاتر": "Clear all filters",
+"إغلاق": "Close",
+"إغلاق بطاقة المؤسس": "Close founder card",
+"إكس نيهيلو": "Ex Nihilo",
+"إكليل الجبل": "Rosemary",
+"إلغاء": "Cancel",
+"إلغاء المقارنة": "Cancel comparison",
+"إماراتس برايد": "Emirates Pride",
+"إنفينيتي بيرفيوم": "Infinity Perfume",
+"إنفينيتي بيرفيوم... عطرٌ بتوقيع لا ينتهي": "Infinity Perfume… A Signature Without End",
+"إنفينيتي بيرفيوم... عطرٌ بتوقيعٍ لا ينتهي": "Infinity Perfume… A Signature Without End",
+"إنفينيتي للعطور": "Infinity Perfumes",
+"إيسنشال بارفان": "Essential Parfums",
+"إيسي مياكي": "Issey Miyake",
+"إيف سان لوران": "Yves Saint Laurent",
+"إيفرنيل": "Immortelle",
+"إيلمي": "Elemi",
+"إيلنغ إيلنغ": "Ylang Ylang",
+"إينيتيو": "Initio Parfums Prives",
+"ابحث بالاسم أو العلامة أو المكوّن…": "Search by name, brand or note…",
+"ابحث عن عطرك": "Search for your perfume",
+"ابحث في العطور…": "Search perfumes…",
+"ابره الراعي": "Geranium",
+"اتفاق غورماند": "Gourmand Accord",
+"اتفاق مويبيل": "Mobiel Accord",
+"احذف": "Delete",
+"احفظ": "Save",
+"احفظ خلطتي": "Save My Blend",
+"اختر العطر الأول لتبدأ المقارنة": "Choose the first perfume to start comparing",
+"اختر العطر الأول…": "Choose the first perfume…",
+"اختر العطر الثاني لتبدأ المقارنة": "Choose the second perfume to start comparing",
+"اختر العطر الثاني…": "Choose the second perfume…",
+"اختر العطر الذي تملكه، ونقترح خمسة عطور تُرشّ فوقه: تُكمل طبقاته الناقصة أو تناغم عائلته دون أن تُلغيه.": "Pick the perfume you own and we suggest five to spray over it: they complete its missing layers or harmonise with its family without cancelling it.",
+"اختر العطرين لتبدأ المقارنة": "Choose both perfumes to start comparing",
+"اختر من الكتالوج على اليسار.": "Pick from the catalog on the left.",
+"اختر من مكتبة المكوّنات على اليسار.": "Pick from the ingredient library on the left.",
+"ارفع نسبة أي عطر ليبدأ الحساب.": "Raise any perfume's share to start the calculation.",
+"ارفع نسبة عطر أولًا": "Raise a perfume's share first",
+"استاريا": "Staraya",
+"اسم الخلطة": "Blend Name",
+"اصنع خلطتك ثم اضغط «احفظ خلطتي».": "Build your blend, then tap “Save My Blend”.",
+"اصنع عطرك": "Create Your Perfume",
+"اضبط نسبة كل مكوّن": "Set each ingredient's share",
+"اضغط أي طبقة · المجموع": "Tap any layer · Total",
+"اضغط القلب على أي بطاقة عطر.": "Tap the heart on any perfume card.",
+"اضغط لإضافته": "Tap to add",
+"اضغط لإضافته للبيكر": "Tap to add it to the beaker",
+"اعرض النتيجة": "Show Result",
+"اعرض عطور تشبهه": "Show Similar Perfumes",
+"اعشاب بحريه": "Marine Herbs",
+"افتتاحية": "Top",
+"افتح": "Open",
+"اكتب اسم العطر أو علامته…": "Type the perfume name or brand…",
+"اكتب اسم العطر الذي تملكه في الأعلى لتبدأ.": "Type the perfume you own above to start.",
+"اكتب اسم عطرك أو علامته…": "Type your perfume's name or brand…",
+"اكتب العطر الذي تملكه في الأعلى لتبدأ.": "Type the perfume you own above to start.",
+"الآمبرغريس": "Ambergris",
+"الأترج": "Citron",
+"الأخشاب": "Woods",
+"الأخشاب الإستوائية": "Tropical Woods",
+"الأخشاب البيضاء": "White Woods",
+"الأخشاب الجافة": "Dry Woods",
+"الأخشاب الشرقيه": "Oriental Woods",
+"الأخشاب الطافية": "Driftwood",
+"الأخشاب النادره": "Rare Woods",
+"الأرز": "Cedar",
+"الأرز الأحمر": "Red Cedar",
+"الأفسنتين نبات": "Wormwood",
+"الأقحوان": "Chrysanthemum",
+"الأقرب توافقًا لا الأكثر شبها": "Closest in compatibility, not in similarity",
+"الأكثر شعبية": "Most popular",
+"الألدهيدات": "Aldehydes",
+"الأماريليس": "Amaryllis",
+"الأمبروكسان": "Ambroxan",
+"الأمبريت": "Ambrette",
+"الأمورتال": "Amortale",
+"الأميريس": "Amyris",
+"الأميل ساليسيلات": "Amyl Salicylate",
+"الأناناس": "Pineapple",
+"الأنجيليكا": "Angelica",
+"الأوراق الخضراء": "Green Leaves",
+"الأوركيد": "Orchid",
+"الأوركيد الأبيض": "White Orchid",
+"الأوركيد الأسود": "Black Orchid",
+"الأوسمانثوس الصيني": "Chinese Osmanthus",
+"الأوسمانثوس الياباني": "Japanese Osmanthus",
+"الأوكاليبتوس": "Eucalyptus",
+"الأول": "first",
+"الأيس كريم": "Ice Cream",
+"الإتفاقات الخضراء": "Green Accords",
+"الإعدادات": "Settings",
+"الإليمي": "Elemi",
+"الإيلنغ": "Ylang-Ylang",
+"الافتتاحية": "Top Notes",
+"البابريكا": "Paprika",
+"الباتشولي": "Patchouli",
+"الباتشولي الهندي": "Indian Patchouli",
+"الباشون فروت": "Passion Fruit",
+"البامبو": "Bamboo",
+"البتسبورم": "Pittosporum",
+"البخور": "Incense",
+"البداية": "Opening",
+"البراندي": "Brandy",
+"البرتقال": "Orange",
+"البرتقال الأحمر": "Blood Orange",
+"البرتقال الإيطالي": "Italian Orange",
+"البرتقال البرازيلي": "Brazilian Orange",
+"البرتقال الحلو": "Sweet Orange",
+"البرتقال الصقلي": "Sicilian Orange",
+"البرتقال الصيني": "Chinese Orange",
+"البرتقال الكاذب": "Mock Orange",
+"البرتقال المر": "Bitter Orange",
+"البرتقال الهندي": "Indian Orange",
+"البردي": "Papyrus",
+"البرسمه": "Clover",
+"البرغموت": "Bergamot",
+"البرغموت الأبيض": "White Bergamot",
+"البرغموت الصقلي": "Sicilian Bergamot",
+"البرغموت والفلفل الوردي يفتحون العطر بلمعة نظيفة، والتفاح المسكّر يعطي انطباعًا حميميًا من أول رشّة.": "Bergamot and pink pepper open the scent with a clean sparkle, while candied apple gives an intimate impression from the first spray.",
+"البرقوق": "Plum",
+"البسله الحلوه": "Sweet Pea",
+"البطيخ": "Melon",
+"البلوط": "Oak",
+"البندق": "Hazelnut",
+"البنزوين - الجاوي": "Benzoin (Siam)",
+"البنزوين من سيام": "Siam Benzoin",
+"البنفسج": "Violet",
+"البنفسج الأسود": "Black Violet",
+"البيتيتغرين": "Petitgrain",
+"التبغ": "Tobacco",
+"التبغ الأبيض": "White Tobacco",
+"التبن": "Hay",
+"الترتيب: الأكثر تقييمًا": "Sort: Top rated",
+"التركيبة": "Recipe",
+"التفاح": "Apple",
+"التفاح الأحمر": "Red Apple",
+"التفاح الأخضر": "Green Apple",
+"التمر هندي": "Tamarind",
+"التمر/البلح": "Dates",
+"التنوب": "Fir",
+"التوابل": "Spices",
+"التوابل العطرية": "Aromatic Spices",
+"التوازن": "Balance",
+"التوافق يُحسب من تكامل الطبقات (افتتاحية خفيفة فوق قاعدة ثقيلة)، والتقاء العائلات المعروفة، والأكوردات المشتركة.": "Compatibility is calculated from layer complementarity (a light top over a heavy base), the meeting of known families, and shared accords.",
+"التوت": "Berries",
+"التوت الأحمر": "Red Berries",
+"التوت الأزرق": "Blueberry",
+"التوت الأسود": "Blackberry",
+"التوت البري": "Cranberry",
+"التوت المعجزة": "Miracle Berry",
+"الثاني": "second",
+"الثبات": "Longevity",
+"الثبات التقديري": "Estimated Longevity",
+"الثبات المتوقع": "Expected Longevity",
+"الثبات والفوحان تقديران يتغيّران بالحرارة والرطوبة ونوع الجلد — قارِن بين الجوّين لترى الفرق في التركيبة نفسها.": "Longevity and sillage are estimates that change with heat, humidity and skin type — compare two settings to see the difference in the same blend.",
+"الثلج": "Snow",
+"الجاوشير": "Galbanum",
+"الجريب فروت": "Grapefruit",
+"الجريب فروت الأحمر": "Blood Grapefruit",
+"الجريب فروت الوردي": "Pink Grapefruit",
+"الجريس": "Bluebell",
+"الجزر": "Carrot",
+"الجلد والتبغ يمسكان الذيل الجلدي، والفانيلا والكراميل يدوّنان الختام بدفء يمتد لساعات.": "Leather and tobacco hold the leathery trail while vanilla and caramel sign off with a warmth that lasts for hours.",
+"الجلود": "Leather",
+"الجنس": "Gender",
+"الجوافه": "Guava",
+"الحد الأقصى 10 عناصر في البيكر": "Maximum 10 items in the beaker",
+"الحد الأقصى 12 مكوّنًا": "Maximum 12 ingredients",
+"الحرمين": "Al Haramain Perfumes",
+"الحلبه": "Fenugreek",
+"الحمضيات": "Citrus",
+"الحمضيات الحلوة": "Sweet Citrus",
+"الحمم البركانية": "Lava",
+"الخث": "Peat",
+"الخريف": "autumn",
+"الخزامي": "Lavender",
+"الخزامي البري": "Wild Lavender",
+"الخمر": "Wine",
+"الخوخ": "Peach",
+"الخوخ الأبيض": "White Peach",
+"الخولنجان": "Galangal",
+"الخيار": "Cucumber",
+"الدافانا": "Davana",
+"الدخان": "Smoke",
+"الدفله البيضاء": "White Oleander",
+"الراتينجات": "Resins",
+"الراوند": "Rhubarb",
+"الربيع": "spring",
+"الرمان": "Pomegranate",
+"الروائح الشرقيه": "Oriental Notes",
+"الروبينيا": "Robinia",
+"الروم": "Rum",
+"الروم الأبيض": "White Rum",
+"الريحان": "Basil",
+"الزباد": "Civet",
+"الزعتر": "Thyme",
+"الزعتر الأحمر": "Red Thyme",
+"الزعرور البري": "Hawthorn",
+"الزعفران": "Saffron",
+"الزنابق البيضاء": "White Lilies",
+"الزنبق": "Lily",
+"الزنبق الاحمر": "Red Lily",
+"الزنبق الازرق": "Blue Lily",
+"الزنجبيل": "Ginger",
+"الزنجبيل النيجيري": "Nigerian Ginger",
+"الزنجبيل الهندي": "Indian Ginger",
+"الزهور": "Flowers",
+"الزهور البريه": "Wildflowers",
+"الزهور البيضاء": "White Flowers",
+"الساعة 1–3 — ذروة الخلطة": "Hours 1–3 — the blend's peak",
+"السرخس": "Fern",
+"السفرجل": "Quince",
+"السكر": "Sugar",
+"السكر البني": "Brown Sugar",
+"السمسم": "Sesame",
+"السوسن": "Iris",
+"السوسن من توسكانا": "Tuscan Iris",
+"السيبرول": "Cyperus",
+"الشاي": "Tea",
+"الشاي الأبيض": "White Tea",
+"الشاي الأخضر": "Green Tea",
+"الشاي الأسود": "Black Tea",
+"الشاي الصيني الأسود": "Chinese Black Tea",
+"الشبت": "Dill",
+"الشتاء": "winter",
+"الشعير": "Barley",
+"الشوكولاتة": "Chocolate",
+"الشوكولاتة الداكنة": "Dark Chocolate",
+"الشوكولاتة المكسيكية": "Mexican Chocolate",
+"الشيح": "Wormwood",
+"الشيكولاته البيضاء": "White Chocolate",
+"الشينوتو": "Chinotto",
+"الصابون": "Soap",
+"الصبار": "Aloe Vera",
+"الصنوبر": "Pine",
+"الصوت": "Sound",
+"الصيف": "summer",
+"الطبقات": "Layers",
+"الطحالب": "Moss",
+"الطحالب البحرية": "Seaweed",
+"الطرخون": "Tarragon",
+"الطماطم": "Tomato",
+"الطوفي": "Toffee",
+"العائلة العطرية": "Fragrance Family",
+"العائلة العطرية (Accords)": "Fragrance Family (Accords)",
+"العربية للعود": "Arabian Oud",
+"العرعر": "Juniper",
+"العرقسوس": "Licorice",
+"العسل": "Honey",
+"العسل الأبيض": "White Honey",
+"العشب": "Grass",
+"العشب الأخضر": "Green Grass",
+"العطر الأول": "First perfume",
+"العطر الثاني": "Second perfume",
+"العطر يظهر أكثر في المساء: ثبات أعلى وطابع أعمق.": "A scent that shows more at night: longer longevity and a deeper character.",
+"العطران في البيكر — اعرض النتيجة لترى الرائحة الناتجة": "Both perfumes are in the beaker — show the result to see the scent they make",
+"العلكة": "Chewing Gum",
+"العنب": "Grape",
+"العنبر": "Amber",
+"العنبر الأبيض": "White Amber",
+"العنبر الأسود": "Black Amber",
+"العنبر الكريستالي": "Crystal Amber",
+"العود": "Oud",
+"العود الكمبودى": "Cambodian Oud",
+"العود اللاوسي": "Laotian Oud",
+"العود الهندى": "Hindi Oud",
+"الغاردينيا": "Gardenia",
+"الغلابانوم": "Galbanum",
+"الفانيلا": "Vanilla",
+"الفانيليا": "Vanilla",
+"الفانيليا الهنديه": "Indian Vanilla",
+"الفاوانيا": "Peony",
+"الفاوانيا الحمراء": "Red Peony",
+"الفاوانيا المائيه": "Water Peony",
+"الفاوانيا الورديه": "Pink Peony",
+"الفحم": "Charcoal",
+"الفرانجيباني": "Frangipani",
+"الفراولة": "Strawberry",
+"الفريزيا": "Freesia",
+"الفستق": "Pistachio",
+"الفشار": "Popcorn",
+"الفلاتر": "Filters",
+"الفلاتر تُطبَّق معًا (AND)، فاختيار موسمين معًا يضيّق النتيجة.": "Filters combine (AND), so choosing two seasons narrows the result.",
+"الفلفل": "Pepper",
+"الفلفل الأبيض": "White Pepper",
+"الفلفل الأحمر": "Red Pepper",
+"الفلفل الأحمر الحار": "Chili Pepper",
+"الفلفل الأسود": "Black Pepper",
+"الفلفل الأسود والوردي": "Black & Pink Pepper",
+"الفلفل الإفرنجي": "Allspice",
+"الفلفل البرتقالي": "Orange Pepper",
+"الفلفل الوردي": "Pink Pepper",
+"الفواكة الحمراء": "Red Fruits",
+"الفواكة المجففة": "Dried Fruits",
+"الفواكه": "Fruits",
+"الفواكه الإستوائيه": "Tropical Fruits",
+"الفواكه المجففة": "Dried Fruits",
+"الفوحان": "Sillage",
+"الفوحان أعلى من المناسب لحرارة الظهيرة: رشّة واحدة على الملابس تكفي، وتجنّب الرقبة تحت الشمس.": "Sillage is higher than midday heat allows: one spray on clothing is enough, and avoid the neck under the sun.",
+"الفوحان المتوقع": "Expected Sillage",
+"الفودكا": "Vodka",
+"الفيربينا": "Verbena",
+"القاعدة": "Base Notes",
+"القاعدة الثقيلة تُشعر مكتبًا مغلقًا بالخنقة؛ خفّف العود/الجلد واترك الافتتاحية تتصدّر.": "A heavy base stifles a closed office; ease off the oud/leather and let the opening lead.",
+"القاعدة — من الساعة 3 إلى آخر الثبات": "Base — From hour 3 to the end of longevity",
+"القرفة": "Cinnamon",
+"القرفة الصينية": "Chinese Cinnamon",
+"القرنفل": "Clove",
+"القلب": "Heart Notes",
+"القلب — الساعة 1–3 — ذروة الخلطة": "Heart — Hours 1–3 — the blend's peak",
+"القنب": "Cannabis",
+"القندس": "Castoreum",
+"القهوة": "Coffee",
+"الكاراميل": "Caramel",
+"الكاراوية": "Caraway",
+"الكافور": "Camphor",
+"الكافيار": "Caviar",
+"الكاكاو": "Cacao",
+"الكاكايا": "Cacaya",
+"الكاموميل": "Chamomile",
+"الكاميليا البيضاء": "White Camellia",
+"الكبوسين": "Nasturtium",
+"الكتان": "Flax",
+"الكراميل": "Caramel",
+"الكرز": "Cherry",
+"الكرز الحامض": "Sour Cherry",
+"الكركدية": "Hibiscus",
+"الكركم": "Turmeric",
+"الكريمة": "Cream",
+"الكريمة المخفوقة": "Whipped Cream",
+"الكزبرة": "Coriander",
+"الكستناء": "Chestnut",
+"الكشمش الأحمر": "Red Currant",
+"الكشمش الأسود": "Black Currant",
+"الكلامنتين": "Clementine",
+"الكمأة": "Truffle",
+"الكمثرى": "Pear",
+"الكمثري البيضاء": "White Pear",
+"الكمون": "Cumin",
+"الكومارين": "Coumarin",
+"الكونياك": "Cognac",
+"الكيوي": "Kiwi",
+"اللابدانوم": "Labdanum",
+"اللابدانوم الأسباني": "Spanish Labdanum",
+"اللابدانوم الفرنسي": "French Labdanum",
+"اللبان": "Frankincense",
+"اللبلاب": "Ivy",
+"اللبن": "Milk",
+"اللقلقي": "Pelargonium",
+"اللوتس": "Lotus",
+"اللوتس الأزرق": "Blue Lotus",
+"اللوز": "Almond",
+"اللوز الأخضر": "Green Almond",
+"اللوز الطازج": "Fresh Almond",
+"اللوز المحلى": "Sweet Almond",
+"اللوز المر": "Bitter Almond",
+"الليتشي": "Lychee",
+"الليلك": "Lilac",
+"الليم": "Lime",
+"الليم الأصبعي": "Finger Lime",
+"الليمون": "Lemon",
+"الليمون الإيطالي": "Italian Lemon",
+"الليمون الصقلي": "Sicilian Lemon",
+"الليمون المسكر": "Candied Lemon",
+"الماغنوليا": "Magnolia",
+"الماكاداميا": "Macadamia",
+"المالتول": "Maltol",
+"المانجو": "Mango",
+"المانجو الخضراء": "Green Mango",
+"الماندرين": "Mandarin",
+"الماندرين الأحمر": "Red Mandarin",
+"الماندرين الأخضر": "Green Mandarin",
+"الماندرين الأصفر": "Yellow Mandarin",
+"الماندرين الإيطالي": "Italian Mandarin",
+"الماندرين الصقلي": "Sicilian Mandarin",
+"المانينكا": "Maninka",
+"الماهونيا": "Mahonia",
+"المر": "Myrrh",
+"المردقوش": "Marjoram",
+"المريمية": "Sage",
+"المستكة": "Mastic",
+"المسك": "Musk",
+"المسك الأبيض": "White Musk",
+"المسك الرمادي": "Grey Musk",
+"المسك الكاشميري": "Cashmere Musk",
+"المشمش": "Apricot",
+"المصدر": "Source",
+"المصدر: Fragrantica · بيانات النوتات والتقييم": "Source: Fragrantica · notes and ratings data",
+"المفضلة": "Favorites",
+"المفضلة والخلطات": "Favorites & Blends",
+"المقدمة": "Top",
+"المقدمة — أول 15–30 دقيقة": "Top — First 15–30 minutes",
+"المكسرات المحمصة": "Roasted Nuts",
+"المكوّن يدخل بطبقة": "The ingredient joins the",
+"الملاءمة": "Suitability",
+"الملح": "Salt",
+"المناسبة": "Occasion",
+"المنصة الشاملة": "The All-in-One Platform",
+"الموز": "Banana",
+"الموسم": "Season",
+"الميموزا": "Mimosa",
+"الناردين": "Valerian",
+"النتائج:": "Results:",
+"النخالة": "Bran",
+"النرجس": "Narcissus",
+"النرجس الفرنسي": "French Narcissus",
+"النسغ الأخضر": "Green Sap",
+"النعناع": "Mint",
+"النعناع الحار": "Peppermint",
+"النعناع المدبب": "Spearmint",
+"النكتارين": "Nectarine",
+"النهاية والثبات": "Drydown & Longevity",
+"النوتات البودرية": "Powdery Notes",
+"النوتات الترابيىة": "Earthy Notes",
+"النوتات الخضراء": "Green Notes",
+"النوتات الزهرية": "Floral Notes",
+"النوتات العشبية": "Herbal Notes",
+"النوتات المشتركة": "Shared Notes",
+"النوتات المعدنية": "Metallic Notes",
+"النوتات والتقييمات من Fragrantica · اختيارات من Parfumo وسيفورا السعودية · الصور من fimgs.net": "Notes and ratings from Fragrantica · picks from Parfumo and Sephora Saudi Arabia · photos from fimgs.net",
+"النوجا": "Nougat",
+"النيرولي": "Neroli",
+"الهرم العطري": "Scent Pyramid",
+"الهرم العطري التفاعلي": "Interactive Scent Pyramid",
+"الهرم العطري الناتج": "Resulting Scent Pyramid",
+"الهرم العطري جنبًا إلى جنب": "Scent Pyramids Side by Side",
+"الهيل": "Cardamom",
+"الهيل الأسود": "Black Cardamom",
+"الهيل من غواتيمالا": "Guatemalan Cardamom",
+"الهيلوتروب": "Heliotrope",
+"الوج": "Acorus",
+"الورد": "Rose",
+"الورد الأبيض": "White Rose",
+"الورد الأحمر التركي": "Turkish Red Rose",
+"الورد الاسود": "Black Rose",
+"الورد البري": "Wild Rose",
+"الورد البلغاري": "Bulgarian Rose",
+"الورد التركي": "Turkish Rose",
+"الورد الدمشقي": "Damask Rose",
+"الورد الصخري": "Rock Rose",
+"الورد الفرنسي": "French Rose",
+"الورد المغربي": "Moroccan Rose",
+"الوقت": "Time of Day",
+"الويسكي": "Whiskey",
+"الياسمين": "Jasmine",
+"الياسمين الإيطالي": "Italian Jasmine",
+"الياسمين الصيني": "Chinese Jasmine",
+"الياسمين المائي": "Water Jasmine",
+"الياسمين المزهر الليلي": "Night-Blooming Jasmine",
+"الياسمين المصري": "Egyptian Jasmine",
+"الياسمين المغربي": "Moroccan Jasmine",
+"الياسيمين الهندي": "Indian Jasmine",
+"الياقوتية": "Hyacinth",
+"الياقوتية الزرقاء": "Blue Hyacinth",
+"اليانسون": "Anise",
+"اليانسون النجمي": "Star Anise",
+"الينسون": "Anise",
+"اليوسفي الإيطالي": "Italian Mandarin",
+"انسخ الوصفة": "Copy the recipe",
+"باتشولي": "Patchouli",
+"بارفان دو مارلي": "Parfums de Marly",
+"باشون فلاور": "Passionflower",
+"باكو رابان": "Rabanne",
+"بالماروزا": "Palmarosa",
+"بالو سانتو": "Palo Santo",
+"باناكوتا": "Panna Cotta",
+"باي كيليان": "By Kilian",
+"بتلات الورد": "Rose Petals",
+"بحث العطور": "Search perfumes",
+"بحث في الكتالوج": "Search the catalog",
+"بحري": "Marine",
+"بخور": "Incense",
+"بذور الجزر": "Carrot Seeds",
+"بذور الكرفس": "Celery Seeds",
+"بذور الكركدية": "Hibiscus Seeds",
+"برادا": "Prada",
+"برالين": "Praline",
+"بربري": "Burberry",
+"برتقال صقلي": "Sicilian Orange",
+"برسيمون": "Persimmon",
+"برغموت": "Bergamot",
+"برغموت + طحلب بلوط + باتشولي: أناقة عتيقة.": "Bergamot + oakmoss + patchouli: old-world elegance.",
+"برغموت كالابريا": "Calabrian Bergamot",
+"برقوق ميرابيلا": "Mirabelle Plum",
+"برونول": "Prunol",
+"بسباسة": "Mace",
+"بسكويت مادلين": "Madeleine Biscuit",
+"بشر الليمون": "Lemon Zest",
+"بصمة أبو غيث": "Abu Ghayth's Signature",
+"بطاقة المؤسس — The ∞ Engineer": "Founder Card — The ∞ Engineer",
+"بطاقة المؤسس — The ∞ Engineer · مختبر العطور": "Founder Card — The ∞ Engineer · Perfume Lab",
+"بعد 1 إلى 3 ساعات": "After 1 to 3 hours",
+"بعد 4 إلى 8 ساعات وأكثر": "After 4 to 8 hours and beyond",
+"بعد إتمام المزج وتعبئة الزجاجة، يُنصح بحفظ العطر في": "Once blended and bottled, keep the perfume in",
+"بلا حرارة ولا شمس": "No heat, no sun",
+"بلسم التنوب": "Fir Balsam",
+"بلسم بيرو": "Peru Balsam",
+"بلسم تولو": "Tolu Balsam",
+"بلسم غرجان": "Gurjun Balsam",
+"بلسمي": "Balsamic",
+"بنزوين": "Benzoin",
+"بنفسج": "Violet",
+"بنكهه الجوز": "Nutty",
+"بودرة": "Powder",
+"بودري": "Powdery",
+"بودري ناعم": "powdery and soft",
+"بودرية ناعمة": "powdery and soft",
+"بوديسيا": "Boadicea the Victorious",
+"بولغاري": "Bvlgari",
+"بي دي كيه": "BDK Parfums",
+"بيتاليا": "Petalia",
+"بيتيتغرين": "Petitgrain",
+"بيريدو": "Byredo",
+"تأسست في": "Founded on",
+"تأكيد مسح كل الخلطات؟": "Confirm clearing all blends?",
+"تابلي دافئ": "Warm Spicy",
+"تابلي منعش": "Fresh Spicy",
+"تاجر البندقية": "Merchant of Venice",
+"تانجرين": "Tangerine",
+"تخطي المقدمة": "Skip intro",
+"تخطي ↤": "Skip ↤",
+"ترابي": "Earthy",
+"ترابي ورطب": "earthy and damp",
+"ترابية ورطبة": "earthy and damp",
+"ترتيب": "Sort",
+"تركيب من المكوّنات": "Build from Ingredients",
+"تركيبات أعمق وأكثر خشونة غالبًا: أخشاب، توابل، جلود وعود.": "Deeper, often rougher compositions: woods, spices, leathers and oud.",
+"تركيبة الخلطة": "Blend Formula",
+"تركيبة سهرة بامتياز: قاعدة عميقة وفوحان يصل قبل حضورك — لا تبالغ، رشّتان تكفيان.": "An evening blend par excellence: a deep base and sillage that arrives before you — don't overdo it, two sprays are enough.",
+"تركيبة محايدة تناسب الاثنين، شائعة في النيش والعطور العربية.": "A neutral composition that suits both, common in niche and Arabian perfumery.",
+"تشابه": "similarity",
+"تشيبر": "Chypre",
+"تشيبر - زهري": "Chypre - Floral",
+"تشيبر - فواكه": "Chypre - Fruity",
+"تصنيف": "Class",
+"تطوّر الرائحة": "Scent Evolution",
+"تعذّر الحفظ على هذا الجهاز": "Couldn't save on this device",
+"تعذّر النسخ على هذا الجهاز": "Couldn't copy on this device",
+"تعذّر بناء الخلطة": "Couldn't build the blend",
+"تعيش فيها متعة صناعة عطرك الخاص، وتجربة الخلط وتخيّل الرائحة؛ رحلةٌ تنقلك من مشتري وهاوٍ للعطور إلى محترف ومبتكر لذوقك وتوقيعك الخاص — ابتكر عطرك المميز.": "Here you live the pleasure of making your own perfume, of blending and imagining a scent: a journey that takes you from a buyer and hobbyist to a professional who creates their own taste and signature — craft your own perfume.",
+"تغيير": "Change",
+"تفاح الحلوى": "Candy Apple",
+"تفاح جراني سميث": "Granny Smith Apple",
+"تفاصيل العطر": "Perfume details",
+"تفاعل جارٍ · امتزاج الطبقات": "Reaction in progress · layers merging",
+"تقييم": "ratings",
+"تقييمات": "ratings",
+"تم النسخ": "Copied",
+"تمنح العطر عمقًا جديدًا": "gives the scent a new depth",
+"تنوب بلسمي": "Balsam Fir",
+"توابل": "Spices",
+"توابل ناعم": "Soft Spices",
+"توازن المكوّنات": "Ingredient Balance",
+"توازن بين الانتعاش والزهور، مناسب للجو المعتدل والنهار الطويل.": "A balance of freshness and flowers, suited to mild weather and long days.",
+"توافق": "match",
+"توافق الطبقات لا مجرد التشابه": "Layer compatibility, not mere similarity",
+"توت": "Berries",
+"توت العرعر": "Juniper Berry",
+"توت العليق": "Raspberry",
+"توت جوجى": "Goji Berry",
+"توت كلاودبري": "Cloudberry",
+"توزيع متساوٍ": "Even Split",
+"توقيع شخصي نادر للّحظات المميزة، أقرب للتركيبات النيش.": "A rare personal signature for special moments, closer to niche compositions.",
+"توم فورد": "Tom Ford",
+"تيزيانا تيرينزي": "Tiziana Terenzi",
+"تيمور": "Timur",
+"تين الجميز": "Sycamore Fig",
+"ثبات طويل، يبقى على الجلد والثياب": "Long longevity — it stays on skin and clothes",
+"ثبات متوسط إلى طويل": "Medium to long longevity",
+"ثبات متوسط، يحتاج تجديد": "Medium longevity — needs reapplying",
+"ثبات ونقاء أعلى": "Higher longevity and clarity",
+"ثقل القاعدة": "Base Weight",
+"ثقيل": "Heavy",
+"ثمار التين": "Fig Fruit",
+"ثمار الغابة": "Forest Fruits",
+"ثمار الورد": "Rose Hips",
+"ثنائية": "The pairing of",
+"جاف ورصين": "dry and composed",
+"جافّة ورصينة": "dry and composed",
+"جان بول غوتييه": "Jean Paul Gaultier",
+"جاهز — اضغط «قارن الآن»": "Ready — tap “Compare Now”",
+"جديد": "New",
+"جذور البنفسج": "Violet Root",
+"جذور السوسن": "Iris Root",
+"جريب فروت": "Grapefruit",
+"جرّب موسمًا واحدًا أو أزل أحد الفلاتر، أو ابحث باسم آخر.": "Try one season, remove a filter, or search another name.",
+"جزئ الكالون": "Calone",
+"جزئ هديون": "Hedione",
+"جزئ هيلفيتوليد": "Helvetolide",
+"جلد": "Leather",
+"جلد الغزال": "Suede",
+"جلد وشامواه: طابع حادّ فاخر.": "Leather and suede: a sharp, luxurious character.",
+"جلدي": "Leathery",
+"جلدي وحاد": "leathery and sharp",
+"جلدية وحادّة": "leathery and sharp",
+"جلود": "Leather",
+"جو مالون لندن": "Jo Malone London",
+"جورجي وود": "Georgy Wood",
+"جورجيو أرماني": "Giorgio Armani",
+"جورماند": "Gourmand",
+"جوز الهند": "Coconut",
+"جوزة الطيب": "Nutmeg",
+"جوزة الطيب الإندونيسيه": "Indonesian Nutmeg",
+"جولييت هاز أ غان": "Juliette Has A Gun",
+"جيفنشي": "Givenchy",
+"جيمي تشو": "Jimmy Choo",
+"حار": "Spicy",
+"حامض": "Sour",
+"حبة التونكا": "Tonka Bean",
+"حبوب التونكا": "Tonka Beans",
+"حبوب القهوة المحمصة": "Roasted Coffee Beans",
+"حتى 10 عطور": "Up to 10 perfumes",
+"حجر": "Stone",
+"حجر الصوان": "Flint",
+"حر الرياض": "Riyadh Heat",
+"حرّك نسب المكوّنات الأربعة في بطاقة Infinity DNA فتتحدث طبقات الهرم وتطوّر الرائحة والثبات لحظيًا، واضغط أي طبقة لتعرف نوتاتها ومن أي عطر جاءت. زر «أرسل الخلطة إلى البيكر» ينقلها إلى المختبر للتطوير والحفظ.": "Move the four ingredient ratios in the Infinity DNA card and the pyramid layers, the scent evolution and the longevity update live. Tap any layer to see its notes and which perfume they came from. “Send Blend to Beaker” moves it to the lab for development and saving.",
+"حسب طبيعته. النِسَب تُوزَّع تلقائيًا ويبقى المجموع 100%.": "layer by its nature. Ratios are distributed automatically and the total stays 100%.",
+"حضور راقٍ للأعراس والمناسبات: قاعدة راتنجية أو خشبية مع فوحان واضح.": "A refined presence for weddings and occasions: a resinous or woody base with clear projection.",
+"حضوري": "Bold Presence",
+"حفظ الخلطة": "Save blend",
+"حلو": "Sweet",
+"حلو وعصيري": "sweet and juicy",
+"حلوة وعصيرية": "sweet and juicy",
+"حلوى الجيلي بين": "Jelly Bean",
+"حلوى الكراميل المملح": "Salted Caramel",
+"حلوى هلامية": "Jelly Candy",
+"حلوي": "Sweets",
+"حلوي الحلقوم": "Turkish Delight",
+"حلوي الكراميل": "Caramel Candy",
+"حلوي الكريم بروليه": "Crème Brûlée",
+"حلوي الكولفي": "Kulfi",
+"حلوي اللوز": "Praline",
+"حلوي المارينغ": "Meringue",
+"حلويات": "Gourmand",
+"حلويات وفانيليا": "Gourmand & Vanilla",
+"حليب اللوز": "Almond Milk",
+"حمضي": "Citrus",
+"حمضيات": "Citrus",
+"حمضيات - أروماتك": "Citrus - Aromatic",
+"حمضيات - جورماند": "Citrus - Gourmand",
+"حميمة": "Intimate",
+"حميمي": "Intimate",
+"حمّل المزيد · باقي": "Load more · remaining",
+"حيواني": "Animalic",
+"حُذفت الخلطة": "Blend deleted",
+"خاص": "Signature",
+"خبز الجنزبيل": "Gingerbread",
+"خدلج": "Khadlaj",
+"خريف": "Fall",
+"خريفي": "Fall",
+"خشب الأرز": "Cedar",
+"خشب الأرز الأطلسي": "Atlas Cedar",
+"خشب الأرز الصيني": "Chinese Cedar",
+"خشب الأرز من الهيمالايا": "Himalayan Cedar",
+"خشب الأرز من كاليفورنيا": "California Cedar",
+"خشب التاناكا": "Tanaka Wood",
+"خشب الذئب": "Wolf Wood",
+"خشب الزان": "Beech Wood",
+"خشب الساج": "Teak Wood",
+"خشب الصندل": "Sandalwood",
+"خشب الصندل الأبيض": "White Sandalwood",
+"خشب الصندل الأسترالي": "Australian Sandalwood",
+"خشب الصندل ميسور": "Mysore Sandalwood",
+"خشب العنبر": "Amberwood",
+"خشب الغاياك": "Gaiac Wood",
+"خشب الفلفل": "Pepperwood",
+"خشب الورد": "Rosewood",
+"خشب الورد الباليساندر": "Palisander Rosewood",
+"خشب الورد البرازيلي": "Brazilian Rosewood",
+"خشبي": "Woody",
+"خشبي - أروماتك": "Woody - Aromatic",
+"خشبي - تشيبر": "Woody - Chypre",
+"خشبي - حار": "Woody - Spicy",
+"خشبي - زهري - مسك": "Woody - Floral - Musk",
+"خشبي - مائي": "Woody - Aquatic",
+"خشخاش الهيمالايا": "Himalayan Poppy",
+"خضراء ونظيفة": "green and clean",
+"خفة ووضوح يناسبان الصباح والدوام والحركة.": "Lightness and clarity for mornings, work and movement.",
+"خفيف": "Light",
+"خفيف جدًا على سهرة: الافتتاحية المنعشة تطير في أول ساعة، أضف قلبًا أو قاعدة دافئة.": "Too light for an evening out: the fresh opening flies off in the first hour; add a heart or a warm base.",
+"خلطاتي": "My Blends",
+"خلطة محفوظة على هذا الجهاز": "blends saved on this device",
+"خمان أسود": "Black Elder",
+"دافئ وحار": "warm and spicy",
+"دافئ وراتنجي": "warm and resinous",
+"دافئ وقريب من الجلد: مسك، فانيليا، عنبر ولمسات حلوة.": "Warm and close to the skin: musk, vanilla, amber and sweet touches.",
+"دافئة وحارة": "warm and spicy",
+"دافئة وراتنجية": "warm and resinous",
+"دخان": "Smoke",
+"دليل التصنيفات": "Classification Guide",
+"دمج": "Blend",
+"دمج العطور": "Blend Perfumes",
+"دمج العطور يحتاج عطرين على الأقل": "Blending perfumes needs at least two",
+"دولتشي أند غابانا": "Dolce&Gabbana",
+"دون رجّ": "without shaking",
+"ديبتيك": "Diptyque",
+"ديسمبر": "December",
+"ديور": "Dior",
+"رائحة التربة": "Earthy Scent",
+"رائحه التوابل": "Spice Scent",
+"رائحه الماء": "Watery Scent",
+"راتنج الإليمي": "Elemi Resin",
+"راتنجات وعنبر وعود: عمق دافئ وطابع شرقي.": "Resins, amber and oud: warm depth with an oriental character.",
+"راتينجات سيام": "Siam Resins",
+"ربيع": "Spring",
+"ربيعي": "Spring",
+"رجالي": "Men",
+"رجالية": "Men",
+"رجعت نسب Infinity DNA الأصلية": "Infinity DNA original ratios restored",
+"رحيق التين": "Fig Nectar",
+"رصاصي": "Rasasi",
+"رعي الحمام": "Verbena",
+"رمال": "Sand",
+"رواسب النبيذ": "Wine Lees",
+"روزيفوليا": "Roseifolia",
+"رومانسي": "Romantic",
+"رومانسي حلو": "Sweet Romance",
+"رومانسية": "Romantic",
+"ريتشوالز": "Rituals",
+"ريحان": "Basil",
+"ريزيدا": "Reseda",
+"زبدة الكاكاو": "Cocoa Butter",
+"زعفران": "Saffron",
+"زنابق الوادي": "Lily of the Valley",
+"زنبق الزنجبيل الأبيض": "White Ginger Lily",
+"زنبق الماء": "Water Lily",
+"زنجبيل": "Ginger",
+"زهر أشجار الحرير": "Silk Tree Blossom",
+"زهر الأناناس": "Pineapple Blossom",
+"زهر البابايا": "Papaya Blossom",
+"زهر البرتقال": "Orange Blossom",
+"زهر البرتقال الأفريقي": "African Orange Flower",
+"زهر البرتقال التونسي": "Tunisian Orange Blossom",
+"زهر البرسيم": "Clover Blossom",
+"زهر التبغ": "Tobacco Flower",
+"زهر التفاح": "Apple Blossom",
+"زهر الخوخ": "Peach Blossom",
+"زهر الداتوره": "Datura",
+"زهر الزيتون": "Olive Blossom",
+"زهر الشمعيه": "Waxflower",
+"زهر الصبار": "Cactus Flower",
+"زهر العسل - صريمة الجدي": "Honeysuckle",
+"زهر القرنفل": "Clove Flower",
+"زهر القطيفة": "Marigold",
+"زهر القطيفة الأفريقية": "African Marigold",
+"زهر الكرز": "Cherry Blossom",
+"زهر الكرز الياباني": "Japanese Cherry Blossom",
+"زهر الكمثري": "Pear Blossom",
+"زهر اللوز": "Almond Blossom",
+"زهر الليمون الحامض": "Lemon Blossom",
+"زهر المشمش": "Apricot Blossom",
+"زهر النكتارين": "Nectarine Blossom",
+"زهر اليوسفي": "Mandarin Blossom",
+"زهر بخور مريم": "Anemone",
+"زهر توت العليق": "Raspberry Blossom",
+"زهر تياري": "Tiare Flower",
+"زهر جوزة الطيب": "Nutmeg Blossom",
+"زهرة القطن": "Cotton Flower",
+"زهرة المنثور": "Stock Flower",
+"زهرة جوز الهند": "Coconut Flower",
+"زهرة لا تنساني": "Forget-Me-Not",
+"زهري": "Floral",
+"زهري - ألدهيد": "Floral - Aldehyde",
+"زهري - خشبي - مسك": "Floral - Woody - Musk",
+"زهري - عشبي": "Floral - Herbal",
+"زهري - فواكه": "Floral - Fruity",
+"زهري - فواكه - جورماند": "Floral - Fruity - Gourmand",
+"زهري - مائي": "Floral - Aquatic",
+"زهري أو فاكهي ناعم يناسب المواعيد واللحظات القريبة.": "A soft floral or fruity scent for dates and intimate moments.",
+"زهور": "Floral",
+"زهور الزنجبيل": "Ginger Flowers",
+"زهور الفانيليا": "Vanilla Flowers",
+"زهور صفراء": "Yellow Flowers",
+"زهور وفواكه ولمسات حلوة بودرية بتركيز أعلى.": "Flowers, fruits and powdery sweet touches in higher concentration.",
+"زيت الكاد": "Cade Oil",
+"زيت الورد": "Rose Oil",
+"زيت مونوي": "Monoi Oil",
+"زيرجوف": "Xerjoff",
+"زيوت زهر البرتقال": "Orange Blossom Oils",
+"سابوديلا": "Sapodilla",
+"سادلي": "Saddle Leather",
+"ساعة": "hours",
+"ساعة · الفوحان": "hours · Sillage",
+"سالفاتوري فيراغامو": "Ferragamo",
+"سبتمبر": "September",
+"ستار فروت": "Star Fruit",
+"ستيراكس": "Styrax",
+"ستيفان همبرت لوكاس": "Stephane Humbert Lucas 777",
+"سكر الفانيليا": "Vanilla Sugar",
+"سكر محروق": "Burnt Sugar",
+"سكلارين": "Sclarene",
+"سهرات": "Evenings",
+"سهرة فخمة": "Luxurious Evening",
+"سهرة ومناسبة": "Evening & Occasions",
+"سهل الاستخدام كل يوم، لا يزعج ولا يطغى في المكتب أو الجامعة.": "Easy for every day, never loud in the office or at university.",
+"سوسبيرو": "Sospiro",
+"سول دي جانيرو": "Sol de Janeiro",
+"سويس أرابيان": "Swiss Arabian",
+"سيتالوكس": "Cetalox",
+"سيرينوليد": "Serenolide",
+"سيفورا السعودية": "Sephora Saudi Arabia",
+"سيلكوليد": "Silkolide",
+"شامواه": "Suede",
+"شانيل": "Chanel",
+"شاهد أعمالنا المميزة:": "Explore Our Featured Works:",
+"شاى الياسمين": "Jasmine Tea",
+"شاى اوولونغ": "Oolong Tea",
+"شاي إيرل غراي": "Earl Grey Tea",
+"شاي الماتشا": "Matcha Tea",
+"شاي الماسالا": "Masala Chai",
+"شاي لابسانج سوتشونج": "Lapsang Souchong Tea",
+"شتاء": "Winter",
+"شتاء بارد": "Cold Winter",
+"شتوي": "Winter",
+"شتوية": "Winter",
+"شجر الإيليكس": "Ilex Tree",
+"شجرة الرم": "Ash Tree",
+"شدة العطر": "Fragrance Intensity",
+"شراب الأفسنتين": "Absinthe",
+"شراب الأماريتو": "Amaretto",
+"شراب الكرز الكحولي": "Cherry Liqueur",
+"شراب الكشمش الأسود": "Black Currant Liqueur",
+"شرقي": "Oriental",
+"شرقي - حار": "Oriental - Spicy",
+"شرقي - خشبي": "Oriental - Woody",
+"شرقي - زهري": "Oriental - Floral",
+"شرقي - فانيليا": "Oriental - Vanilla",
+"شرقي - فوچير": "Oriental - Fougère",
+"شعار Infinity Perfume Lab": "Infinity Perfume Lab logo",
+"شغّل الصوت": "Play sound",
+"شمام": "Melon",
+"شمع العسل": "Beeswax",
+"شوكولاتة": "Chocolate",
+"شيزو": "Shiso",
+"شيكولاتة الحليب": "Milk Chocolate",
+"صابوني": "Soapy",
+"صباحي منعش": "Fresh Morning",
+"صندل": "Sandalwood",
+"صنوبرية": "Coniferous",
+"صوت المقدمة": "Intro Sound",
+"صوت المقدمة مفعّل": "Intro sound on",
+"صوت المقدمة مكتوم": "Intro sound muted",
+"صيف": "Summer",
+"صيفي": "Summer",
+"صيفي بارد": "Cool Summer",
+"صيفية": "Summer",
+"طابع توابلي خشبي متوسط الثقل، يلائم الأمسيات الباردة قليلًا.": "A medium-weight spicy-woody character, good for slightly cool evenings.",
+"طحالب": "Moss",
+"طحالب البحر": "Seaweed",
+"طحلب البلوط": "Oakmoss",
+"طحلب، باتشولي، جذور: رطوبة أرضية.": "Moss, patchouli, roots: earthen dampness.",
+"طحلبي": "Mossy",
+"عائلات متقاربة": "Similar families",
+"عائلات متقاربة: ": "Similar families: ",
+"عائلة": "family",
+"عبدالصمد القرشي": "Abdul Samad Al Qurashi",
+"عربيات برستيج": "Arabiyat Prestige",
+"عساف": "Assaf",
+"عسل": "Honey",
+"عسل الأكاسيا": "Acacia Honey",
+"عشب الليمون": "Lemongrass",
+"عشب المتة": "Yerba Mate",
+"عشب الميرتل": "Myrtle",
+"عشبة رانجون": "Rangoon Herb",
+"عشبي": "Herbal",
+"عصير الصبار": "Aloe Juice",
+"عطر": "Perfume",
+"عطر Infinity DNA": "Infinity DNA Perfume",
+"عطر Infinity DNA — The ∞ Engineer": "Infinity DNA Perfume — The ∞ Engineer",
+"عطر للتميز والاناقة عطر حميمي للعلاقات رومنسي جذاب حضور قوي طاغي فخم بامتياز عطر من يسعى للكمال": "A fragrance of distinction and elegance; intimate, romantic and magnetic, with a powerful, luxurious presence — for those who seek perfection.",
+"عطر موثق بالهرم العطري وصورة الزجاجة، من بيانات Fragrantica.": "Fragrances documented with their scent pyramid and bottle photo, from Fragrantica data.",
+"عطرًا": "perfumes",
+"عطرًا موثقًا بالهرم العطري وصورة الزجاجة،": "documented fragrances with their scent pyramid and bottle photo,",
+"عطرًا موثقًا بالهرم العطري وصورة الزجاجة، ومكتبة مكوّنات عطرية للتركيب من الصفر، ودمج حتى 10 عطور في بيكر واحد. نسبك تُحسب هرمًا عطريًا ناتجًا ووصفًا حسيًا وتصنيفًا، وتُحفظ خلطاتك على جهازك فقط.": "documented fragrances with their scent pyramid and bottle photo, an aromatic ingredient library to build from scratch, and blending up to 10 perfumes in one beaker. Your ratios become a resulting scent pyramid, a sensory description and a classification, and your blends are saved on your device only.",
+"عطور الكتالوج": "Catalog Perfumes",
+"عطور جسورة فواحة لليل الطويل: عود، دخان، عنبر وجلود.": "Bold, projecting scents for long nights: oud, smoke, amber and leather.",
+"عطور دافئة ثقيلة تناسب البرد: عود، عنبر، توابل، جلود وأخشاب تبقى قريبة من الجلد.": "Warm, heavy scents for the cold: oud, amber, spices, leathers and woods that stay close to the skin.",
+"عطور منعشة خفيفة للحرارة: حمضيات، نوتات مائية وزهور بيضاء لا تخنق في الرطوبة.": "Light, fresh scents for heat: citrus, aquatic notes and white flowers that do not suffocate in humidity.",
+"عمل": "Office",
+"عميق ودخاني": "deep and smoky",
+"عميقة ودخانية": "deep and smoky",
+"عن المختبر": "About the Lab",
+"عنبر": "Amber",
+"عنبر الأشهب": "Grey Amber",
+"عنبر رمادي": "Ambergris",
+"عنبر وأمبروكسان: دفء وثبات طويل.": "Amber and ambroxan: warmth and long longevity.",
+"عنبر ومسك": "Amber & Musk",
+"عنبري": "Ambery",
+"عنبري مسكي": "Amber Musk",
+"عنصرًا": "ingredients",
+"عود": "Oud",
+"عود صيني": "Chinese Oud",
+"عود كمبودي": "Cambodian Oud",
+"عود كمبودي أو هندي: طبقة دخانية ثمينة.": "Cambodian or Hindi oud: a precious smoky layer.",
+"عود هندي": "Hindi Oud",
+"عودي دافئ": "Warm Oud",
+"عودي شرقي": "Oudy Oriental",
+"عين الجمل": "Nutmeg",
+"غزل البنات": "Cotton Candy",
+"غوتشي": "Gucci",
+"غورماند": "Gourmand",
+"غيّر العطر…": "Change the perfume…",
+"فاجئني بخلطة": "Surprise Me",
+"فاكهه التنين": "Dragon Fruit",
+"فاكهي": "Fruity",
+"فالنتينو": "Valentino",
+"فان كليف أند آربلز": "Van Cleef & Arpels",
+"فانيلا": "Vanilla",
+"فانيلا بوربون": "Bourbon Vanilla",
+"فانيليا بوربون": "Bourbon Vanilla",
+"فانيليا مدغشقر": "Madagascar Vanilla",
+"فانيليا، كراميل، قهوة: حلو وكريمي ومريح.": "Vanilla, caramel, coffee: sweet, creamy and comforting.",
+"فبراير": "February",
+"فتح": "Open",
+"فراغرانس وورلد": "Fragrance World",
+"فرنش أفينيو": "French Avenue",
+"فريديريك مال": "Frederic Malle Editions de Parfums",
+"فلفل أخضر": "Green Pepper",
+"فلفل تيمور": "Timur Pepper",
+"فلفل سيشوان": "Sichuan Pepper",
+"فلفل مدغشقر": "Madagascar Pepper",
+"فلفل وردي": "Pink Pepper",
+"فلفل، قرفة، هيل، زعفران: حرارة وتوابل.": "Pepper, cinnamon, cardamom, saffron: heat and spice.",
+"فن المزج … علم الإحساس": "The art of blending… the science of feeling",
+"فواكه": "Fruity",
+"فوجير": "Fougère",
+"فوحان قوي وواضح من مسافة": "Strong sillage, clear from a distance",
+"فوحان متوازن": "Balanced sillage",
+"فوحان هادئ قريب من الجلد": "Quiet sillage close to the skin",
+"فوق": "over",
+"في المكتب المكيّف الفوحان يزعج الجالسين قريبًا: رشّة واحدة على الصدر أو خلف الأذن، وابتعد عن الرشّ قبل الاجتماع.": "In an air-conditioned office this sillage disturbs those sitting nearby: one spray on the chest or behind the ear, and don't spray right before a meeting.",
+"في شتاء بارد القاعدة الخفيفة تتلاشى سريعًا؛ أضف خشب الصندل أو العنبر أو الفانيلا ليمسك العطر بالجلد.": "In a cold winter a light base fades quickly; add sandalwood, amber or vanilla to hold the scent to the skin.",
+"فيتماسكان بلا تصادم": "so they hold together without clashing",
+"فيتيفر": "Vetiver",
+"فيرزاتشي": "Versace",
+"فيكتور أند رولف": "Viktor&Rolf",
+"قارن الآن": "Compare Now",
+"قارن عطرين": "Compare Two Perfumes",
+"قاعدة": "Base",
+"قاعدة دافئة تناسب الشتاء: تفتح بهدوء ثم تنمو مع حرارة الجسم وتبقى على الملابس.": "A warm base suits winter: it opens quietly, grows with body heat and lingers on clothes.",
+"قاعدتك ثقيلة على حر 42°: العود والجلود والعنبر تخنق في الحرارة وتصير رائحة صمغية. خفّض القاعدة تحت 30% وزِد الحمضيات أو النوتات المائية.": "Your base is heavy for 42° heat: oud, leathers and amber suffocate in the heat and turn gummy. Bring the base under 30% and add citrus or aquatic notes.",
+"قاعدته أخف فلا تُثقل قاعدة عطرك": "its base is lighter, so it won't weigh down yours",
+"قرفة": "Cinnamon",
+"قرفة سيلان": "Ceylon Cinnamon",
+"قرنفل": "Clove",
+"قشور البرتقال": "Orange Peel",
+"قشور الفانيليا السوداء": "Black Vanilla Pods",
+"قشور الليمون": "Lemon Peel",
+"قصب السكر": "Sugarcane",
+"قطرات الندى": "Dewdrops",
+"قطران خشب البتولا": "Birch Tar",
+"قلب": "Heart",
+"قهوة": "Coffee",
+"قولدن سنت": "Golden Scent",
+"قوية": "Strong",
+"كاجال": "Kajal",
+"كارولينا هيريرا": "Carolina Herrera",
+"كاشاريل": "Cacharel",
+"كافيار الفانيليا": "Vanilla Caviar",
+"كاليبسون": "Calypsone",
+"كبيبة صينية": "Cubeb Pepper",
+"كتالوج العطور": "Perfume Catalog",
+"كتم صوت المقدمة": "Mute intro sound",
+"كحولي": "Alcoholic",
+"كراميل": "Caramel",
+"كرز أسود": "Black Cherry",
+"كرز محترق": "Burnt Cherry",
+"كرم العنب": "Grape Vine",
+"كريد": "Creed",
+"كريمة البندق والكاكاو": "Hazelnut Cocoa Cream",
+"كريمي وحلو": "creamy and sweet",
+"كريمية وحلوة": "creamy and sweet",
+"كشميران": "Cashmeran",
+"كل تصنيف يصف جهة من شخصية العطر: متى يُلبس، وأي عائلة شمية ينتمي لها. الفلاتر في الكتالوج تستخدم هذه التصنيفات نفسها.": "Each classification describes one side of a perfume's character: when to wear it, and which olfactory family it belongs to. The catalog filters use these same classifications.",
+"كل عطر يدخل بكل نوتاته، والنسب تُحسب على أثلاث الهرم.": "each perfume joins with all its notes, and ratios are counted across the three pyramid layers.",
+"كل مكوّن يوزّع نسبته بالتساوي على نوتات طبقته: وزن النوتة = نسبة المكوّن ÷ عدد نوتاته في تلك الطبقة. ثم يُضرب وزن نوتة القاعدة في معامل التوازن (يزيد حتى 1.58 عند «ثقيل» وينقص إلى 0.42 عند «خفيف» على الافتتاحية)، فتنزاح طبقات الهرم فعليًا. وبعد تجميع النوتات المتكررة وترتيبها، يُشتق التصنيف من أغلب العائلات وزنًا، ويُضرب الثبات والفوحان في معامل شدة العطر (0.74 إلى 1.36). النتيجة تقدير حسابي من أهرامات Fragrantica وسرعة تطاير الجزيئات، وقد تختلف قليلًا في التجربة الفعلية حسب التركيز وتفاعل الزيوت على الجلد.": "Each ingredient spreads its share equally over the notes of its layer: note weight = ingredient share ÷ its number of notes in that layer. The base-note weight is then multiplied by the balance factor (rising to 1.58 at “Heavy” and dropping to 0.42 at “Light” on the top notes), so the pyramid layers really shift. After repeated notes are merged and ranked, the classification comes from the heaviest families, and longevity and sillage are multiplied by the intensity factor (0.74 to 1.36). The result is a calculated estimate from Fragrantica pyramids and the evaporation speed of molecules, and may differ slightly in real wear depending on concentration and how the oils react on skin.",
+"كلوي": "Chloé",
+"كلير وود": "Clearwood",
+"كمثري ناشي": "Nashi Pear",
+"كمكاوت": "Kumquat",
+"كمون": "Cumin",
+"كوتش": "Coach",
+"كيالي": "Kayali",
+"كيفية الحساب": "How It's Calculated",
+"كينزو": "Kenzo",
+"لا خلطات محفوظة بعد.": "No saved blends yet.",
+"لا شيء": "None",
+"لا عطر يطابق هذا التجميع": "No perfume matches this selection",
+"لا عطور في المفضلة بعد.": "No favorite perfumes yet.",
+"لا مكوّنات بعد.": "No ingredients yet.",
+"لا نوتات في هذه الطبقة حاليًا": "No notes in this layer yet",
+"لا نوتات مشتركة": "No shared notes",
+"لافندر": "Lavender",
+"لافندر + طحلب + كومارين: قالب الحلاقة الكلاسيكي.": "Lavender + moss + coumarin: the classic barbershop template.",
+"لافندر وأعشاب: نظافة وحضور كلاسيكي.": "Lavender and herbs: cleanliness with a classic presence.",
+"لاكتونات": "Lactones",
+"لاكتوني": "Lactonic",
+"لانكوم": "Lancôme",
+"لبان": "Frankincense",
+"لبان، بنزوين، مُرّ: راتنج دافئ وهادئ.": "Frankincense, benzoin, myrrh: a warm, quiet resin.",
+"لبن جوز الهند": "Coconut Milk",
+"لذيذ": "Delicious",
+"لطافة": "Lattafa Perfumes",
+"للجنسين": "Unisex",
+"للسهرة الثبات قصير: ارفع القاعدة (عود، عنبر، فانيلا) أو زِد شدة العطر حتى يصمد آخر الليل.": "Too short-lived for an evening out: raise the base (oud, amber, vanilla) or increase the intensity so it lasts until late.",
+"لم يكتمل": "incomplete",
+"لمدة": "for",
+"لو لابو": "Le Labo",
+"لويس فيتون": "Louis Vuitton",
+"لويوي": "Loewe",
+"ليتزيا كوبيبا": "Litsea Cubeba",
+"ليكويدامبار": "Liquidambar",
+"ليكيور البرقوق": "Plum Liqueur",
+"ليل": "Night",
+"ليلي": "Night",
+"ليم أخضر": "Lime",
+"ليمون": "Lemon",
+"ليمون صقلي": "Sicilian Lemon",
+"ليمون، برغموت، جريب فروت: انطلاقة مشرقة تطير سريعًا.": "Lemon, bergamot, grapefruit: a bright opening that flies away fast.",
+"م": "M",
+"مؤشرات الأداء": "Performance Indices",
+"ما ينفرد به كل عطر": "What Each Perfume Owns Alone",
+"ماء البحر": "Sea Water",
+"ماء الورد": "Rose Water",
+"ماء جوز الهند": "Coconut Water",
+"مائي": "Aquatic",
+"مائية": "Aquatic",
+"مارس": "March",
+"مارشميلو": "Marshmallow",
+"مارك أنطوان باروا": "Marc-Antoine Barrois",
+"مارك جاكوبس": "Marc Jacobs",
+"ماغنوليا": "Magnolia",
+"مالح": "Salty",
+"مالح ومنعش": "salty and fresh",
+"مالحة ومنعشة": "salty and fresh",
+"ماهونيال": "Mahonial",
+"مايو": "May",
+"متنوع": "Varied",
+"متنوّع": "Balanced",
+"متوازن": "Balanced",
+"متوازن لسهرة: حضور واضح دون ثقل، ويستمر عبر الساعات الأولى.": "Balanced for an evening: a clear presence without heaviness, lasting through the first hours.",
+"متوازنة": "balanced",
+"متى يُلبس؟": "When to Wear It",
+"مثال: عنبر المدينة": "e.g. City Amber",
+"محاكي الجو والمناسبة": "Weather & Occasion Simulator",
+"محسوبة من النوتات والعائلات": "calculated from the notes and families",
+"محسوبة من النوتات والعائلات.": "calculated from the notes and families.",
+"محفوظاتي": "My Saved",
+"مختبر العطور": "Perfume Lab",
+"مختبر العطور · AROMA LAB": "Perfume Lab · AROMA LAB",
+"مختبر عطور تفاعلي: كتالوج": "An interactive perfume lab: a catalog of",
+"مخزن مظلم": "Dark storage",
+"مدخن": "Smoky",
+"مدخن وهادئ": "smoky and calm",
+"مدخنة وهادئة": "smoky and calm",
+"مريمية": "Sage",
+"مرّ": "Bitter",
+"مسائي": "Evening",
+"مستخلص الأرز الأبيض": "White Rice Extract",
+"مستخلص الخزامي": "Lavender Extract",
+"مسح البيكر": "Clear Beaker",
+"مسح الفلاتر": "Clear filters",
+"مسح كل الخلطات": "Clear all blends",
+"مسك": "Musk",
+"مسك أبيض": "White Musk",
+"مسك الروم": "Tuberose",
+"مسك الروم الهندي": "Indian Tuberose",
+"مسك نظيف أو حيواني يثبت قريبًا من الجلد.": "Clean or animalic musk that stays close to the skin.",
+"مسكي": "Musky",
+"مشترك": "Shared",
+"مشترك: ": "Shared: ",
+"مشروب الجين": "Gin",
+"مصادر البيانات: Fragrantica (الهرم العطري والتقييمات) · Parfumo (اختيارات النيش) · سيفورا السعودية (عطور الديزاينر الرائجة). التصنيفات والوصف تقديرية تُحسب من النوتات والنسب.": "Data sources: Fragrantica (scent pyramids and ratings) · Parfumo (niche picks) · Sephora Saudi Arabia (popular designer scents). Classifications and descriptions are estimates calculated from the notes and ratios.",
+"معاملا الضبط": "Tuning Parameters",
+"معدني": "Metallic",
+"مفعّل": "On",
+"مقارنة العطور": "Perfume Comparison",
+"مقارنة عطرين": "Compare Two Perfumes",
+"مقبول في الحر، لكن يزول أسرع — جدّد رشّة بعد 4 ساعات.": "Acceptable in the heat, but it fades faster — refresh after 4 hours.",
+"مقطع الافتتاح: «إنفينيتي بيرفيوم... عطرٌ بتوقيعٍ لا ينتهي» بصوت منصور وموسيقى هادئة — 5 ثوانٍ عند فتح المختبر.": "Opening clip: “Infinity Perfume… A Signature Without End”, voiced by Mansour with quiet music — about 5 seconds when the lab opens.",
+"مكان مظلم ومغلق بعيدًا عن أشعة الشمس والحرارة": "a dark, sealed place away from sunlight and heat",
+"مكتب مكيّف": "Air-Conditioned Office",
+"مكتبة المكوّنات": "Ingredient Library",
+"مكتبي نظيف": "Clean Office",
+"مكتوم": "Muted",
+"مكوّن عطري": "Aromatic ingredient",
+"مكوّنًا": "ingredients",
+"ملاحظات بحرية": "Marine Notes",
+"ملاحظات مائية": "Aquatic Notes",
+"ملبس": "Sugar-Coated",
+"ملح البحر": "Sea Salt",
+"من أشجار التين": "Fig Trees",
+"من أمبروفيكس": "Ambrofix",
+"من الأخشاب": "Woods",
+"من الباتشولي": "Patchouli",
+"من البنزوين - الجاوي": "Siam Benzoin",
+"من الساعة 3 إلى آخر الثبات": "From hour 3 to the end of longevity",
+"من العائلة نفسها": "from the same family",
+"من العنبر": "Amber",
+"من العود": "Oud",
+"من العود الكمبودى": "Cambodian Oud",
+"من الفانيليا": "Vanilla",
+"من الكاكاو": "Cacao",
+"من المسك": "Musk",
+"من المسك الأبيض": "White Musk",
+"من جلد الغزال": "Suede",
+"من حبوب التونكا": "Tonka Bean",
+"من خشب الأرز": "Cedar",
+"من خشب الصندل": "Sandalwood",
+"من خشب العنبر": "Amberwood",
+"من شمع العسل": "Beeswax",
+"من عشبة رانجون": "Rangoon Herb",
+"من فانيليا بوربون": "Bourbon Vanilla",
+"من مكتبتي": "From My Shelf",
+"من نجيل الهند": "Vetiver",
+"من وزن الخلطة": "of the blend weight",
+"مناسب للحر: افتتاحية منعشة وقاعدة خفيفة، والثبات يقلّ قليلًا لكن الحضور يبقى نظيفًا.": "Right for the heat: a fresh opening and a light base; longevity drops a little but the presence stays clean.",
+"مناسب للشتاء، والدفء يمنح النوتات الراتنجية حضورًا أوضح.": "Right for winter; the warmth gives the resinous notes a clearer presence.",
+"مناسب للمكتب، والفوحان متزن داخل المكيّف.": "Suited to the office; sillage is even indoors.",
+"مناسبات": "Occasions",
+"منعش": "Fresh",
+"منعش حمضي": "Fresh Citrus",
+"منعش ومشرق": "fresh and bright",
+"منعشة ومشرقة": "fresh and bright",
+"موغلر": "Mugler",
+"موكا": "Mocha",
+"مونبلان": "Montblanc",
+"مونتال": "Montale",
+"ميزون فرانسيس كوركجيان": "Maison Francis Kurkdjian",
+"ميزون مارتين مارجيلا": "Maison Martin Margiela",
+"ميمو باريس": "Memo Paris",
+"مُرّ": "Myrrh",
+"مُسح البيكر والنتيجة، ابدأ خلطة جديدة": "Beaker and result cleared — start a new blend",
+"مُسحت كل الخلطات المحفوظة": "All saved blends cleared",
+"ناعم": "Soft",
+"ناعم ومخملي": "soft and velvety",
+"ناعمة ومخملية": "soft and velvety",
+"نبات القسط": "Costus",
+"نتيجة التركيب": "Blend Result",
+"نجيل الهند": "Vetiver",
+"نجيل الهند من بوربون": "Bourbon Vetiver",
+"نجيل الهند من تاهيتي": "Tahitian Vetiver",
+"نسائي": "Women",
+"نسائية": "Women",
+"نسب": "Ratios",
+"نسب الأصل": "Original Ratios",
+"نسبك تُحسب هرمًا عطريًا ناتجًا ووصفًا حسيًا وتصنيفًا، وتُحفظ خلطاتك على جهازك فقط.": "Your ratios become a resulting scent pyramid, a sensory description and a classification, and your blends are saved on your device only.",
+"نسخ الوصفة": "Copy Recipe",
+"نسخ وصفة الخلطة": "Copy the blend recipe",
+"نسيم البحر": "Sea Breeze",
+"نظيف ومتزن للمكتب: الفوحان هادئ والرائحة لا تطغى على أحد.": "Clean and balanced for the office: quiet sillage, and the scent overpowers no one.",
+"نظيف وهادئ وفوحانه متزن، يناسب بيئة العمل الرسمية.": "Clean, calm and evenly projecting, suited to a formal workplace.",
+"نعنع": "Mint",
+"نفحات بحرية": "Marine Accord",
+"نفحة بحرية": "Marine Accord",
+"نفس الهرم · نفس الملاحظات · جنبًا إلى جنب": "Same pyramid · same checkpoints · side by side",
+"نهار": "Day",
+"نهاري": "Day",
+"نهاري ومسائي": "Day & Evening",
+"نوتات أوزونية": "Ozonic Notes",
+"نوتات الفواكه": "Fruity Notes",
+"نوتات الفواكه والتوابل": "Fruity & Spicy Notes",
+"نوتات المطر": "Rain Notes",
+"نوتات بحرية ومالحة: انتعاش صيفي.": "Marine and salty notes: summer freshness.",
+"نوتات بلسمية": "Balsamic Notes",
+"نوتات شمسية": "Solar Notes",
+"نوتات عطرية": "Aromatic Notes",
+"نوتات معدنية": "Metallic Notes",
+"نوتة حيوانية": "Animalic Note",
+"نوتة مشتركة": "shared notes",
+"نوفمبر": "November",
+"نيشان": "Nishane",
+"نيمفيال™": "Nymphaeal™",
+"نُقلت خلطة Infinity DNA إلى البيكر": "Infinity DNA blend moved to the beaker",
+"هادئة": "Soft",
+"هذا العطر موجود في البيكر": "This perfume is already in the beaker",
+"هذا المكوّن موجود": "This ingredient is already added",
+"هذا المكوّن موجود في البيكر": "This ingredient is already in the beaker",
+"هنا تلتقي حلاوة القرفة مع زهر الياسمين، والقلب هو اللحظة التي يظهر فيها «حضور» Infinity DNA كاملًا.": "Here the sweetness of cinnamon meets jasmine blossom; the heart is the moment Infinity DNA's presence shows in full.",
+"هوغو بوس": "Hugo Boss",
+"هيرميس": "Hermès",
+"هيل": "Cardamom",
+"و السوسن": "and Iris",
+"وديان": "WIDIAN",
+"ورد": "Rose",
+"ورد الشاي": "Tea Rose",
+"ورد النيل": "Water Hyacinth",
+"ورد دمشقي": "Damask Rose",
+"ورد طائفي": "Taif Rose",
+"ورد غراس": "Grasse Rose",
+"ورد ماي": "Rose de Mai",
+"ورد، ياسمين، زهر البرتقال: قلب ناعم أو صاخب حسب النوتة.": "Rose, jasmine, orange blossom: a soft or loud heart depending on the note.",
+"ورق التبغ": "Tobacco Leaf",
+"ورق الغار": "Bay Leaf",
+"ورق اللورا": "Laurel Leaf",
+"ورود دي ماي": "Rose de Mai",
+"وش أرش فوق عطري": "What to spray over mine",
+"وش أرش فوق عطري؟": "What to Spray Over Mine?",
+"ومكتبة مكوّنات عطرية للتركيب من الصفر، ودمج حتى 10 عطور في بيكر واحد.": "an aromatic ingredient library to build from scratch, and blending up to 10 perfumes in one beaker.",
+"ويسكي البوربون": "Bourbon Whiskey",
+"وُزّعت النسب بالتساوي": "Ratios split evenly",
+"ياسمين": "Jasmine",
+"ياسمين سامباك": "Sambac Jasmine",
+"يتشاركان": "They share",
+"يفتح بطبقة": "opens with a",
+"يناير": "January",
+"يوزو": "Yuzu",
+"يوسفي": "Mandarin",
+"يوليو": "July",
+"يومان إلى 3 أيام بلا رجّ": "Two to three days, unshaken",
+"يومي": "Daily",
+"يومين إلى 3 أيام": "two to three days",
+"يونيو": "June",
+"— م. أيمن مجلد": "— Eng. Ayman Mujallid",
+"— منصةٌ صمّمها وبناها": "— a platform designed and built by",
+"⚖️ قارن عطرين": "⚖️ Compare Two Perfumes",
+"⚖️ نسبة التشابه": "⚖️ Similarity",
+"✕ إغلاق": "✕ Close",
+"✨ المكوّن المكمّل": "✨ Complementary Ingredient",
+"✨ وش أرش فوق عطري؟": "✨ What to Spray Over Mine?",
+"🎲 فاجئني بخلطة": "🎲 Surprise Me",
+"🔍 اعرض عطور تشبهه": "🔍 Show Similar Perfumes"
+};
+
+var AR_RE = /[\u0600-\u06FF]/;
+var lang = 'ar';
+var misses = [];
+var ORIG = new WeakMap();
+var AORIG = new WeakMap();
+var ATTRS = ['placeholder','title','aria-label','aria-valuetext','alt'];
+var EN_DESC = 'An interactive perfume lab: a documented fragrance catalog, building from ingredients, blending up to 10 perfumes, and a chemical-grade beaker that computes the resulting scent pyramid.';
+var AR_DESC = 'مختبر عطور تفاعلي: كتالوج عطور موثق، تركيب من المكونات، دمج حتى 10 عطور، وبيكر كيميائي يحسب الهرم العطري الناتج.';
+
+function hasAr(s){ return AR_RE.test(s); }
+function dictHas(k){ return Object.prototype.hasOwnProperty.call(DICT,k); }
+
+/* ---------- قواعد الصيغ المركّبة (أرقام وأسماء داخل الجملة) ---------- */
+function w(x){ return tr(String(x)); }
+var RULES = [
+  [/^([\d,]+) عطرًا متاحًا$/, function(m){ return m[1]+' perfumes available'; }],
+  [/^([\d,]+) عطرًا موثقًا بالهرم العطري وصورة الزجاجة — Fragrantica وParfumo وسيفورا السعودية\.$/,
+    function(m){ return m[1]+' documented fragrances with a scent pyramid and bottle photo — Fragrantica, Parfumo and Sephora Saudi Arabia.'; }],
+  [/^([\d,]+) عطرًا · ([\d,]+) مكوّنًا$/, function(m){ return m[1]+' perfumes · '+m[2]+' ingredients'; }],
+  [/^([\d,]+) عطرًا$/, function(m){ return m[1]+' perfumes'; }],
+  [/^([\d,]+) مكوّنًا$/, function(m){ return m[1]+' ingredients'; }],
+  [/^([\d,]+) خلطة محفوظة على هذا الجهاز$/, function(m){ return m[1]+' blends saved on this device'; }],
+  [/^(\d+) نوتة$/, function(m){ return m[1]==='1' ? '1 note' : m[1]+' notes'; }],
+  [/^(\d+) نوتة مشتركة$/, function(m){ return m[1]==='1' ? '1 shared note' : m[1]+' shared notes'; }],
+  [/^([\d,]+) عنصر$/, function(m){ return m[1]+' ingredients'; }],
+  [/^([\d,]+) تقييم$/, function(m){ return m[1]+' ratings'; }],
+  [/^\+(\d+) مكوّن$/, function(m){ return '+'+m[1]+' ingredients'; }],
+  [/^الترتيب: (.+)$/, function(m){ return 'Sort: '+w(m[1]); }],
+  [/^الطبقات: افتتاحية (\d+)% · قلب (\d+)% · قاعدة (\d+)%$/, function(m){ return 'Layers: Top '+m[1]+'% · Heart '+m[2]+'% · Base '+m[3]+'%'; }],
+  [/^نتيجة التركيب · ([\d,]+) عنصر$/, function(m){ return 'Blend Result · '+m[1]+' ingredients'; }],
+  [/^أُضيف (.+) إلى البيكر$/, function(m){ return 'Added '+m[1]+' to the beaker'; }],
+  [/^أُضيف (.+)$/, function(m){ return 'Added '+m[1]; }],
+  [/^حُفظت الخلطة: (.+)$/, function(m){ return 'Blend saved: '+m[1]; }],
+  [/^فُتحت: (.+)$/, function(m){ return 'Opened: '+m[1]; }],
+  [/^خلطة (.+) جاهزة — عدّل النسب كما تحب$/, function(m){ return w(m[1])+' blend is ready — adjust the ratios as you like'; }],
+  [/^\+ال(.+) من عائلة (.+)$/, function(m){ return '+'+w('ال'+m[1])+' from the '+w(m[2])+' family'; }],
+  [/^يكمل (.+)$/, function(m){ return 'Completes '+w(m[1]); }],
+  [/^يناغم (.+)$/, function(m){ return 'Harmonises with '+w(m[1]); }],
+  [/^يوازن (.+)$/, function(m){ return 'Balances '+w(m[1]); }],
+  [/^(ثقيل|خفيف) (\d+)%$/, function(m){ return w(m[1])+' '+m[2]+'%'; }],
+  [/^أقرب 5 عطور لـ (.+)$/, function(m){ return '5 closest perfumes to '+m[1]; }],
+  [/^بيكر الخلط — مستوى السائل (\d+)%$/, function(m){ return 'Mixing beaker — liquid level '+m[1]+'%'; }],
+  [/^(.+) · قاعدة (\d+)% من نوتاته · ★ ([\d.]+)$/, function(m){ return w(m[1])+' · base '+m[2]+'% of its notes · ★ '+m[3]; }],
+  [/^· (.+)$/, function(m){ return '· '+w(m[1]); }],
+  [/^حمّل المزيد · باقي ([\d,]+)$/, function(m){ return 'Load more · '+m[1]+' left'; }],
+  [/^([^·]{1,40}) · ([^·]{1,60})$/, function(m){
+    var a = m[1].trim(), b = m[2].trim();
+    var ta = tr(a);
+    if(ta.toLowerCase() === b.toLowerCase()) return b;
+    if(ta !== a) return ta + ' · ' + tr(b);
+    return null;
+  }],
+  [/^([^\u0600-\u06FF]{1,8})\s([\u0600-\u06FF].*)$/, function(m){
+    var r = tr(m[2]);
+    return r === m[2] ? null : m[1] + ' ' + r;
+  }],
+  [/^من (.+)$/, function(m){ return 'from '+w(m[1]); }],
+  [/^أضف (.+) مع (.+) إلى البيكر$/, function(m){ return 'Add '+m[1]+' with '+m[2]+' to the beaker'; }],
+  [/^أضف (.+) إلى البيكر$/, function(m){ return 'Add '+m[1]+' to the beaker'; }],
+  [/^أضف (.+) إلى المفضلة$/, function(m){ return 'Add '+m[1]+' to favorites'; }],
+  [/^أضف (.+) إلى المقارنة$/, function(m){ return 'Add '+m[1]+' to compare'; }],
+  [/^أضف (.+) للمقارنة$/, function(m){ return 'Add '+m[1]+' to compare'; }],
+  [/^إزالة (.+) من المفضلة$/, function(m){ return 'Remove '+m[1]+' from favorites'; }],
+  [/^إزالة (.+)$/, function(m){ return 'Remove '+m[1]; }],
+  [/^إنقاص نسبة (.+)$/, function(m){ return 'Decrease '+m[1]+"'s share"; }],
+  [/^زيادة نسبة (.+)$/, function(m){ return 'Increase '+m[1]+"'s share"; }],
+  [/^إنقاص (.+)$/, function(m){ return 'Decrease '+m[1]; }],
+  [/^زيادة (.+)$/, function(m){ return 'Increase '+m[1]; }],
+  [/^نسبة (.+)$/, function(m){ return m[1]+' share'; }],
+  [/^نسخ وصفة (.+)$/, function(m){ return 'Copy the recipe of '+m[1]; }],
+  [/^اختر (العطر الأول|العطر الثاني)$/, function(m){ return 'Choose '+(m[1]==='العطر الأول'?'the first perfume':'the second perfume'); }],
+  [/^تغيير العطر (الأول|الثاني)$/, function(m){ return 'Change the '+(m[1]==='الأول'?'first':'second')+' perfume'; }],
+  [/^اختر (العطر الأول|العطر الثاني) لتبدأ المقارنة$/, function(m){ return 'Choose '+(m[1]==='العطر الأول'?'the first perfume':'the second perfume')+' to start comparing'; }]
+];
+
+function lookup(core){
+  if(dictHas(core)) return DICT[core];
+  for(var i=0;i<RULES.length;i++){
+    var m = core.match(RULES[i][0]);
+    if(m){
+      var r = RULES[i][1](m);
+      if(r !== null && r !== undefined) return r;
+    }
+  }
+  return null;
+}
+function tr(raw){
+  if(typeof raw !== 'string' || !hasAr(raw)) return raw;
+  var lead = (raw.match(/^\s*/)||[''])[0];
+  var tail = (raw.match(/\s*$/)||[''])[0];
+  var core = raw.slice(lead.length, raw.length - tail.length);
+  if(!core) return raw;
+  var out = lookup(core);
+  if(out === null){
+    var flat = core.replace(/\s+/g,' ').trim();
+    if(flat !== core) out = lookup(flat);
+  }
+  if(out === null){
+    if(misses.length < 500 && misses.indexOf(core) < 0) misses.push(core);
+    return raw;
+  }
+  return lead + out + tail;
+}
+
+/* ---------- ترجمة العقد النصية والخصائص ---------- */
+function tx(node){
+  var p = node.parentNode;
+  if(!p) return;
+  var tag = p.nodeName;
+  if(tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return;
+  if(p.closest && p.closest('[data-notr]')) return;
+  var v = node.nodeValue;
+  if(!v) return;
+  if(!ORIG.has(node)) ORIG.set(node, v);
+  var core0 = v.trim();
+  if(core0 === 'عطر' && p.closest && p.closest('.resultCount')){
+    node.nodeValue = v.replace('عطر','perfumes');
+    return;
+  }
+  var o = tr(v);
+  if(o !== v) node.nodeValue = o;
+}
+function rtx(node){
+  if(!ORIG.has(node)) return;
+  var v = ORIG.get(node);
+  if(node.nodeValue !== v) node.nodeValue = v;
+}
+function at(el){
+  if(!el || !el.getAttribute) return;
+  if(el.closest && el.closest('[data-notr]')) return;
+  for(var i=0;i<ATTRS.length;i++){
+    var a = ATTRS[i], v = el.getAttribute(a);
+    if(!v || !hasAr(v)) continue;
+    var o = tr(v);
+    if(o !== v){
+      var st = AORIG.get(el);
+      if(!st){ st = {}; AORIG.set(el, st); }
+      if(!(a in st)) st[a] = v;
+      el.setAttribute(a, o);
+    }
+  }
+}
+function ra(el){
+  if(!el || !AORIG || !AORIG.has(el)) return;
+  var st = AORIG.get(el);
+  for(var a in st){ if(Object.prototype.hasOwnProperty.call(st,a)) el.setAttribute(a, st[a]); }
+}
+function walk(root, restore){
+  if(!root) return;
+  var t = root.nodeType;
+  if(t === 3){ if(restore) rtx(root); else tx(root); return; }
+  if(t !== 1 && t !== 9 && t !== 11) return;
+  if(t === 1){ if(restore) ra(root); else at(root); }
+  var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null, false);
+  var n = tw.nextNode();
+  while(n){
+    if(n.nodeType === 3){ if(restore) rtx(n); else tx(n); }
+    else { if(restore) ra(n); else at(n); }
+    n = tw.nextNode();
+  }
+}
+
+/* ---------- مراقبة الإضافات والتبدّلات بعد الترجمة ---------- */
+var pending = [], raf = 0;
+function schedule(node){
+  if(!node) return;
+  if(pending.indexOf(node) < 0) pending.push(node);
+  if(raf) return;
+  raf = requestAnimationFrame(flush);
+}
+function flush(){
+  raf = 0;
+  var arr = pending.slice(0);
+  pending.length = 0;
+  for(var i=0;i<arr.length;i++){
+    try{ if(lang === 'en') walk(arr[i], false); }catch(e){}
+  }
+}
+var obs = null;
+function observe(){
+  if(!window.MutationObserver || obs) return;
+  obs = new MutationObserver(function(list){
+    if(lang !== 'en') return;
+    for(var i=0;i<list.length;i++){
+      var m = list[i];
+      if(m.type === 'childList'){
+        for(var j=0;j<m.addedNodes.length;j++) schedule(m.addedNodes[j]);
+        if(m.target && m.target.nodeType === 1) schedule(m.target);
+      } else if(m.type === 'characterData'){ schedule(m.target); }
+      else if(m.type === 'attributes'){ schedule(m.target); }
+    }
+  });
+  obs.observe(document.documentElement, {
+    childList:true, subtree:true, characterData:true,
+    attributes:true, attributeFilter:ATTRS
+  });
+}
+
+/* ---------- الزر والحالة ---------- */
+function btn(){ return document.getElementById('btnLang'); }
+function paintBtn(){
+  var b = btn();
+  if(!b) return;
+  b.setAttribute('data-lang', lang);
+  b.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+  var ar = lang === 'en';
+  b.setAttribute('title', ar ? 'Switch to Arabic' : (lang === 'en' ? 'Switch to Arabic' : 'التبديل إلى الإنجليزية'));
+  b.setAttribute('aria-label', ar ? 'Switch to Arabic' : (lang === 'en' ? 'Switch to Arabic' : 'التبديل إلى الإنجليزية'));
+  var e = b.querySelector('.lE'), a = b.querySelector('.lA');
+  if(e) e.style.opacity = ar ? '1' : '.55';
+  if(a) a.style.opacity = ar ? '.55' : '1';
+}
+
+function applyLang(next, silent){
+  var en = next === 'en';
+  lang = en ? 'en' : 'ar';
+  try{ localStorage.setItem(LS, lang); }catch(e){}
+  var de = document.documentElement;
+  de.lang = en ? 'en' : 'ar';
+  de.dir = en ? 'ltr' : 'rtl';
+  de.setAttribute('data-lang', lang);
+  document.title = en ? 'The ∞ Engineer — Perfume Lab' : 'The ∞ Engineer — مختبر العطور';
+  var meta = document.querySelector('meta[name="description"]');
+  if(meta) meta.setAttribute('content', en ? EN_DESC : AR_DESC);
+  paintBtn();
+  if(document.body){
+    if(en) walk(document.body, false);
+    else walk(document.body, true);
+  }
+  if(!silent){
+    try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+  }
+}
+
+/* ---------- واجهة برمجية مختصرة ---------- */
+window.I18N = {
+  get lang(){ return lang; },
+  en: function(){ return lang === 'en'; },
+  t: tr,
+  dict: DICT,
+  misses: misses,
+  apply: applyLang,
+  refresh: function(){ if(lang === 'en') walk(document.body, false); }
+};
+
+/* ---------- الجمل التي تُبنى بالعربية داخل الأكواد ---------- */
+function noteEN(n){
+  if(!n) return '';
+  var s = String(n);
+  if(dictHas(s)) return DICT[s];
+  var t = tr(s);
+  return t;
+}
+function famEN(x){ return w(x); }
+
+var _describe = window.describePerfume;
+window.describePerfume = function(p){
+  if(lang !== 'en' || typeof _describe !== 'function') return _describe ? _describe(p) : '';
+  try{
+    var top = layerNotes(p,0), heart = layerNotes(p,1), base = layerNotes(p,2);
+    var fam = (FAM && FAM[p.nt[0] ? p.nt[0][2] : 14]) || 'Varied';
+    var j = function(arr){ return arr.slice(0,3).map(noteEN).join(', '); };
+    var t = j(top) || 'soft accents';
+    var h = j(heart) || 'a warm heart';
+    var b = j(base) || 'a resinous base';
+    var se = [['winter','w'],['spring','sp'],['summer','su'],['autumn','f']]
+      .map(function(x){ return [x[0], (p.se && p.se[x[1]]) || 0]; })
+      .sort(function(x,y){ return y[1]-x[1]; });
+    var famENd = (typeof FAMLABEL !== 'undefined' && FAMLABEL[fam]) ? tr(FAMLABEL[fam]) : 'balanced';
+    return 'It opens with ' + t + ', moves into a heart of ' + h + ', and settles on a base of ' + b +
+      '. Its overall character is ' + famENd + ', best suited to ' + se[0][0] +
+      (se[1][1] > 22 ? ' and ' + se[1][0] : '') +
+      ', ' + ((p.se && p.se.ni > p.se.d) ? 'and it shows more in the evening.' : 'and it suits the daytime.');
+  }catch(e){ return _describe(p); }
+};
+
+var _scent = window.scentDesc;
+window.scentDesc = function(bl){
+  if(lang !== 'en' || typeof _scent !== 'function') return _scent ? _scent(bl) : '';
+  try{
+    var L = bl.agg;
+    var pick = function(i){ return L[i].slice(0,3).map(function(x){ return noteEN(x.n); }); };
+    var t = pick(0), h = pick(1), b = pick(2);
+    var fTop = L[0][0] ? L[0][0].f : 14, fHeart = L[1][0] ? L[1][0].f : fTop, fBase = L[2][0] ? L[2][0].f : fHeart;
+    var s1 = t.length ? 'It opens with ' + t.join(', ') + ', in a ' + tr(ADJF[fTop] || ADJF[14]) + ' register.' : 'It opens gently on a ' + tr(ADJF[fHeart] || ADJF[14]) + ' note.';
+    var s2 = h.length ? 'It then passes into a heart of ' + h.join(', ') + ', ' + tr(ADJM[fHeart] || ADJM[14]) + '.' : '';
+    var s3 = b.length ? 'It settles on ' + b.join(', ') + ', and the base gives it a ' + tr(ADJF[fBase] || ADJF[14]) + ' character that lengthens its life on the skin.' : '';
+    var cls = (typeof classify === 'function') ? classify(bl) : [];
+    var s4 = 'The final character is ' + (cls[0] ? w(cls[0]) : 'balanced') + (cls[1] ? ' ' + w(cls[1]) : '') + ', coherent inside the beaker without any ingredient overpowering another.';
+    return [s1,s2,s3,s4].filter(Boolean).join(' ');
+  }catch(e){ return _scent(bl); }
+};
+
+var _evo = window.evoRows;
+window.evoRows = function(bl){
+  if(lang !== 'en' || typeof _evo !== 'function') return _evo ? _evo(bl) : [];
+  try{
+    var L = bl.agg, W = bl.layerW;
+    var names = function(i){ return L[i].slice(0,4).map(function(x){ return noteEN(x.n); }).join(', '); };
+    var open = names(0) ? 'The scent launches with ' + names(0) + ' clearly and quickly, the stage closest to the bottle the moment you spray.' : 'A soft start with no strong citrus lift.';
+    var heart = names(1) ? 'As the opening settles the heart appears: ' + names(1) + ', and the scent turns warmer and closer to the skin.' : 'No clear heart, so the scent moves straight to its base.';
+    var base = names(2) ? 'It finally settles on ' + names(2) + ', the layer that clings to skin and clothes and lasts longest.' : 'A light base, so the perfume fades sooner.';
+    return [
+      ['Opening', 'First 15 to 30 minutes', open, W[0], ''],
+      ['Heart', 'After 1 to 3 hours', heart, W[1], 'h'],
+      ['Drydown & Longevity', 'After 4 to 8 hours and beyond', base, W[2], 'b']
+    ];
+  }catch(e){ return _evo(bl); }
+};
+
+var _recipe = window.recipeText;
+window.recipeText = function(bl){
+  if(lang !== 'en' || typeof _recipe !== 'function') return _recipe ? _recipe(bl) : '';
+  try{
+    var W = bl.layerW.map(Math.round);
+    var line = function(i){ return bl.agg[i].slice(0,7).map(function(x){ return noteEN(x.n) + ' ' + Math.round(x.p) + '%'; }).join(' · ') || '—'; };
+    var cls = classify(bl).slice(0,3).map(w).join(' · ');
+    return [
+      'Perfume Lab · The ∞ Engineer',
+      '',
+      'Ingredients:',
+    ].concat(bl.items.map(function(it){ return '• ' + noteEN(it.name) + ' — ' + it.pct + '%'; })).concat([
+      '',
+      'Top (' + W[0] + '%): ' + line(0),
+      'Heart (' + W[1] + '%): ' + line(1),
+      'Base (' + W[2] + '%): ' + line(2),
+      '',
+      'Estimated longevity: ' + longevity(bl) + ' hours · Sillage: ' + sillage(bl) + '%',
+      'Intensity: ' + S.intensity + '% · Balance: ' + (S.balance > 0 ? '+' : '') + (S.balance || 0),
+      cls ? 'Classification: ' + cls : ''
+    ]).join('\n');
+  }catch(e){ return _recipe(bl); }
+};
+
+var _savedRecipe = window.savedRecipeText;
+window.savedRecipeText = function(b){
+  if(lang !== 'en' || typeof _savedRecipe !== 'function') return _savedRecipe ? _savedRecipe(b) : '';
+  try{
+    return [
+      'Perfume Lab · The ∞ Engineer',
+      '',
+      'Blend: ' + b.name,
+      ''
+    ].concat(b.items.map(function(it){ return '• ' + noteEN(it.name) + ' — ' + it.pct + '%'; })).concat([
+      '',
+      (b.cls && b.cls.length) ? 'Classification: ' + b.cls.map(w).join(' · ') : '',
+      'Saved on: ' + new Date(b.date).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })
+    ]).join('\n');
+  }catch(e){ return _savedRecipe(b); }
+};
+
+var _fmtDate = window.fmtDate;
+window.fmtDate = function(iso){
+  if(lang !== 'en' || typeof _fmtDate !== 'function') return _fmtDate ? _fmtDate(iso) : '';
+  try{
+    var d = new Date(iso);
+    return d.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  }catch(e){ return _fmtDate(iso); }
+};
+
+var _tune = window.tuneLabel;
+window.tuneLabel = function(){
+  if(lang !== 'en' || typeof _tune !== 'function') return _tune ? _tune() : '';
+  var b2 = Math.round((window.__AROMA__ && window.__AROMA__.S ? window.__AROMA__.S.balance : 0) || 0);
+  if(Math.abs(b2) < 8) return 'Balanced';
+  return (b2 > 0 ? 'Heavy' : 'Light') + ' ' + Math.abs(b2) + '%';
+};
+
+/* ---------- التشغيل ---------- */
+function start(){
+  observe();
+  var b = btn();
+  if(b){
+    b.addEventListener('click', function(){
+      applyLang(lang === 'en' ? 'ar' : 'en');
+    });
+  }
+  var saved = 'ar';
+  try{ saved = localStorage.getItem(LS) === 'en' ? 'en' : 'ar'; }catch(e){}
+  if(saved === 'en') applyLang('en', true);
+  else paintBtn();
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();
+})();
+
 </script>
 </body>
 </html>
