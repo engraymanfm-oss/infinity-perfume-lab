@@ -8746,6 +8746,14 @@ function hubOpen(section){
   if(section) HUB_NAV = section;
   hubEl().classList.add('on');
   hubRender();
+  var body = document.getElementById('aiHubBody');
+  if(body){
+    body.scrollTop = 0;
+    var sec = document.getElementById('hub-' + HUB_NAV);
+    if(sec && HUB_NAV !== 'api'){
+      try{ sec.scrollIntoView({ block:'start' }); }catch(e){}
+    }
+  }
   setTimeout(function(){
     var nav = document.getElementById('hubNav');
     if(!nav) return;
@@ -8804,6 +8812,8 @@ function hubStatus(id, txt, cls){
 function hubRender(){
   var body = document.getElementById('aiHubBody');
   if(!body) return;
+  var boxEl = document.querySelector('#aiHub .aiHubBox');
+  if(boxEl) boxEl.setAttribute('aria-label', L('إعدادات المساعد','Assistant settings'));
   var nav = document.getElementById('hubNav');
   var c = aiCfg();
   var P = PROVIDERS[0];
