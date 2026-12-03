@@ -7439,6 +7439,14 @@ function index(){
     if(!k) continue;
     if(!IX.notes.has(k)) IX.notes.set(k, { key:k, label:mats()[i].n, ps:[], mat:mats()[i] });
   }
+  /* أسماء النوتات بالإنجليزية → نفس المدخل (vanilla, oud, rose…) */
+  var aliases = [];
+  IX.notes.forEach(function(v,k){
+    var en = '';
+    try{ en = (window.I18N && window.I18N.t) ? window.I18N.t(v.label) : ''; }catch(e){ en = ''; }
+    if(en && en !== v.label){ var ek = N(en); if(ek && ek !== k) aliases.push([ek, v]); }
+  });
+  aliases.forEach(function(a){ if(!IX.notes.has(a[0])) IX.notes.set(a[0], a[1]); });
   return IX;
 }
 function brandAdd(k, en, ar, p){
@@ -7927,18 +7935,26 @@ function randomMsg(){
 function localAnswer(q){
   var nq = N(q);
   if(/كم عطر|كم عدد|عدد العطور|how many perfumes|how many/.test(nq) && /عطر|perfume/.test(nq)) return countMsg();
+  var ntsEarly = notesIn(q);
+  if(ntsEarly.length && ntsEarly[0].ps.length && /فيها|فيه|يحتوي|تحتوي|contains|have|has|with|بنوتة|نوتة|نوتات|based on|قائم على/.test(nq)){
+    return listMsg(topList(ntsEarly[0].ps,6), 'عطور تحتوي ' + (isEN() ? T(ntsEarly[0].label) : ntsEarly[0].label), 'Perfumes with ' + T(ntsEarly[0].label), 'مرتبة بالتقييم من بيانات المختبر.', 'Ranked by rating from the lab data.');
+  }
   var ps = namesIn(q);
   var wantsCompare = /قارن|مقارنة|الفرق بين|ضد|vs|compare/.test(nq);
   if(ps.length >= 2 && wantsCompare) return compareMsg(ps[0], ps[1]);
   if(ps.length && /بديل|يشبه|شبيه|ديوب|dupe|alternative|similar/.test(nq)) return dupesMsg(ps[0]);
   if(ps.length && /ارش فوق|أرش فوق|فوقه|فوقها|طبقات|طبقة|لايرنق|layering|layer|دمج مع|اخلط|أخلط/.test(nq)) return layerMsg(ps[0]);
   if(ps.length && /مصمم|صمم|perfumer|nose|من صمم|who made/.test(nq)) return null; /* → إنترنت */
-  if(ps.length && /سعر|بكم|كم سعر|وين اشتري|من وين|شراء|متجر|price|buy|store|shop/.test(nq)) return null; /* → إنترنت + متاجر */
+  if(ps.length && /سعر|بكم|كم سعر|وين اشتري|من وين|شراء|متجر|price|buy|store|shop|cost|retail|how much|where to buy|where can i buy/.test(nq)) return null; /* → إنترنت + متاجر */
   if(ps.length && /ثبات|يثبت|يدوم|فوحان|يفوح|تركيز|longevity|sillage|concentration/.test(nq)) return null; /* → إنترنت */
   if(ps.length === 1) return perfumeMsg(ps[0]);
   if(ps.length > 1) return listMsg(topList(ps,6), 'العطور التي ذكرتها', 'The perfumes you mentioned', 'اضغط أي عطر لفتح بطاقته كاملة.', 'Tap any perfume to open its full card.');
   var brs = brandsIn(q);
   if(brs.length) return listMsg(topList(brs[0].ps,6), 'أبرز عطور ' + (isEN() ? brs[0].en : brs[0].ar), 'Top ' + brs[0].en + ' perfumes', 'من بيانات المختبر، مرتبة بالتقييم.', 'From the lab data, ranked by rating.');
+  var nts0 = notesIn(q);
+  if(nts0.length && nts0[0].ps.length && !/افضل|أفضل|اقوى|أقوى|احسن|أحسن|best|top|recommend|اقترح|يناسب|مناسب/.test(nq)){
+    return listMsg(topList(nts0[0].ps,6), 'عطور تحتوي ' + (isEN() ? T(nts0[0].label) : nts0[0].label), 'Perfumes with ' + T(nts0[0].label), 'مرتبة بالتقييم من بيانات المختبر.', 'Ranked by rating from the lab data.');
+  }
   var rec = recommend(q);
   if(rec) return rec;
   var nts = notesIn(q);
@@ -8367,7 +8383,7 @@ function webThenDone(q, pend, aiWhy){
   if(VM.on) vmPaint(L('أبحث في الإنترنت…','Searching the internet…'), 'on');
   var mode = /مصمم|صمم|perfumer|nose/.test(N(q)) ? 'perfumer' : '';
   var ps = namesIn(q);
-  var stores = (/سعر|بكم|شراء|متجر|وين اشتري|price|buy|store|shop/.test(N(q)) && ps[0]) ? storeLinks(ps[0]) : null;
+  var stores = (/سعر|بكم|شراء|متجر|وين اشتري|price|buy|store|shop|cost|retail|how much/.test(N(q)) && ps[0]) ? storeLinks(ps[0]) : null;
   return webLookup(q, mode).then(function(w){
     var idx = CHAT.indexOf(pend);
     var m;
