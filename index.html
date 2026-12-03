@@ -2623,7 +2623,7 @@ function dnaRenderFormula(){
 }
 function dnaRenderTags(){
   const box = $("#dnaTags"); if(!box) return;
-  box.innerHTML = DNA.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+  box.innerHTML = DNA.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("");
 }
 function dnaSync(skip){
   const total = DNA_STATE.pct.reduce((a,b)=>a+b,0);
@@ -2992,7 +2992,7 @@ function cardEl(p){
         <div class="cardBrand">${esc(p.bAr)}</div>
         <h3 class="cardName">${esc(p.n)}</h3>
         <div class="cardMeta"><span class="stars">★ ${p.r.toFixed(2)}</span><span>${p.y?p.y:"—"}</span><span>·</span><span>${esc(p.f||"عطر")}</span></div>
-        <div class="cardTags">${p.tg.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+        <div class="cardTags">${p.tg.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
       </div>`;
   return el;
 }
@@ -8719,7 +8719,7 @@ function ask(q, pair){
   if(scope === 'off'){ var rm = done({ kind:'refuse' }, L('بدون بحث — خارج نطاق العطور','no search — outside perfume scope')); return Promise.resolve(plainOf(rm)); }
   if(aiReady()){
     return aiCall(q).then(function(r){
-      var am = done({ kind:'text', ar:r.text, en:r.text }, aiLabel() + ' · ' + L('رد حي','live'));
+      var am = done({ kind:'text', ar:esc0(r.text), en:esc0(r.text) }, aiLabel() + ' · ' + L('رد حي','live'));
       return plainOf(am);
     }).catch(function(e){
       var why = aiErr(e);
