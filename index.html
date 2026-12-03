@@ -14,6 +14,7 @@ try{if(localStorage.getItem('aroma_lang')==='en'){document.documentElement.lang=
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700;800&family=Tajawal:wght@300;400;500;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -2088,7 +2089,7 @@ body.trayOpen #aromaOrb{bottom:96px}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <button class="brand" id="brandBtn" type="button" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="pfAbout" title="بطاقة المؤسس — The ∞ Engineer" aria-label="بطاقة المؤسس — The ∞ Engineer · مختبر العطور">
-      <img class="brandBadge" alt="" src="icons/mark-96.png" width="46" height="46">
+      <img class="brandBadge" alt="" src="icons/mark-96.png" width="46" height="46" decoding="async">
       <span class="brandTxt">
         <b>The ∞ Engineer</b>
         <span>مختبر العطور · AROMA LAB</span>
@@ -2165,7 +2166,7 @@ body.trayOpen #aromaOrb{bottom:96px}
       <div class="dnaGrid">
         <section class="panel dnaCard dnaCardA">
           <div class="dnaPic">
-            <img src="img/dna.jpg" alt="عطر Infinity DNA — The ∞ Engineer" loading="eager">
+            <img src="img/dna.jpg" alt="عطر Infinity DNA — The ∞ Engineer" loading="eager" decoding="async">
             <span class="dnaBadge">بصمة أبو غيث</span>
           </div>
           <div class="dnaInfo">
@@ -5172,7 +5173,7 @@ function cmpPickList(side, q){
   if(!list.length){ box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false;
   box.innerHTML = list.map(p=>`<button type="button" data-cmpick="${p.id}" data-side="${side}">
-    <img src="${imgOf(p.id)}" alt="">
+    <img src="${imgOf(p.id)}" alt="" decoding="async">
     <span style="min-width:0"><b style="font-weight:500">${esc(p.n)}</b><br><span style="font-size:9px;color:rgba(222,214,194,.5)">${esc(p.bAr||p.b)}</span></span>
   </button>`).join("");
 }
@@ -5336,7 +5337,7 @@ function layerPickList(q){
     .sort((x,y)=>(y.r||0)-(x.r||0)).slice(0,6);
   box.hidden = false;
   box.innerHTML = list.map(p=>`<button type="button" data-layerbase="${p.id}">
-    <img src="${imgOf(p.id)}" alt="">
+    <img src="${imgOf(p.id)}" alt="" decoding="async">
     <span style="min-width:0"><b style="font-weight:500">${esc(p.n)}</b><br><span style="font-size:9px;color:rgba(222,214,194,.5)">${esc(p.bAr||p.b)} · ★ ${p.r.toFixed(2)}</span></span>
   </button>`).join("");
 }
