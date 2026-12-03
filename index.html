@@ -1745,6 +1745,73 @@ body.trayOpen #aromaOrb{bottom:96px}
   .palActs{gap:4px}
   .palGear,.micBtn{width:28px;height:28px}
 }
+
+/* ==================================================================
+   v2.2 · مركز إعدادات المساعد — لوحة واحدة (API · محادثة مباشرة · صوت · ترجمة)
+   ================================================================== */
+#btnAiHub{display:grid}
+#btnAiHub svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#aiHub{position:fixed;inset:0;z-index:640;display:none}
+#aiHub.on{display:block}
+.aiHubBack{position:absolute;inset:0;background:rgba(3,6,12,.9)}
+.aiHubBox{position:relative;max-width:760px;margin:3.5vh auto 0;max-height:93vh;display:flex;flex-direction:column;
+  background:linear-gradient(178deg,#07203f 0%,#051529 45%,#050506 100%);border:1px solid rgba(240,225,196,.32);
+  border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.75);animation:hubUp .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes hubUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.aiHubHead{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid rgba(240,225,196,.12);
+  background:linear-gradient(180deg,rgba(11,60,122,.4),rgba(5,21,41,.12))}
+.aiHubHead .aiHubIco{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 26%,#123a6b,#050506 90%);border:1px solid rgba(240,225,196,.45)}
+.aiHubHead .aiHubIco svg{width:30px;height:30px}
+.aiHubHead b{display:block;color:var(--gold);font-size:14.5px;font-weight:600;line-height:1.2}
+.aiHubHead small{display:block;color:var(--muted);font-size:10px;line-height:1.35;margin-top:2px}
+.aiHubX{margin-inline-start:auto;width:30px;height:30px;border-radius:50%;border:1px solid rgba(240,225,196,.22);
+  background:rgba(5,5,6,.45);color:var(--gold);font-size:13px;cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+.aiHubX:hover{border-color:var(--gold)}
+#hubLang{width:auto;min-width:44px;padding:0 8px;height:30px;border-radius:99px;border:1px solid rgba(240,225,196,.22);
+  background:rgba(5,5,6,.45);color:var(--gold);font-size:11px;cursor:pointer;white-space:nowrap;font-family:'Cairo','Tajawal',sans-serif;flex:0 0 auto}
+#hubLang:hover{border-color:var(--gold)}
+.aiHubNav{display:flex;gap:6px;overflow-x:auto;padding:9px 13px 0;scrollbar-width:none;flex:0 0 auto}
+.aiHubNav::-webkit-scrollbar{display:none}
+.aiHubNav button{flex:0 0 auto;background:rgba(8,59,113,.45);border:1px solid rgba(127,178,229,.3);color:var(--sky);
+  border-radius:99px;padding:5px 11px;font-size:10.5px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.aiHubNav button:hover,.aiHubNav button.on{border-color:var(--gold);color:var(--gold)}
+.aiHubBody{overflow:auto;padding:10px 13px 16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.aiSec{border:1px solid rgba(240,225,196,.14);border-radius:14px;background:rgba(8,59,113,.2);padding:11px 12px;scroll-margin-top:8px}
+.aiSec h4{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:12.5px;margin:0 0 3px;font-weight:600}
+.aiSec h4 .n{width:20px;height:20px;border-radius:50%;background:rgba(240,225,196,.12);border:1px solid rgba(240,225,196,.3);
+  display:grid;place-items:center;font-size:10px;color:var(--gold);flex:0 0 auto}
+.aiSec h4 .tag{margin-inline-start:auto;font-size:8.5px;letter-spacing:.08em;color:var(--muted);font-weight:400}
+.aiSec p{font-size:10.5px;color:var(--muted);line-height:1.75;margin:0 0 8px}
+.aiSec label{display:block;color:var(--sky);font-size:10.5px;margin:8px 0 4px}
+.aiSec input[type=text],.aiSec input[type=password],.aiSec select{width:100%;background:rgba(5,5,6,.55);
+  border:1px solid rgba(240,225,196,.18);border-radius:10px;padding:8px 10px;color:#fff;font-family:inherit;font-size:12px;outline:0}
+.aiSec input:focus,.aiSec select:focus{border-color:rgba(240,225,196,.55)}
+.aiGrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:560px){.aiGrid2{grid-template-columns:1fr}}
+.aiRow{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.aiRow button,.aiRow a{flex:1 1 130px;text-align:center;border-radius:10px;padding:8px 10px;font-family:inherit;font-size:11px;cursor:pointer;text-decoration:none;border:1px solid transparent}
+.aiRow .pri{background:linear-gradient(180deg,#F6EBD3,#DBCDAF);border-color:var(--gold);color:#00224B;font-weight:700}
+.aiRow .gh,.aiRow .ghost{background:rgba(5,5,6,.4);border-color:rgba(127,178,229,.36);color:var(--gold)}
+.aiRow .dg{background:transparent;border-color:rgba(222,214,194,.28);color:var(--sand)}
+.aiRow button:disabled{opacity:.45;cursor:not-allowed}
+.aiStat{display:block;font-size:10px;color:var(--muted);margin-top:8px;line-height:1.7}
+.aiStat.ok{color:#9be0b0}
+.aiStat.bad{color:#e8a3a3}
+.aiChk{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--sand);margin-top:8px;line-height:1.6}
+.aiChk input{width:16px;height:16px;accent-color:#DBCDAF;flex:0 0 auto}
+.aiRangeRow{display:flex;align-items:center;gap:9px;margin-top:6px}
+.aiRangeRow input[type=range]{flex:1 1 auto;accent-color:#DBCDAF}
+.aiRangeRow b{color:var(--gold);font-size:11px;min-width:34px;text-align:end;direction:ltr}
+.aiHint{font-size:9.5px;color:var(--muted);line-height:1.7;margin-top:5px}
+.aiPill{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;border:1px solid rgba(240,225,196,.2);
+  border-radius:99px;padding:2px 8px;color:var(--sand);margin-inline-start:6px}
+.aiPill.on{color:#9be0b0;border-color:rgba(155,224,176,.45)}
+@media (max-width:640px){
+  .aiHubBox{margin:2vh 6px 0;max-height:95vh;border-radius:16px}
+  .aiHubHead b{font-size:13.5px}
+  .aiSec{padding:10px}
+}
 </style>
 </head>
 <body>
@@ -7360,6 +7427,7 @@ else start();
 
 </script>
 <script id="assistantJs">
+
 /* ==================================================================
    v2.1 · مساعد إنفنيتي (Infinity Assistant) — مختبر العطور
    نفس فكرة منصة إنفنيتي: محادثة + بحث + محادثة صوتية مباشرة + ذكاء حي
@@ -8177,7 +8245,6 @@ function palBuild(){
       + '<div class="palBody" id="palOut"></div>'
       + '<div class="palFoot" id="palFoot"><div class="palCompose"><input id="palIn" type="search" placeholder="' + esc0(L('اسألني: أفضل عطر عودي · بديل Sauvage · قارن Khamrah و Layton…','Ask me: best oud · a dupe for Sauvage · compare Khamrah and Layton…')) + '" autocomplete="off" spellcheck="false" aria-label="' + esc0(L('سؤالك للمساعد','Your question to the assistant')) + '"><button class="palSend" id="palSend" type="button" title="' + esc0(L('أرسل','Send')) + '" aria-label="' + esc0(L('أرسل','Send')) + '">➤</button></div>'
       + '<div class="palFootBar"><span><kbd>Enter</kbd> <span id="palEnter">' + L('إرسال','send') + '</span></span><span class="palHint" id="palHint">' + hintText() + '</span></div></div>'
-      + '<div class="aiSet" id="aiSet"></div>'
     + '</div>';
   document.body.appendChild(w);
 
@@ -8203,10 +8270,10 @@ function palBuild(){
   el('palTabs').addEventListener('click', function(e){
     var b = e.target.closest('button'); if(b) setMode(b.getAttribute('data-m'));
   });
-  el('palGear').addEventListener('click', aiSetToggle);
+  el('palGear').addEventListener('click', function(){ try{ hubOpen('api'); }catch(e){} });
   el('palLang').addEventListener('click', function(){
     try{ window.I18N.apply(isEN() ? 'ar' : 'en'); }catch(e){}
-    setTimeout(function(){ try{ refreshTexts(); }catch(e){} }, 70);
+    setTimeout(function(){ try{ refreshTexts(); maybeAutoTrans(); }catch(e){} }, 70);
   });
   el('palClose').addEventListener('click', palClose);
   el('palTalk').addEventListener('click', vmToggle);
@@ -8240,7 +8307,6 @@ function palBuild(){
   });
   micBoot();
   chatWelcome();
-  aiSetBuild();
 }
 function findById(id){
   for(var i=0;i<data().length;i++){ if(String(data()[i].id) === String(id)) return data()[i]; }
@@ -8268,7 +8334,6 @@ function palClose(){
   try{ if(VM.on) vmOff(); }catch(e){}
   try{ ttsStop(); }catch(e){}
   var w = el('palWrap'); if(w){ w.classList.remove('on','setOpen'); }
-  var box = el('aiSet'); if(box) box.classList.remove('on');
   var i = el('palIn'); if(i) i.value = '';
 }
 function setMode(m){
@@ -8318,6 +8383,16 @@ function paintSel(){
 function refreshTexts(){
   var orb = el('aromaOrb');
   if(orb){ orb.setAttribute('title', L('مساعد إنفنيتي — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)')); orb.setAttribute('aria-label', L('مساعد إنفنيتي','Infinity Assistant')); }
+  var hubBtn0 = document.getElementById('btnAiHub');
+  if(hubBtn0){ hubBtn0.setAttribute('title', L('إعدادات المساعد — API والصوت والترجمة','Assistant settings — API, voice, translation')); hubBtn0.setAttribute('aria-label', L('إعدادات المساعد','Assistant settings')); }
+  var hubBox0 = el('aiHub');
+  if(hubBox0 && hubBox0.classList.contains('on')){
+    var ht0 = el('hubTitle'); if(ht0) ht0.textContent = L('إعدادات المساعد','Assistant settings');
+    var hs0 = el('hubSub'); if(hs0) hs0.textContent = L('كل إعدادات مساعد إنفنيتي في مكان واحد','Every Infinity Assistant setting in one place');
+    var hl0 = el('hubLang'); if(hl0){ hl0.textContent = isEN() ? 'E/ع' : 'ع/E'; hl0.setAttribute('title', L('التبديل إلى الإنجليزية','Switch to Arabic')); }
+    var hx0 = el('aiHubX'); if(hx0) hx0.setAttribute('aria-label', L('إغلاق','Close'));
+    try{ hubRender(); }catch(e){}
+  }
   if(!BUILT) return;
   var t = el('palTitle'); if(t) t.textContent = L('مساعد إنفنيتي','Infinity Assistant');
   var s = el('palSub'); if(s) s.textContent = subText();
@@ -8330,7 +8405,7 @@ function refreshTexts(){
     if(!VM.on) vmPaint(L('جاهز — اضغط واتكلم','Ready — tap and speak'));
   }
   var close = el('palClose'); if(close){ close.setAttribute('title', L('إغلاق','Close')); close.setAttribute('aria-label', L('إغلاق','Close')); }
-  var gear = el('palGear'); if(gear){ gear.setAttribute('title', L('إعدادات الذكاء الحي','Live AI settings')); gear.setAttribute('aria-label', L('إعدادات الذكاء الحي','Live AI settings')); }
+  var gear = el('palGear'); if(gear){ gear.setAttribute('title', L('إعدادات المساعد — API والصوت والترجمة','Assistant settings — API, voice, translation')); gear.setAttribute('aria-label', L('إعدادات المساعد','Assistant settings')); }
   var mic = el('palMic'); if(mic){ mic.setAttribute('title', L('تكلّم — سؤال واحد','Speak — one question')); mic.setAttribute('aria-label', L('إدخال صوتي','Voice input')); }
   var send = el('palSend'); if(send){ send.setAttribute('title', L('أرسل','Send')); send.setAttribute('aria-label', L('أرسل','Send')); }
   var en2 = el('palEnter'); if(en2) en2.textContent = L('إرسال','send');
@@ -8341,8 +8416,6 @@ function refreshTexts(){
   var hint = el('palHint'); if(hint) hint.textContent = MODE === 'search' ? L('بحث فوري في عطور ومكوّنات المختبر','Instant search across the lab’s perfumes and ingredients') : hintText();
   var inp = el('palIn');
   if(inp) inp.placeholder = MODE === 'search' ? L('اكتب اسم عطر أو دار أو نوتة…','Type a perfume, house or note…') : L('اسألني: أفضل عطر عودي · بديل Sauvage · قارن Khamrah و Layton…','Ask me: best oud · a dupe for Sauvage · compare Khamrah and Layton…');
-  var box = el('aiSet');
-  if(box && box.classList.contains('on')) aiSetRender();
   var lb = el('palLang');
   if(lb){
     lb.textContent = isEN() ? 'E/ع' : 'ع/E';
@@ -8460,8 +8533,13 @@ function ttsSpeak(text, hooks){
   try{
     var u = new SpeechSynthesisUtterance(String(text));
     var en = isEN();
-    u.lang = en ? 'en-US' : 'ar-SA'; u.rate = 1.03; u.pitch = 1; u.volume = 1;
-    var vv = en ? TTS.en : TTS.ar;
+    var q = vcfg();
+    u.lang = en ? 'en-US' : 'ar-SA'; u.rate = q.rate || 1.03; u.pitch = 1; u.volume = 1;
+    var vv = null;
+    if(q.voice){
+      try{ vv = (TTS.voices || []).filter(function(v){ return v.voiceURI === q.voice; })[0] || null; }catch(e){ vv = null; }
+    }
+    if(!vv) vv = en ? TTS.en : TTS.ar;
     if(vv) u.voice = vv;
     if(hooks.start) u.onstart = function(){ hooks.start(); };
     if(hooks.end) u.onend = function(){ hooks.end(); };
@@ -8474,9 +8552,10 @@ function ttsSpeak(text, hooks){
 function vcfg(){
   var o = {};
   try{ o = JSON.parse(localStorage.getItem(LS_VOICE) || '{}') || {}; }catch(e){ o = {}; }
-  return { auto: !!o.auto };
+  var r = Number(o.rate);
+  return { auto: !!o.auto, voice: String(o.voice || ''), rate: (r >= 0.6 && r <= 1.6) ? r : 1.03 };
 }
-function vcfgSave(c){ try{ localStorage.setItem(LS_VOICE, JSON.stringify({ auto:!!c.auto })); }catch(e){} }
+function vcfgSave(c){ try{ localStorage.setItem(LS_VOICE, JSON.stringify({ auto:!!c.auto, voice:String(c.voice || ''), rate:Number(c.rate || 1.03) })); }catch(e){} }
 
 var VM = { on:false, rec:null, listening:false, speaking:false, busy:false, gen:0, speakGen:0, restartT:0, endT:0, greeted:false };
 function vmSR(){ return window.SpeechRecognition || window.webkitSpeechRecognition; }
@@ -8640,83 +8719,322 @@ function micBoot(){
   });
 }
 
-/* ---------------- إعدادات الذكاء الحي ---------------- */
-function aiSetBuild(){
-  var box = el('aiSet');
-  if(!box) return;
-  box.innerHTML = '<h3>⚙ ' + L('إعدادات المساعد','Assistant settings') + ' <button class="x" id="aiSetX" type="button">' + L('إغلاق ✕','Close ✕') + '</button></h3>'
-    + '<button class="back" id="aiSetBack" type="button">↩ ' + L('رجوع للمحادثة','Back to chat') + '</button>'
-    + '<p>' + L('مساعد إنفنيتي يشتغل فورًا بلا مفتاح من بيانات مختبر العطور. ولو تبي إجابات حيّة أعمق، اختر مزوّدًا بمفتاح مجاني. كل شيء يُحفظ في متصفحك فقط ولا يُرسل إلا للمزوّد نفسه.','Infinity Assistant works instantly, keyless, from the Perfume Lab data. For deeper live answers, pick a provider with a free key. Everything is stored in your browser only and sent only to that provider.') + '</p>'
-    + '<label for="aiProv">' + L('المزوّد','Provider') + '</label><select id="aiProv"></select>'
-    + '<div class="aiHint" id="aiProvNote"></div>'
-    + '<label for="aiBase">Base URL</label><input id="aiBase" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1">'
-    + '<label for="aiModel">' + L('الموديل','Model') + '</label><input id="aiModel" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="model-name">'
-    + '<label for="aiKey">API Key</label><input id="aiKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="sk-... · AIza...">'
-    + '<div class="row"><button class="save" id="aiSave" type="button">' + L('حفظ الإعداد','Save settings') + '</button><a class="ghost" id="aiKeyLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">' + L('خذ مفتاح مجاني ↗','Get a free key ↗') + '</a></div>'
-    + '<div class="row"><button class="ghost" id="aiTest" type="button">' + L('اختبر الآن','Test now') + '</button><button class="danger" id="aiDel" type="button">' + L('حذف المفتاح من جهازي','Delete the key') + '</button></div>'
-    + '<span class="st" id="aiSt"></span>'
-    + '<label class="vChk"><input type="checkbox" id="aiAuto"> ' + L('اقرأ ردود المساعد تلقائيًا بصوت الجهاز','Read assistant replies aloud automatically') + '</label>';
-  var $id = function(id){ return document.getElementById(id); };
-  var fill = function(){
-    var c = aiCfg(), P = PROVIDERS[0];
-    for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === c.pid) P = PROVIDERS[i]; }
-    var sel = $id('aiProv');
-    sel.innerHTML = PROVIDERS.map(function(x){ return '<option value="' + x.id + '"' + (x.id === c.pid ? ' selected' : '') + '>' + esc0(x.n) + '</option>'; }).join('');
-    $id('aiBase').value = c.base || '';
-    $id('aiModel').value = c.model || '';
-    $id('aiKey').value = '';
-    $id('aiProvNote').textContent = (isEN() ? P.freeEn : P.freeAr) + ' · ' + (isEN() ? P.noteEn : P.noteAr);
-    $id('aiKeyLink').href = P.key || '#';
-    $id('aiAuto').checked = vcfg().auto;
-  };
-  var st = function(){
-    var s = $id('aiSt'); if(!s) return;
-    var ok = aiReady();
-    s.textContent = ok ? L('الذكاء الحي مفعّل ✓ — ','Live AI on ✓ — ') + aiLabel() : L('الوضع المحلي — بلا مفتاح','Local mode — keyless');
-    s.className = 'st' + (ok ? ' ok' : '');
-    var g = el('palGear'); if(g) g.classList.toggle('live', ok);
-    var h = el('palHint'); if(h && MODE === 'chat') h.textContent = hintText();
+/* ---------------- مركز إعدادات المساعد (لوحة موحدة) ---------------- */
+var HUB_BUILT = false, HUB_NAV = 'api';
+var TRANS_LS = 'aroma_ai_translate';
+var TRANS_CACHE_LS = 'aroma_ai_tr_cache';
+
+function transCfg(){
+  var o = {};
+  try{ o = JSON.parse(localStorage.getItem(TRANS_LS) || '{}') || {}; }catch(e){ o = {}; }
+  return { enabled: !!o.enabled };
+}
+function transSave(c){ try{ localStorage.setItem(TRANS_LS, JSON.stringify({ enabled: !!c.enabled })); }catch(e){} }
+function transCache(){ try{ return JSON.parse(localStorage.getItem(TRANS_CACHE_LS) || '{}') || {}; }catch(e){ return {}; } }
+function transCacheSave(o){ try{ localStorage.setItem(TRANS_CACHE_LS, JSON.stringify(o || {})); }catch(e){} }
+function loadTransCache(){
+  try{
+    var c = transCache(), D = (window.I18N && window.I18N.dict) || null;
+    if(!D) return;
+    Object.keys(c).forEach(function(k){ if(c[k] && !D[k]) D[k] = c[k]; });
+  }catch(e){}
+}
+
+function hubEl(){ return document.getElementById('aiHub'); }
+function hubOpen(section){
+  hubBuild();
+  if(section) HUB_NAV = section;
+  hubEl().classList.add('on');
+  hubRender();
+  setTimeout(function(){
+    var nav = document.getElementById('hubNav');
+    if(!nav) return;
+    var b = nav.querySelector('[data-s="' + HUB_NAV + '"]');
+    if(b) b.scrollIntoView({ block:'nearest', inline:'center' });
+  }, 40);
+}
+function hubClose(){ var h = hubEl(); if(h) h.classList.remove('on'); }
+function hubBuild(){
+  if(HUB_BUILT) return;
+  HUB_BUILT = true;
+  var w = document.createElement('div');
+  w.id = 'aiHub';
+  w.setAttribute('data-notr','');
+  w.innerHTML = '<div class="aiHubBack" id="aiHubBack"></div>'
+    + '<div class="aiHubBox" role="dialog" aria-modal="true" aria-label="' + esc0(L('إعدادات المساعد','Assistant settings')) + '">'
+      + '<div class="aiHubHead"><span class="aiHubIco">' + logoSVG(30) + '</span>'
+        + '<div><b id="hubTitle">' + L('إعدادات المساعد','Assistant settings') + '</b><small id="hubSub">' + L('كل إعدادات مساعد إنفنيتي في مكان واحد','Every Infinity Assistant setting in one place') + '</small></div>'
+        + '<button id="hubLang" type="button" title="' + esc0(L('التبديل إلى الإنجليزية','Switch to Arabic')) + '">' + (isEN() ? 'E/ع' : 'ع/E') + '</button>'
+        + '<button class="aiHubX" id="aiHubX" type="button" title="' + esc0(L('إغلاق','Close')) + '" aria-label="' + esc0(L('إغلاق','Close')) + '">✕</button>'
+      + '</div>'
+      + '<div class="aiHubNav" id="hubNav"></div>'
+      + '<div class="aiHubBody" id="aiHubBody"></div>'
+    + '</div>';
+  document.body.appendChild(w);
+  document.getElementById('aiHubBack').addEventListener('click', hubClose);
+  document.getElementById('aiHubX').addEventListener('click', hubClose);
+  document.getElementById('hubLang').addEventListener('click', function(){
+    try{ window.I18N.apply(isEN() ? 'ar' : 'en'); }catch(e){}
+    setTimeout(function(){ try{ refreshTexts(); hubRender(); }catch(e){} }, 70);
+  });
+  document.getElementById('hubNav').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    HUB_NAV = b.getAttribute('data-s');
+    var sec = document.getElementById('hub-' + HUB_NAV);
+    if(sec) sec.scrollIntoView({ behavior:'smooth', block:'start' });
+    Array.prototype.forEach.call(document.querySelectorAll('#hubNav button'), function(x){ x.classList.toggle('on', x === b); });
+  });
+  addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && hubEl() && hubEl().classList.contains('on')) hubClose();
+  });
+  try{
+    if(window.speechSynthesis && speechSynthesis.addEventListener){
+      speechSynthesis.addEventListener('voiceschanged', function(){
+        if(hubEl() && hubEl().classList.contains('on')) hubRender();
+      });
+    }
+  }catch(e){}
+}
+function hubStatus(id, txt, cls){
+  var s = document.getElementById(id);
+  if(!s) return;
+  s.textContent = txt;
+  s.className = 'aiStat' + (cls ? ' ' + cls : '');
+}
+function hubRender(){
+  var body = document.getElementById('aiHubBody');
+  if(!body) return;
+  var nav = document.getElementById('hubNav');
+  var c = aiCfg();
+  var P = PROVIDERS[0];
+  for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === c.pid) P = PROVIDERS[i]; }
+  var v = vcfg();
+  var t = transCfg();
+  var st = aiReady();
+  var secs = [
+    { id:'api', ar:'الـ API والذكاء الحي', en:'API & live AI' },
+    { id:'voice', ar:'المحادثة المباشرة', en:'Live voice' },
+    { id:'tts', ar:'الصوت (TTS)', en:'Voice (TTS)' },
+    { id:'tr', ar:'الترجمة بالذكاء الاصطناعي', en:'AI translation' }
+  ];
+  nav.innerHTML = secs.map(function(s,i){
+    return '<button type="button" data-s="' + s.id + '"' + (HUB_NAV === s.id ? ' class="on"' : '') + '>' + (i+1) + ' · ' + L(s.ar, s.en) + '</button>';
+  }).join('');
+  var voiceSel = voiceOptions(v.voice);
+  body.innerHTML =
+    /* 1 · API */
+    '<section class="aiSec" id="hub-api">'
+      + '<h4><span class="n">1</span>' + L('الـ API والذكاء الحي','API & live AI') + '<span class="tag">API</span></h4>'
+      + '<p>' + L('مختبر العطور يجاوب فورًا بلا مفتاح من بياناته. أضف مفتاحًا مجانيًا لمزوّد لتحصل على ردود حيّة أعمق داخل عالم العطور فقط.','The Perfume Lab answers instantly, keyless, from its own data. Add a free provider key for deeper live answers — strictly within the perfume world.') + '</p>'
+      + '<label for="hubProv">' + L('المزوّد','Provider') + '</label><select id="hubProv">'
+      + PROVIDERS.map(function(x){ return '<option value="' + x.id + '"' + (x.id === c.pid ? ' selected' : '') + '>' + esc0(x.n) + '</option>'; }).join('')
+      + '</select><div class="aiHint" id="hubNote">' + esc0((isEN() ? P.freeEn : P.freeAr) + ' · ' + (isEN() ? P.noteEn : P.noteAr)) + '</div>'
+      + '<div class="aiGrid2"><div><label for="hubBase">Base URL</label><input id="hubBase" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1"></div>'
+      + '<div><label for="hubModel">' + L('الموديل','Model') + '</label><input id="hubModel" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="model-name"></div></div>'
+      + '<label for="hubKey">API Key</label><input id="hubKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="sk-... · AIza...">'
+      + '<div class="aiRow"><button class="pri" id="hubSave" type="button">' + L('حفظ الإعداد','Save settings') + '</button><a class="gh" id="hubKeyLink" href="' + esc0(P.key || '#') + '" target="_blank" rel="noopener noreferrer">' + L('خذ مفتاح مجاني ↗','Get a free key ↗') + '</a></div>'
+      + '<div class="aiRow"><button class="gh" id="hubTest" type="button">' + L('اختبر الاتصال','Test connection') + '</button><button class="dg" id="hubDel" type="button">' + L('حذف المفتاح','Delete the key') + '</button></div>'
+      + '<span class="aiStat' + (st ? ' ok' : '') + '" id="hubApiSt">' + (st ? L('الذكاء الحي مفعّل ✓ — ','Live AI on ✓ — ') + aiLabel() : L('الوضع المحلي — بلا مفتاح','Local mode — keyless')) + '</span>'
+    + '</section>'
+    /* 2 · المحادثة المباشرة */
+    + '<section class="aiSec" id="hub-voice">'
+      + '<h4><span class="n">2</span>' + L('المحادثة المباشرة','Live voice') + '<span class="tag">VOICE LOOP</span>'
+        + '<span class="aiPill' + (VM.on ? ' on' : '') + '">' + (VM.on ? L('مفعّلة','On') : L('متوقفة','Off')) + '</span></h4>'
+      + '<p>' + L('حلقة كاملة: يستمع ← يفكّر ← يتحدث ← يرجع للاستماع تلقائيًا، مع مؤقت أمان لأندرويد وإيقاف بضغطة واحدة. تحتاج مايك وإذن المتصفح.','A full loop: listen → think → speak → listen again automatically, with an Android safety timer and one-tap stop. It needs a microphone and browser permission.') + '</p>'
+      + '<div class="aiRow"><button class="pri" id="hubVoiceOn" type="button">' + L('شغّل المحادثة المباشرة','Start live voice') + '</button><button class="gh" id="hubVoiceOff" type="button">' + L('إيقاف','Stop') + '</button></div>'
+      + '<span class="aiStat" id="hubVoiceSt">' + (VM.on ? L('الحلقة شغّالة الآن داخل المساعد.','The loop is running inside the assistant now.') : L('اضغط «شغّل» وسأفتح المساعد وأبدأ الاستماع.','Press Start and I will open the assistant and begin listening.')) + '</span>'
+    + '</section>'
+    /* 3 · الصوت */
+    + '<section class="aiSec" id="hub-tts">'
+      + '<h4><span class="n">3</span>' + L('الصوت (TTS)','Voice (TTS)') + '<span class="tag">TTS</span></h4>'
+      + '<p>' + L('صوت الجهاز للنطق: اختر الصوت والسرعة، وحدّد إن كان المساعد يقرأ ردوده تلقائيًا.','The device speech voice: pick a voice and rate, and choose whether the assistant reads its replies aloud.') + '</p>'
+      + '<label class="aiChk"><input type="checkbox" id="hubAuto"' + (v.auto ? ' checked' : '') + '> ' + L('اقرأ ردود المساعد تلقائيًا','Read assistant replies aloud automatically') + '</label>'
+      + '<div class="aiGrid2"><div><label for="hubVoiceSel">' + L('الصوت','Voice') + '</label><select id="hubVoiceSel">' + voiceSel.html + '</select></div>'
+      + '<div><label for="hubRate">' + L('السرعة','Rate') + '</label><div class="aiRangeRow"><input id="hubRate" type="range" min="0.7" max="1.4" step="0.03" value="' + v.rate + '"><b id="hubRateV">' + v.rate.toFixed(2) + '×</b></div></div></div>'
+      + (voiceSel.count ? '' : '<div class="aiHint">' + L('لا توجد أصوات نطق في هذا المتصفح الآن — قد تُحمَّل بعد أول تفاعل.','No speech voices are available in this browser yet — they may load after the first interaction.') + '</div>')
+      + '<div class="aiRow"><button class="gh" id="hubTtsTest" type="button">' + L('اختبر الصوت','Test voice') + '</button><button class="dg" id="hubTtsStop" type="button">' + L('أوقف النطق','Stop speaking') + '</button></div>'
+      + '<span class="aiStat" id="hubTtsSt"></span>'
+    + '</section>'
+    /* 4 · الترجمة */
+    + '<section class="aiSec" id="hub-tr">'
+      + '<h4><span class="n">4</span>' + L('الترجمة بالذكاء الاصطناعي','AI translation') + '<span class="tag">I18N</span></h4>'
+      + '<p>' + L('يترجم النصوص العربية الجديدة التي لم يغطّها قاموس الواجهة عند التحويل إلى E، بالمفتاح نفسه، ويحفظها في متصفحك.','Translates new Arabic interface strings the built-in dictionary does not cover when switching to E, using the same key, and saves them in your browser.') + '</p>'
+      + '<label class="aiChk"><input type="checkbox" id="hubTrOn"' + (t.enabled ? ' checked' : '') + '> ' + L('استخدم مفتاح الذكاء لترجمة النصوص الجديدة في وضع E','Use the AI key to translate new strings in E mode') + '</label>'
+      + '<div class="aiRow"><button class="gh" id="hubTrNow" type="button">' + L('ترجم النصوص الناقصة الآن','Translate missing strings now') + '</button><button class="dg" id="hubTrClear" type="button">' + L('امسح ذاكرة الترجمة','Clear translation memory') + '</button></div>'
+      + '<span class="aiStat" id="hubTrSt">' + L('المخزّن: ','Saved: ') + Object.keys(transCache()).length + L(' نصًا',' strings') + (st ? '' : ' · ' + L('يحتاج مفتاحًا','needs a key')) + '</span>'
+    + '</section>';
+
+  var $ = function(id){ return document.getElementById(id); };
+  $('hubBase').value = c.base || '';
+  $('hubModel').value = c.model || '';
+  $('hubKey').value = '';
+  /* API */
+  $('hubProv').addEventListener('change', function(){
+    var pid = $('hubProv').value, NP = PROVIDERS[0];
+    for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === pid) NP = PROVIDERS[i]; }
+    aiSave({ pid:pid, base:NP.base || '', model:NP.model || '', key:(aiCfg().pid === pid ? aiCfg().key : '') });
+    hubRender();
+  });
+  $('hubSave').addEventListener('click', function(){
+    var cfg = { pid:$('hubProv').value, base:$('hubBase').value.trim(), model:$('hubModel').value.trim(), key:($('hubKey').value || '').trim() || aiCfg().key };
+    if(!cfg.base || !cfg.model){ hubStatus('hubApiSt', L('أكمل Base URL واسم الموديل أولًا','Complete the Base URL and model first'), 'bad'); return; }
+    if(!cfg.key){ hubStatus('hubApiSt', L('الصق مفتاح الـAPI أولًا','Paste the API key first'), 'bad'); return; }
+    aiSave(cfg); $('hubKey').value = '';
+    hubStatus('hubApiSt', L('حُفظ الإعداد ✓ — ','Settings saved ✓ — ') + aiLabel(), 'ok');
+    var g = el('palGear'); if(g) g.classList.toggle('live', aiReady());
     var sb = el('palSub'); if(sb) sb.textContent = subText();
+    var hh = el('palHint'); if(hh && MODE === 'chat') hh.textContent = hintText();
+    hubRender();
+  });
+  $('hubDel').addEventListener('click', function(){
+    var cc = aiCfg(); cc.key = ''; aiSave(cc);
+    hubRender();
+  });
+  $('hubTest').addEventListener('click', function(){
+    if(!aiReady()){ hubStatus('hubApiSt', L('احفظ الإعداد أولًا، ثم اختبره','Save the settings first, then test'), 'bad'); return; }
+    hubStatus('hubApiSt', L('جاري الاختبار…','Testing…'));
+    aiCallText(L('أنت مساعد عطور. أجب بجملة قصيرة جدًا.','You are a perfume assistant. Reply with one very short sentence.'), L('اختبار اتصال: اذكر عطرًا واحدًا.','Connection test: name one perfume.'))
+      .then(function(txt){ hubStatus('hubApiSt', L('الاتصال يعمل ✓ — ','Connection works ✓ — ') + String(txt || '').replace(/\s+/g,' ').slice(0,80), 'ok'); })
+      .catch(function(e){ hubStatus('hubApiSt', L('ما اشتغل: ','Failed: ') + aiErr(e), 'bad'); });
+  });
+  /* Voice loop */
+  $('hubVoiceOn').addEventListener('click', function(){
+    hubClose();
+    palOpen('');
+    setTimeout(function(){ try{ if(!VM.on) vmOn(); else vmPaint(L('دورك — اتكلم','Your turn — speak'), 'on'); }catch(e){} }, 240);
+  });
+  $('hubVoiceOff').addEventListener('click', function(){
+    try{ vmOff(); }catch(e){}
+    hubRender();
+  });
+  /* TTS */
+  $('hubAuto').addEventListener('change', function(){ var q=vcfg(); vcfgSave({ auto:$('hubAuto').checked, voice:q.voice, rate:q.rate }); });
+  $('hubVoiceSel').addEventListener('change', function(){ var q=vcfg(); vcfgSave({ auto:q.auto, voice:$('hubVoiceSel').value, rate:q.rate }); });
+  $('hubRate').addEventListener('input', function(){
+    var val = Number($('hubRate').value) || 1.03;
+    $('hubRateV').textContent = val.toFixed(2) + '×';
+    var q=vcfg(); vcfgSave({ auto:q.auto, voice:q.voice, rate:val });
+  });
+  $('hubTtsTest').addEventListener('click', function(){
+    var sample = L('مرحبًا، هذا اختبار لصوت مساعد إنفنيتي في مختبر العطور.','Hello, this is a test of the Infinity Assistant voice in the Perfume Lab.');
+    hubStatus('hubTtsSt', L('أجرّب الصوت…','Testing the voice…'));
+    var ok = ttsSpeak(sample, {
+      end: function(){ hubStatus('hubTtsSt', L('انتهى الاختبار ✓','Test finished ✓'), 'ok'); },
+      fail: function(w){ hubStatus('hubTtsSt', L('النطق ما اشتغل على هذا الجهاز','Playback failed on this device') + (w ? ' (' + w + ')' : ''), 'bad'); }
+    });
+    if(!ok) hubStatus('hubTtsSt', L('لا يوجد محرك نطق في هذا المتصفح','No speech engine in this browser'), 'bad');
+  });
+  $('hubTtsStop').addEventListener('click', function(){ try{ ttsStop(); }catch(e){} hubStatus('hubTtsSt', L('أوقفت النطق.','Speech stopped.')); });
+  /* Translation */
+  $('hubTrOn').addEventListener('change', function(){
+    transSave({ enabled: $('hubTrOn').checked });
+    if($('hubTrOn').checked) maybeAutoTrans();
+  });
+  $('hubTrNow').addEventListener('click', function(){ runTrans(true); });
+  $('hubTrClear').addEventListener('click', function(){
+    var c = transCache();
+    var D = (window.I18N && window.I18N.dict) || {};
+    Object.keys(c).forEach(function(k){ try{ delete D[k]; }catch(e){} });
+    transCacheSave({});
+    try{ window.I18N.refresh(); }catch(e){}
+    hubStatus('hubTrSt', L('مسحت ذاكرة الترجمة بالذكاء — القاموس الأصلي كما هو.','AI translation memory cleared — the built-in dictionary is untouched.'), 'ok');
+  });
+}
+
+function voiceOptions(sel){
+  var list = [];
+  try{ list = (window.speechSynthesis && speechSynthesis.getVoices()) || []; }catch(e){ list = []; }
+  var pick = function(arr, label){
+    var h = '';
+    arr.forEach(function(v){
+      h += '<option value="' + esc0(v.voiceURI) + '"' + (v.voiceURI === sel ? ' selected' : '') + '>' + esc0(v.name + ' — ' + v.lang) + '</option>';
+    });
+    return h;
   };
-  var closeSet = function(){ box.classList.remove('on'); var w = el('palWrap'); if(w) w.classList.remove('setOpen'); };
-  $id('aiSetX').addEventListener('click', closeSet);
-  $id('aiSetBack').addEventListener('click', closeSet);
-  $id('aiProv').addEventListener('change', function(){
-    var pid = $id('aiProv').value, P = PROVIDERS[0];
-    for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === pid) P = PROVIDERS[i]; }
-    aiSave({ pid:pid, base:P.base || '', model:P.model || '', key:(aiCfg().pid === pid ? aiCfg().key : '') });
-    fill(); st();
-  });
-  $id('aiSave').addEventListener('click', function(){
-    var s = $id('aiSt');
-    var cfg = { pid:$id('aiProv').value, base:$id('aiBase').value.trim(), model:$id('aiModel').value.trim(), key:($id('aiKey').value || '').trim() || aiCfg().key };
-    if(!cfg.base || !cfg.model){ s.textContent = L('أكمل Base URL واسم الموديل أولًا','Complete the Base URL and model first'); s.className = 'st bad'; return; }
-    if(!cfg.key){ s.textContent = L('الصق مفتاح الـAPI أولًا','Paste the API key first'); s.className = 'st bad'; return; }
-    aiSave(cfg); $id('aiKey').value = ''; st();
-  });
-  $id('aiDel').addEventListener('click', function(){
-    var c = aiCfg(); c.key = ''; aiSave(c); $id('aiKey').value = ''; st();
-  });
-  $id('aiTest').addEventListener('click', function(){
-    var s = $id('aiSt');
-    if(!aiReady()){ s.textContent = L('احفظ الإعداد أولًا، ثم اختبره','Save the settings first, then test'); s.className = 'st bad'; return; }
-    s.textContent = L('جاري الاختبار…','Testing…'); s.className = 'st';
-    aiCall(L('اكتب جملة عطرية قصيرة جدًا.','Write one very short perfume sentence.')).then(function(r){
-      s.textContent = L('الاتصال يعمل ✓ — رد من ','Connection works ✓ — reply from ') + r.model; s.className = 'st ok';
-    }).catch(function(e){ s.textContent = L('ما اشتغل: ','Failed: ') + aiErr(e); s.className = 'st bad'; });
-  });
-  $id('aiAuto').addEventListener('change', function(){ vcfgSave({ auto: $id('aiAuto').checked }); });
-  fill(); st();
+  var ar = list.filter(function(v){ return /^ar/i.test(v.lang); });
+  var en = list.filter(function(v){ return /^en/i.test(v.lang); });
+  var rest = list.filter(function(v){ return !/^ar|^en/i.test(v.lang); });
+  var html = '<option value=""' + (sel ? '' : ' selected') + '>' + L('تلقائي حسب لغة الواجهة','Automatic by interface language') + '</option>';
+  if(ar.length) html += '<optgroup label="' + L('عربي','Arabic') + '">' + pick(ar) + '</optgroup>';
+  if(en.length) html += '<optgroup label="' + L('إنجليزي','English') + '">' + pick(en) + '</optgroup>';
+  if(rest.length) html += '<optgroup label="' + L('أصوات أخرى','Other voices') + '">' + pick(rest) + '</optgroup>';
+  return { html:html, count:list.length };
 }
-function aiSetRender(){ aiSetBuild(); }
-function aiSetToggle(){
-  var box = el('aiSet');
-  if(!box) return;
-  var w = el('palWrap');
-  var open = box.classList.toggle('on');
-  if(w) w.classList.toggle('setOpen', open);
-  if(open){ aiSetBuild(); var i = el('aiKey'); if(i) setTimeout(function(){ i.focus(); }, 60); }
+
+function collectMisses(){
+  var D = (window.I18N && window.I18N.dict) || {};
+  var arr = (window.I18N && window.I18N.misses) || [];
+  var out = [], seen = {};
+  for(var i=0;i<arr.length;i++){
+    var s = String(arr[i] || '').trim();
+    if(!s || s.length < 2 || s.length > 220) continue;
+    if(!/[\u0600-\u06FF]/.test(s)) continue;
+    if(Object.prototype.hasOwnProperty.call(D, s)) continue;
+    if(seen[s]) continue;
+    seen[s] = 1; out.push(s);
+    if(out.length >= 40) break;
+  }
+  return out;
 }
+function parseJsonLoose(t){
+  var s = String(t || '').trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();
+  var a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if(a >= 0 && b > a) s = s.slice(a, b+1);
+  try{ return JSON.parse(s); }catch(e){ return null; }
+}
+function aiCallText(sys, user){
+  var c = aiCfg();
+  if(!aiReady()) return Promise.reject(new Error('no-key'));
+  if(c.pid === 'gemini') return gemNative(user, c, sys, []).then(function(r){ return r.text; });
+  return openaiCall(user, c, sys, []).then(function(r){ return r.text; });
+}
+function runTrans(manual){
+  if(!aiReady()){
+    if(manual) hubStatus('hubTrSt', L('أضف مفتاح API أولًا من القسم الأول.','Add an API key in section 1 first.'), 'bad');
+    return Promise.resolve(0);
+  }
+  var list = collectMisses();
+  if(!list.length){
+    if(manual) hubStatus('hubTrSt', L('لا توجد نصوص عربية ناقصة الترجمة الآن — القاموس مغطّي الواجهة.','No untranslated Arabic strings right now — the dictionary covers the interface.'), 'ok');
+    return Promise.resolve(0);
+  }
+  hubStatus('hubTrSt', L('أترجم ' + list.length + ' نصًا…','Translating ' + list.length + ' strings…'));
+  var sys = L(
+    'أنت مترجم واجهات تطبيقات. ترجم كل نص عربي في مصفوفة JSON إلى إنجليزية طبيعية قصيرة تناسب أزرار وواجهات تطبيق عطور. حافظ على المعنى وأسماء العطور. أعد JSON فقط: كائن مفاتيحه النصوص العربية وقيمه الترجمة الإنجليزية، بلا شرح وبلا Markdown.',
+    'You are a UI translator. Translate each Arabic string in the JSON array into short natural English suitable for buttons and labels in a perfume app. Preserve meaning and perfume names. Return only a JSON object whose keys are the Arabic strings and values the English translations, with no explanation and no Markdown.'
+  );
+  return aiCallText(sys, JSON.stringify(list)).then(function(txt){
+    var obj = parseJsonLoose(txt);
+    var D = (window.I18N && window.I18N.dict) || {};
+    var cache = transCache();
+    var n = 0;
+    Object.keys(obj || {}).forEach(function(k){
+      var v = obj[k];
+      if(typeof v !== 'string' || !v.trim()) return;
+      D[k] = v.trim(); cache[k] = v.trim(); n++;
+    });
+    if(n){ transCacheSave(cache); try{ window.I18N.refresh(); }catch(e){} }
+    hubStatus('hubTrSt', n
+      ? L('ترجمت ' + n + ' نصًا وأضفتها للقاموس ✓','Translated ' + n + ' strings and added them to the dictionary ✓')
+      : L('لم أستلم ترجمات صالحة — أعد المحاولة.','No valid translations returned — try again.'), n ? 'ok' : 'bad');
+    return n;
+  }).catch(function(e){
+    hubStatus('hubTrSt', L('تعذرت الترجمة: ','Translation failed: ') + aiErr(e), 'bad');
+    return 0;
+  });
+}
+function maybeAutoTrans(){
+  var t = transCfg();
+  if(!t.enabled || !aiReady() || !isEN()) return;
+  clearTimeout(maybeAutoTrans._t);
+  maybeAutoTrans._t = setTimeout(function(){
+    if(collectMisses().length) runTrans(false);
+  }, 1400);
+}
+
+function aiSetToggle(){ hubOpen('api'); }
+function aiSetRender(){}
+function aiSetBuild(){}
 
 /* ---------------- زر المساعد العائم ---------------- */
 function bootOrb(){
@@ -8756,7 +9074,19 @@ function bootOrb(){
 function wireLang(){
   var b = document.getElementById('btnLang');
   if(!b) return;
-  b.addEventListener('click', function(){ setTimeout(function(){ try{ refreshTexts(); var o=el('aromaOrb'); if(o) o.setAttribute('title', L('مساعد إنفنيتي — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)')); }catch(e){} }, 90); });
+  b.addEventListener('click', function(){ setTimeout(function(){ try{ refreshTexts(); maybeAutoTrans(); }catch(e){} }, 90); });
+}
+function wireHubButton(){
+  var tools = document.querySelector('header.top .tools');
+  if(!tools || document.getElementById('btnAiHub')) return;
+  var b = document.createElement('button');
+  b.className = 'icobtn'; b.id = 'btnAiHub'; b.type = 'button';
+  b.setAttribute('data-notr','');
+  b.title = L('إعدادات المساعد — API والصوت والترجمة','Assistant settings — API, voice, translation');
+  b.setAttribute('aria-label', L('إعدادات المساعد','Assistant settings'));
+  b.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.11A1.7 1.7 0 0 0 4.67 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.11A1.7 1.7 0 0 0 15.1 4.67a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.03c.12.63.63 1.09 1.27 1.09H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49.88z"/></svg>';
+  tools.insertBefore(b, tools.firstChild);
+  b.addEventListener('click', function(){ hubOpen('api'); });
 }
 function wireSheet(){
   document.addEventListener('click', function(e){
@@ -8784,6 +9114,7 @@ function wireSheet(){
 function boot(){
   bootOrb();
   wireLang();
+  wireHubButton();
   wireSheet();
   try{
     if(window.I18N && window.I18N.dict){
@@ -8791,6 +9122,8 @@ function boot(){
       window.I18N.dict['✦ اسأل إنفنيتي عن هذا العطر'] = '✦ Ask Infinity about this perfume';
     }
   }catch(e){}
+  loadTransCache();
+  setTimeout(function(){ try{ maybeAutoTrans(); }catch(e){} }, 1800);
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
