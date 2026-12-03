@@ -8032,7 +8032,7 @@ function perfumeCard(p, intro){
 }
 function rowHTML(r, pct){
   var p = r.p;
-  var meta = esc0(famName(p)) + ' · ★ ' + (p.r||0).toFixed(2) + ' · ' + esc0(layerNotes2(p,2).slice(0,2).map(noteName).join('، '));
+  var meta = esc0(famName(p)) + ' · ★ ' + (p.r||0).toFixed(2) + ' · ' + esc0(layerNotes2(p,2).slice(0,2).map(noteName).join(isEN() ? ', ' : '، '));
   return '<button type="button" class="palRow" data-open="' + esc0(p.id) + '">'
     + '<img src="' + esc0(img(p)) + '" alt="" loading="lazy" decoding="async">'
     + '<span class="plTx"><b>' + esc0(p.n) + '</b><small>' + meta + (r.why ? ' · ' + esc0(r.why) : '') + '</small></span>'
@@ -8049,7 +8049,7 @@ function cmpHTML(a, b){
   var notesRow = function(label, l){
     return '<tr><td>' + esc0(label) + '</td><td>' + (layerNotes2(a,l).slice(0,3).map(noteChip).join('') || '—') + '</td><td>' + (layerNotes2(b,l).slice(0,3).map(noteChip).join('') || '—') + '</td></tr>';
   };
-  var shared = (sim.shared || []).slice(0,4).map(function(k){ var lab = (feat().NOTE_LABEL && feat().NOTE_LABEL.get) ? feat().NOTE_LABEL.get(k) : k; lab = lab || k; return esc0(noteName(lab)); }).join('، ');
+  var shared = (sim.shared || []).slice(0,4).map(function(k){ var lab = (feat().NOTE_LABEL && feat().NOTE_LABEL.get) ? feat().NOTE_LABEL.get(k) : k; lab = lab || k; return esc0(noteName(lab)); }).join(isEN() ? ', ' : '، ');
   return '<b>' + L('مقارنة ','Comparing ') + esc0(a.n) + ' × ' + esc0(b.n) + '</b>'
     + '<table class="cmpT"><thead><tr><th></th><th>' + esc0(a.n) + '</th><th>' + esc0(b.n) + '</th></tr></thead><tbody>'
     + row(L('التقييم','Rating'), '★ ' + (a.r||0).toFixed(2) + ' <small>(' + fmtN(a.v||0) + ')</small>', '★ ' + (b.r||0).toFixed(2) + ' <small>(' + fmtN(b.v||0) + ')</small>', weight(a) >= weight(b) ? 'a' : 'b')
@@ -8142,10 +8142,11 @@ function renderChat(){
 function buildChips(){
   var box = document.getElementById('chatChips');
   if(!box) return;
-  var list = isEN()
-    ? ['Best oud perfume', 'Women’s summer perfumes', 'A dupe for Sauvage', 'Compare Khamrah and Angels’ Share']
-    : ['أفضل عطر عودي', 'عطور نسائية صيفية', 'بديل Sauvage', 'قارن Khamrah و Angels’ Share'];
-  box.innerHTML = list.map(function(q){ return '<button type="button" data-chip="' + esc0(q) + '">' + esc0(q) + '</button>'; }).join('');
+  var ar = ['أفضل عطر عودي', 'عطور نسائية صيفية', 'بديل Sauvage', 'قارن Khamrah و Angels’ Share'];
+  var en = ['Best oud perfume', 'Women’s summer perfumes', 'A dupe for Sauvage', 'Compare Khamrah and Angels’ Share'];
+  box.innerHTML = ar.map(function(q,i){
+    return '<button type="button" data-chip="' + esc0(isEN() ? en[i] : q) + '" data-car="' + esc0(q) + '" data-cen="' + esc0(en[i]) + '">' + esc0(isEN() ? en[i] : q) + '</button>';
+  }).join('');
 }
 function subText(){
   return aiReady() ? L('ذكاء حي · ','Live AI · ') + aiLabel() : L('محرك مختبر العطور · بلا مفتاح','Perfume Lab engine · keyless');
@@ -8230,7 +8231,8 @@ function palBuild(){
     }
   });
   el('chatChips').addEventListener('click', function(e){
-    var b = e.target.closest('[data-chip]'); if(b) ask(b.getAttribute('data-chip'));
+    var b = e.target.closest('[data-chip]');
+    if(b) ask(b.getAttribute('data-chip'), { ar:b.getAttribute('data-car'), en:b.getAttribute('data-cen') });
   });
   el('palOut').addEventListener('click', function(e){
     var o = e.target.closest('[data-open]');
@@ -8353,11 +8355,11 @@ function refreshTexts(){
 
 /* ---------------- الإرسال ---------------- */
 function pushBot(m){ CHAT.push(bot(m)); }
-function ask(q){
+function ask(q, pair){
   q = String(q || '').trim();
   if(!q) return Promise.resolve('');
   setMode('chat');
-  CHAT.push(userMsg(q));
+  CHAT.push(pair ? { role:'user', qAr:pair.ar, qEn:pair.en } : userMsg(q));
   if(CHAT.length > 1 && CHAT[0].kind === 'welcome') CHAT.shift();
   var pend = typing(); CHAT.push(pend); renderChat();
   if(VM.on) vmPaint(L('أفكّر…','Thinking…'), 'on');
