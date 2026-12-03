@@ -1527,8 +1527,8 @@ body.sheetOpenObs .cmpTray{display:none!important}
 </style>
 </head>
 <body>
-<!-- ===== v1.5 · الانترو الصوتي: #splash ثابت في رأس الصفحة مع مقطع منصور والموسيقى
-     مضمّنًا كـ data:audio/mpeg;base64 حتى يبدأ التشغيل قبل بناء كتالوج الـ 946 عطرًا ===== -->
+<!-- ===== v1.8.2 · الانترو الصوتي: #splash ثابت في رأس الصفحة، وعنصر الصوت
+     (audio/intro.mp3) خارجه تمامًا حتى يكمل الكلام بعد اختفاء الشاشة أو «تخطي» ===== -->
 <div id="splash" class="on" role="presentation" aria-label="Infinity Perfume — The ∞ Engineer">
   <div class="spGlow" aria-hidden="true"></div>
   <div class="spGlow g2" aria-hidden="true"></div>
@@ -1551,27 +1551,29 @@ body.sheetOpenObs .cmpTray{display:none!important}
     <div class="spBrand">The ∞ Engineer</div>
     <div class="spTag">إنفينيتي بيرفيوم... عطرٌ بتوقيعٍ لا ينتهي</div>
   </div>
-  <audio id="spAudioEl" preload="none" playsinline src="audio/intro.mp3"></audio>
   <button class="spAudio" id="spAudioBtn" type="button" aria-pressed="true" aria-label="كتم صوت المقدمة">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3.2L12 19V5L7.2 9H4z"/><path class="wav" d="M15.4 9.3a4 4 0 0 1 0 5.4"/><path class="wav" d="M18 6.9a7.6 7.6 0 0 1 0 10.2"/></svg>
     <span>الصوت</span>
   </button>
   <button class="spSkip" id="spSkipBtn" type="button" aria-label="تخطي المقدمة">تخطي ↤</button>
 </div>
+<audio id="spAudioEl" preload="auto" playsinline aria-hidden="true" src="audio/intro.mp3"></audio>
 <script>
-/* ===== v1.5 · مشغّل الانترو المبكّر: يبدأ الصوت من أول الصفحة (قبل الكتالوج)،
-   يزامن حركة الشاشة مع مدة المقطع 5.02s، ويحترم صوتًا مكتومًا في localStorage،
-   وإن حظر المتصفح التشغيل التلقائي يشغّله من أوله عند أول لمسة. ===== */
+/* ===== v1.8.2 · مشغّل الانترو المبكّر: يبدأ الصوت من أول الصفحة (قبل الكتالوج)،
+   ويضبط إغلاق الشاشة على المدة الحقيقية للمقطع (5.02s) لا على عدّاد ثابت،
+   ولا يقطع الصوت عند الإغلاق أو «تخطي» بل يكمله حتى نهايته الطبيعية،
+   ويحترم صوتًا مكتومًا في localStorage، وإن حظر المتصفح التشغيل التلقائي
+   يشغّله من أوله عند أول لمسة. ===== */
 (function(){
   var el = document.getElementById('splash');
   if(!el) return;
   var KEY = 'aroma_intro_sound';
   var au = document.getElementById('spAudioEl');
   var muteBtn = document.getElementById('spAudioBtn');
-  var CLOSE_AT = 4600, GONE_AFTER = 700;
+  var CLOSE_AT = 4600, TAIL = 260, HARD_CAP = 14000; /* احتياطي بلا صوت · ذيل بعد نهاية المقطع · سقف أمان */
   function readSound(){ try{ return localStorage.getItem(KEY) !== '0'; }catch(e){ return true; } }
   function writeSound(v){ try{ localStorage.setItem(KEY, v ? '1' : '0'); }catch(e){} }
-  var sound = readSound(), done = false, blocked = false, timer = null, justUnblocked = false, gestureUsed = false;
+  var sound = readSound(), done = false, blocked = false, timer = null, capTimer = null, justUnblocked = false, gestureUsed = false;
 
   function paintMute(){
     if(!muteBtn) return;
@@ -1582,16 +1584,6 @@ body.sheetOpenObs .cmpTray{display:none!important}
     var s = muteBtn.querySelector('span');
     if(s) s.textContent = (blocked && sound) ? 'شغّل الصوت' : (sound ? 'الصوت' : 'صامت');
   }
-  function fadeAudio(ms){
-    if(!au) return;
-    var v0 = au.volume || 0, t = performance.now();
-    (function step(){
-      var k = Math.min(1, (performance.now() - t) / ms);
-      try{ au.volume = Math.max(0, v0 * (1 - k)); }catch(e){}
-      if(k < 1 && !au.paused) requestAnimationFrame(step);
-      else { try{ au.pause(); }catch(e){} }
-    })();
-  }
   function armGesture(){
     if(gestureUsed) return;
     addEventListener('pointerdown', onGesture, true);
@@ -1601,19 +1593,32 @@ body.sheetOpenObs .cmpTray{display:none!important}
     removeEventListener('pointerdown', onGesture, true);
     removeEventListener('keydown', onGesture, true);
   }
+  /* التوقيت من المقطع نفسه: تُغلق الشاشة بعد نهايته الفعلية، لا بعد 4.6s ثابتة،
+     حتى لو تأخر تحميل الصوت على الشبكة أو تعثّر لحظة — فلا تُقطع آخر كلمة. */
   function schedule(){
+    if(done) return;
     clearTimeout(timer);
-    timer = setTimeout(function(){ close(false); }, CLOSE_AT);
+    var ms = CLOSE_AT;
+    try{
+      if(au && !au.paused && isFinite(au.duration) && au.duration > 0){
+        /* إن لم يجهز المخزون بعد (شبكة بطيئة) نمنحه مهلة إضافية بدل قطع البداية */
+        var lag = (au.readyState < 3 && au.currentTime < 0.05) ? 2500 : 0;
+        ms = Math.max(700, (au.duration - au.currentTime) * 1000 + TAIL + lag);
+      }
+    }catch(e){}
+    timer = setTimeout(function(){ close(false); }, ms);
   }
+  /* الإغلاق لا يقطع الصوت: المقطع يكمل حتى نهايته الطبيعية بعد اختفاء الشاشة
+     أو ضغط «تخطي»، ولا يُخفَّض صوته إلا إذا ضغط المستخدم زر الكتم. */
   function close(fast){
     if(done) return;
     done = true;
     gestureUsed = true;
-    clearTimeout(timer);
+    clearTimeout(timer); clearTimeout(capTimer);
     disarmGesture();
     el.classList.add('gone');
-    fadeAudio(fast ? 180 : 520);
-    setTimeout(function(){ try{ el.remove(); }catch(e){} }, fast ? 520 : GONE_AFTER);
+    el.setAttribute('aria-hidden', 'true');
+    setTimeout(function(){ try{ el.remove(); }catch(e){} }, fast ? 520 : 700);
   }
   function play(){
     if(!au || !sound || done) return;
@@ -1642,9 +1647,19 @@ body.sheetOpenObs .cmpTray{display:none!important}
     schedule();
   }
 
+  /* دورة حياة الشاشة مربوطة بالمقطع: المدة الحقيقية تُحسب عند أول تشغيل فعلي */
+  if(au){
+    au.addEventListener('playing', function(){ if(done) return; blocked = false; paintMute(); schedule(); });
+    au.addEventListener('loadedmetadata', function(){ if(!done) schedule(); });
+    au.addEventListener('timeupdate', function(){ if(!done) schedule(); });
+    au.addEventListener('ended', function(){ if(!done) close(false); });
+    au.addEventListener('error', function(){ if(done) return; clearTimeout(timer); timer = setTimeout(function(){ close(false); }, 700); });
+  }
+
   paintMute();
   play();
   schedule();
+  capTimer = setTimeout(function(){ close(false); }, HARD_CAP);
 
   if(muteBtn) muteBtn.addEventListener('click', function(ev){
     ev.stopPropagation();
@@ -1657,7 +1672,10 @@ body.sheetOpenObs .cmpTray{display:none!important}
       return;
     }
     sound = !sound; writeSound(sound); paintMute();
-    try{ if(!sound) au.pause(); else if(au.paused) play(); }catch(e){}
+    try{
+      if(!sound){ au.pause(); clearTimeout(timer); timer = setTimeout(function(){ close(false); }, 1000); }
+      else if(au.paused) play();
+    }catch(e){}
   });
 
   /* أي لمسة على الشاشة تتخطى المقدمة (أو تفكّ حظر الصوت أولًا)، وEsc/Enter/Space كذلك */
