@@ -7534,21 +7534,22 @@ function logoSVG(size){
   var a = 'ag' + uid, b = 'ab' + uid, c = 'al' + uid, d = 'ah' + uid;
   return '<svg viewBox="0 0 64 64" role="img" aria-hidden="true" width="' + (size||42) + '" height="' + (size||42) + '" xmlns="http://www.w3.org/2000/svg">'
     + '<defs>'
-    + '<linearGradient id="' + a + '" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FBF3E2"/><stop offset="0.55" stop-color="#DCC08A"/><stop offset="1" stop-color="#A57F45"/></linearGradient>'
-    + '<linearGradient id="' + b + '" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#1B4C86"/><stop offset="0.5" stop-color="#0B2B52"/><stop offset="1" stop-color="#06101F"/></linearGradient>'
-    + '<linearGradient id="' + c + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E3B4E"/><stop offset="1" stop-color="#5A2233"/></linearGradient>'
-    + '<radialGradient id="' + d + '" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7FB2E5" stop-opacity="0.32"/><stop offset="1" stop-color="#7FB2E5" stop-opacity="0"/></radialGradient>'
+    + '<linearGradient id="' + a + '" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFF8EA"/><stop offset="0.45" stop-color="#E7CD9C"/><stop offset="1" stop-color="#B08A4C"/></linearGradient>'
+    + '<linearGradient id="' + b + '" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#2A64A6"/><stop offset="0.45" stop-color="#123A6B"/><stop offset="1" stop-color="#081A30"/></linearGradient>'
+    + '<linearGradient id="' + c + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8465C"/><stop offset="1" stop-color="#612335"/></linearGradient>'
+    + '<radialGradient id="' + d + '" cx="0.5" cy="0.48" r="0.5"><stop offset="0" stop-color="#7FB2E5" stop-opacity="0.28"/><stop offset="1" stop-color="#7FB2E5" stop-opacity="0"/></radialGradient>'
     + '</defs>'
-    + '<circle cx="32" cy="32" r="30" fill="url(#' + d + ')"/>'
-    + '<rect x="26" y="7" width="12" height="9" rx="2.6" fill="url(#' + a + ')"/>'
-    + '<rect x="29.6" y="15.4" width="4.8" height="4.6" fill="url(#' + a + ')" opacity="0.85"/>'
-    + '<path d="M21.5 25.5c0-3.1 2.6-5.3 5.6-5.3h9.8c3 0 5.6 2.2 5.6 5.3v19.6c0 5-3.9 9-8.8 9h-3.4c-4.9 0-8.8-4-8.8-9z" fill="url(#' + b + ')" stroke="url(#' + a + ')" stroke-width="1.5"/>'
-    + '<path d="M23.4 39.4h17.2v5.6c0 4.2-3.3 7.6-7.5 7.6h-2.2c-4.2 0-7.5-3.4-7.5-7.6z" fill="url(#' + c + ')"/>'
-    + '<path d="M23.4 39.4h17.2" stroke="#F0E1C4" stroke-opacity="0.45" stroke-width="0.8"/>'
-    + '<path d="M24.6 30.2c1.9-2.1 4.3-2.9 6.6-2" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
-    + '<path d="M47.2 16.6l1.5 3.9 3.9 1.5-3.9 1.5-1.5 3.9-1.5-3.9-3.9-1.5 3.9-1.5z" fill="#FBF3E2" opacity="0.92"/>'
-    + '<circle cx="15.6" cy="20.4" r="1.7" fill="#E8C66A" opacity="0.9"/>'
-    + '<circle cx="17.4" cy="46.8" r="1.2" fill="#F0E1C4" opacity="0.6"/>'
+    + '<circle cx="32" cy="32" r="31" fill="url(#' + d + ')"/>'
+    + '<rect x="25" y="4.6" width="14" height="9.4" rx="3" fill="url(#' + a + ')"/>'
+    + '<rect x="27.4" y="13.6" width="9.2" height="3.2" rx="1.2" fill="url(#' + a + ')" opacity="0.95"/>'
+    + '<path d="M18.8 28.6c0-3.9 3.2-6.3 6.9-6.3h12.6c3.7 0 6.9 2.4 6.9 6.3v19.1c0 6.1-4.8 10.9-10.9 10.9h-4.6c-6.1 0-10.9-4.8-10.9-10.9z" fill="url(#' + b + ')" stroke="url(#' + a + ')" stroke-width="2"/>'
+    + '<path d="M21 39h22v8.7c0 4.6-3.6 8.2-8.2 8.2h-5.6c-4.6 0-8.2-3.6-8.2-8.2z" fill="url(#' + c + ')"/>'
+    + '<path d="M21 39h22" stroke="#FFF8EA" stroke-opacity="0.55" stroke-width="1"/>'
+    + '<rect x="26" y="33" width="12" height="3.2" rx="1.2" fill="#F0E1C4" opacity="0.16"/>'
+    + '<path d="M23.4 30.4c2-2.4 4.9-3.4 7.5-2.5" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+    + '<path d="M48.4 13.6l1.7 4.4 4.4 1.7-4.4 1.7-1.7 4.4-1.7-4.4-4.4-1.7 4.4-1.7z" fill="#FBF3E2"/>'
+    + '<circle cx="14.8" cy="18.2" r="1.8" fill="#E8C66A"/>'
+    + '<circle cx="16.8" cy="49" r="1.3" fill="#F0E1C4" opacity="0.65"/>'
     + '</svg>';
 }
 
@@ -8117,6 +8118,7 @@ function renderChat(){
   var log = document.getElementById('chatLog');
   if(!log) return;
   log.innerHTML = CHAT.map(function(m,i){
+    if(m.role === 'bot' && !m.pending){ try{ m.plain = plainOf(m); }catch(e){} }
     var say = (m.role === 'bot' && !m.pending && m.plain) ? '<button type="button" class="msgSay" data-say="' + i + '">🔊 ' + L('اسمع الرد','Listen') + '</button>' : '';
     var err = (m.err || m._err) ? '<div class="aiErr">' + esc0(m.err || m._err) + '</div>' : '';
     return '<div class="msg ' + (m.role === 'user' ? 'user' : 'bot') + '">' + msgHTML(m) + err + say + '</div>';
