@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- v3.1 · سياسة أمان المحتوى: GitHub Pages لا يسمح بترويسات HTTP، فالقائمة المغلقة هنا تحمي مفاتيح المستخدم من الإرسال لنطاق غير معلن -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob: data:; connect-src 'self' https://ar.wikipedia.org https://en.wikipedia.org https://api.duckduckgo.com https://generativelanguage.googleapis.com https://api.groq.com https://api.elevenlabs.io https://openrouter.ai https://api.cohere.com https://api.cerebras.ai https://api.mistral.ai https://api.cloudflare.com https://models.github.ai https://open.bigmodel.cn https://api.axforge.ai https://proxy.gonkabroker.com https://integrate.api.nvidia.com https://api.kilo.ai https://oai.endpoints.kepler.ai.cloud.ovh.net https://api-inference.modelscope.cn https://api.runcrate.ai https://api.siliconflow.cn https://api.aionlabs.ai https://api.llm7.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* v2.0 · يطبّق اللغة المحفوظة قبل الرسم لمنع وميض الاتجاه */
 try{if(localStorage.getItem('aroma_lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
 <meta charset="utf-8">
@@ -7783,15 +7786,34 @@ var PROVIDERS = [
   { id:'aion', n:'Aion Labs', kind:'openai', base:'https://api.aionlabs.ai/v1', model:'aion-labs/aion-2.0', key:'https://www.aionlabs.ai/app/api-keys/',
     freeAr:'15 طلب/دقيقة مجانًا', freeEn:'15 requests a minute free', noteAr:'متخصص في السرد ورواية القصص.', noteEn:'Focused on storytelling and narrative.' },
   { id:'llm7', n:'LLM7.io', kind:'openai', base:'https://api.llm7.io/v1', model:'gpt-oss:20b', key:'https://token.llm7.io',
-    freeAr:'بلا مفتاح أصلًا', freeEn:'No key at all', noteAr:'مزاج متغيّر — قد يتوقف بلا إشعار.', noteEn:'Moody — it can stop without notice.' },
-  { id:'custom', n:'Custom OpenAI-Compatible', kind:'openai', base:'', model:'', key:'',
-    freeAr:'أي خدمة تدعم /chat/completions', freeEn:'Any /chat/completions service', noteAr:'أدخل Base URL كاملًا واسم الموديل.', noteEn:'Enter the full Base URL and model name.' }
+    freeAr:'بلا مفتاح أصلًا', freeEn:'No key at all', noteAr:'مزاج متغيّر — قد يتوقف بلا إشعار.', noteEn:'Moody — it can stop without notice.' }
 ];
 function aiProvider(id){
   var pid = String(id || '');
   for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === pid) return PROVIDERS[i]; }
   return PROVIDERS[0];
 }
+/* لا مزوّد مخصص/Base URL حر: قائمة CSP مغلقة تحمي المفاتيح من الإرسال لنطاق غير معلن.
+   إعداد قديم محفوظ يشير له؟ نحفظه جانبًا ونرجع للمزوّد الافتراضي بلا مفتاح مع ملاحظة قصيرة. */
+var AI_LEGACY_LS = 'aroma_ai_cfg_legacy_custom';
+function aiLegacyNote(){ return L('المزوّد المخصص (Base URL) أُغلق لحماية مفتاحك من الإرسال لنطاق غير موثوق — رجعنا للمزوّد الافتراضي. اختر مزوّدًا من القائمة (Gemini، Groq، OpenRouter، Cohere…).',
+  'The custom provider (Base URL) was closed to keep your key from being sent to an untrusted host — we returned to the default provider. Pick one from the list (Gemini, Groq, OpenRouter, Cohere…).'); }
+function aiHostOf(u){ try{ var x = new URL(String(u || '').trim()); return x.protocol === 'https:' ? x.host.toLowerCase() : ''; }catch(e){ return ''; } }
+function aiHostAllowed(u){ var h = aiHostOf(u); if(!h) return false;
+  for(var i=0;i<PROVIDERS.length;i++){ var b = aiHostOf(PROVIDERS[i].base); if(b && b === h) return true; }
+  return false; }
+function aiCfgMigrate(){
+  var o = {}; try{ o = JSON.parse(localStorage.getItem(LS_CFG) || '{}') || {}; }catch(e){ return false; }
+  if(!o || (!o.pid && !o.base)) return false;
+  var bad = (o.pid === 'custom') || (o.base && !aiHostAllowed(o.base));
+  if(!bad) return false;
+  try{ localStorage.setItem(AI_LEGACY_LS, JSON.stringify(o)); }catch(e){}
+  var P = PROVIDERS[0];
+  try{ localStorage.setItem(LS_CFG, JSON.stringify({ pid:P.id, base:P.base, model:P.model, key:'', acct:'' })); }catch(e){}
+  window.__aromaAiLegacyNote = true;
+  return true;
+}
+try{ aiCfgMigrate(); }catch(e){}
 function aiCfg(){
   var o = {};
   try{ o = JSON.parse(localStorage.getItem(LS_CFG) || '{}') || {}; }catch(e){ o = {}; }
@@ -9397,11 +9419,13 @@ function hubRender(){
 
   var $ = function(id){ return document.getElementById(id); };
   $('hubBase').value = c.base || '';
+  if(window.__aromaAiLegacyNote){ var hnL = $('hubNote'); if(hnL){ hnL.textContent = aiLegacyNote(); hnL.className = 'aiHint bad'; } }
   $('hubModel').value = c.model || '';
   $('hubAcct').value = c.acct || '';
   $('hubKey').value = '';
   /* API */
   $('hubProv').addEventListener('change', function(){
+    window.__aromaAiLegacyNote = false;
     var pid = $('hubProv').value, NP = aiProvider(pid);
     aiSave({ pid:pid, base:NP.base || '', model:NP.model || '', key:(c.pid === pid ? c.key : ''), acct:'' });
     aiTestedClear();
