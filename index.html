@@ -1816,6 +1816,86 @@ body.trayOpen #aromaOrb{bottom:96px}
   .aiSec{padding:10px}
 }
 </style>
+<style id="sideNavCss">
+/* ==================================================================
+   v2.2 · الشريط الجانبي (Navigation rail) — نفس فكرة شريط منصة Infinity:
+   شريط ثابت على الديسكتوب، ودرج منزلق بحجاب على الجوال. بلا backdrop-filter،
+   والحركة على transform/opacity فقط.
+   ================================================================== */
+.appShell{position:relative;z-index:2;display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.appMain{min-width:0;display:flex;flex-direction:column}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:16px 12px 14px;z-index:70;
+  border-inline-end:1px solid rgba(240,225,196,.10);
+  background:linear-gradient(180deg,rgba(0,34,75,.55) 0%,rgba(5,5,6,.44) 72%)}
+.sideBrand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px;margin-bottom:4px;border-bottom:1px solid rgba(240,225,196,.14)}
+.sideBrand img{width:40px;height:40px;flex:0 0 auto;border-radius:50%;background:#050506;
+  box-shadow:0 0 0 1px rgba(240,225,196,.35),0 6px 18px rgba(0,0,0,.55)}
+.sideBrand span{min-width:0;line-height:1.2}
+.sideBrand b{display:block;font-family:var(--serif);font-weight:500;font-size:16px;letter-spacing:.05em;color:var(--gold);white-space:nowrap}
+.sideBrand small{display:block;color:var(--muted);font-size:9.5px;letter-spacing:.16em;margin-top:4px;white-space:nowrap}
+#sideNav,#sideTools{display:flex;flex-direction:column;gap:3px}
+#sideNav{padding:2px 0}
+.sideTools{margin-top:auto;padding-top:10px;border-top:1px solid rgba(240,225,196,.10)}
+.sideTools .stHead{font-size:9.5px;letter-spacing:.18em;color:var(--muted);padding:2px 9px 6px;text-transform:uppercase}
+#sideNav button,.sideTools button{position:relative;display:flex;align-items:center;gap:10px;width:100%;justify-content:flex-start;
+  background:transparent;border:1px solid transparent;border-radius:12px;padding:10px 11px;color:var(--sand);
+  font-family:inherit;font-size:13.5px;text-align:start;white-space:nowrap;transition:background .16s,border-color .16s,color .16s}
+#sideNav button span,.sideTools button span{overflow:hidden;text-overflow:ellipsis}
+#sideNav button svg,.sideTools button svg{width:19px;height:19px;flex:0 0 auto;color:var(--sky);opacity:.85;
+  stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:color .16s,opacity .16s}
+#sideNav button:hover,.sideTools button:hover{background:rgba(11,60,122,.45);border-color:rgba(127,178,229,.30);color:#fff}
+#sideNav button:hover svg,.sideTools button:hover svg{color:var(--gold);opacity:1}
+#sideNav button.on{background:linear-gradient(90deg,rgba(11,60,122,.85),rgba(0,34,75,.26));
+  border-color:rgba(240,225,196,.45);color:var(--gold);font-weight:600}
+#sideNav button.on svg{color:var(--gold);opacity:1}
+#sideNav button.on::before{content:'';position:absolute;inset-block:7px;inset-inline-start:0;width:3px;border-radius:3px;
+  background:var(--gold);box-shadow:0 0 10px rgba(240,225,196,.5)}
+#sideNav button .nb,.sideTools button .nb{margin-inline-start:auto;font-size:10.5px;color:var(--muted);background:rgba(5,5,6,.45);
+  border:1px solid rgba(127,178,229,.28);border-radius:99px;padding:0 7px;line-height:1.75;font-weight:400}
+#sideNav button.on .nb,.sideTools button.on .nb{color:var(--gold);border-color:rgba(240,225,196,.35)}
+#sideNav button:focus-visible,.sideTools button:focus-visible,.tbMenu:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sideFoot{margin-top:10px;padding:12px 6px 0;border-top:1px solid rgba(240,225,196,.10);font-size:10.5px;line-height:1.9;color:var(--muted)}
+.sideFoot b{color:var(--gold);font-weight:600}
+.sideFoot a{color:var(--sky);text-decoration:none}
+.sideFoot a:hover{color:var(--gold)}
+/* زر ☰ في الهيدر — يظهر على الجوال فقط */
+.tbMenu{display:none;width:38px;height:38px;flex:0 0 auto;place-items:center;border-radius:12px;
+  border:1px solid rgba(240,225,196,.22);background:rgba(0,34,75,.55);color:var(--gold)}
+.tbMenu svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.navVeil{display:none}
+@media (max-width:1000px){
+  .appShell{grid-template-columns:1fr}
+  .side{display:flex;position:fixed;inset-block:0;inset-inline-start:0;inset-inline-end:auto;width:288px;max-width:86vw;height:auto;
+    background:linear-gradient(180deg,#00224B 0%,#050506 64%);border-inline-end:1px solid rgba(240,225,196,.18);
+    z-index:260;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(16px + env(safe-area-inset-bottom));
+    transform:translateX(112%);visibility:hidden;
+    transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility .26s;
+    box-shadow:0 0 40px rgba(5,5,6,.72)}
+  html[dir="ltr"] .side{transform:translateX(-112%)}
+  body.navOpen .side{transform:translateX(0);visibility:visible}
+  body.navOpen{overflow:hidden}
+  .navVeil{display:block;position:fixed;inset:0;background:rgba(3,6,12,.82);z-index:250;opacity:0;pointer-events:none;transition:opacity .2s}
+  body.navOpen .navVeil{opacity:1;pointer-events:auto}
+  .tbMenu{display:grid}
+}
+/* هوية الهيدر: تتقلّص كي لا تزاحم زر ☰، وتترك الاسم للشريط حين يظهر */
+@media (max-width:640px){
+  header.top .brand .brandTxt{overflow:hidden}
+}
+@media (max-width:470px){
+  header.top .brand .brandTxt{display:none}
+}
+@media (min-width:1001px){
+  header.top .brand .brandTxt{display:none}
+}
+/* الشريط يأخذ 250px، فينهار مختبر التركيب إلى ترتيب الشاشات الصغيرة نفسه بين 1001–1180px */
+@media (min-width:1001px) and (max-width:1180px){
+  .labGrid{grid-template-columns:1fr;gap:14px}
+  .labGrid > .panel:nth-child(1){order:2}
+  .labGrid > .panel:nth-child(2){order:1}
+  .labGrid > .panel:nth-child(3){order:3}
+}
+</style>
 </head>
 <body>
 <!-- ===== v1.8.2 · الانترو الصوتي: #splash ثابت في رأس الصفحة، وعنصر الصوت
@@ -1984,8 +2064,25 @@ body.trayOpen #aromaOrb{bottom:96px}
 })();
 </script>
 
+<div class="appShell">
+<div class="navVeil" id="navVeil"></div>
+<aside class="side" id="side" data-notr aria-label="تنقّل المختبر">
+  <div class="sideBrand">
+    <img src="icons/mark-96.png" alt="" width="40" height="40" decoding="async">
+    <span id="sideBrandTxt"><b>The ∞ Engineer</b><small>مختبر العطور · AROMA LAB</small></span>
+  </div>
+  <nav id="sideNav" aria-label="أقسام المختبر"></nav>
+  <div class="sideTools" id="sideTools"></div>
+  <div class="sideFoot"><b>∞</b> <span id="sideStats"></span><br>
+    <a href="https://engraymanfm-oss.github.io/infinity-platform/" target="_blank" rel="noopener noreferrer">Infinity Platform ↗</a>
+  </div>
+</aside>
+<div class="appMain">
 <header class="top">
   <div class="wrap topIn">
+    <button class="tbMenu" id="tbMenu" type="button" aria-label="القائمة" aria-controls="side" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <button class="brand" id="brandBtn" type="button" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="pfAbout" title="بطاقة المؤسس — The ∞ Engineer" aria-label="بطاقة المؤسس — The ∞ Engineer · مختبر العطور">
       <img class="brandBadge" alt="" src="icons/mark-96.png" width="46" height="46">
       <span class="brandTxt">
@@ -2223,6 +2320,8 @@ body.trayOpen #aromaOrb{bottom:96px}
     <span class="sep" id="footCount"></span>
   </footer>
 </main>
+</div><!-- /.appMain -->
+</div><!-- /.appShell -->
 
 <!-- detail sheet -->
 <div class="sheetWrap" id="sheetWrap" role="dialog" aria-modal="true" aria-label="تفاصيل العطر">
@@ -5623,7 +5722,7 @@ function init(){
 }
 init();
 /* v2.1 · واجهة مختصرة لمحرك التشابه والترشّي كي يستخدمها مساعد Infinity */
-try{ window.__AROMA_FEATURES__ = { dupesFor:dupesFor, layerRecs:layerRecs, similarity:similarity, profOf:profOf, famLabel:famLabel, plab:plab, NOTE_LABEL:NOTE_LABEL }; }catch(e){}
+try{ window.__AROMA_FEATURES__ = { dupesFor:dupesFor, layerRecs:layerRecs, similarity:similarity, profOf:profOf, famLabel:famLabel, plab:plab, NOTE_LABEL:NOTE_LABEL, openCompare:openCompare }; }catch(e){}
 })();
 
 </script>
@@ -9602,6 +9701,193 @@ window.AromaAI = {
   local: localAnswer, scope: scopeOf, html: msgHTML, plain: plainOf,
   logoSVG: logoSVG
 };
+})();
+</script>
+<script>
+/* ==================================================================
+   v2.2 · الشريط الجانبي — يبني مدخلات التنقّل ويعيد استخدام مداخل الصفحة
+   الموجودة (تبويبات العرض، نافذة المقارنة، المحفوظات، عن المختبر، إعدادات المساعد).
+   لا راوتر جديد: التفعيل يقرأ aria-selected من التبويبين.
+   ================================================================== */
+(function(){
+  'use strict';
+  var side = document.getElementById('side');
+  if(!side) return;
+  var veil = document.getElementById('navVeil');
+  var menu = document.getElementById('tbMenu');
+  var navEl = document.getElementById('sideNav');
+  var toolsEl = document.getElementById('sideTools');
+  var statEl = document.getElementById('sideStats');
+  var brandEl = document.getElementById('sideBrandTxt');
+
+  function L(ar, en){ try{ return (window.I18N && window.I18N.en()) ? en : ar; }catch(e){ return ar; } }
+  function q(sel){ try{ return document.querySelector(sel); }catch(e){ return null; } }
+  function press(sel){ var b = q(sel); if(b && b.click){ b.click(); return true; } return false; }
+
+  var IC = {
+    catalog:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="7" height="7" rx="1.7"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.7"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.7"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.7"/></svg>',
+    lab:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3h5.6M10.2 3v5.4L5.6 17a3 3 0 0 0 2.7 4.3h7.4a3 3 0 0 0 2.7-4.3l-4.6-8.6V3"/><path d="M7.1 14.4h9.8"/></svg>',
+    compare:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 6h10M5 6l-2 5a3 3 0 0 0 6 0L7 6M17 6l-2 5a3 3 0 0 0 6 0l-2-5"/><path d="M8 21h8"/></svg>',
+    saved:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-7-9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.5C19 15.4 12 20 12 20z"/></svg>',
+    about:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.2v5.6"/><path d="M12 7.8h.01"/></svg>',
+    gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.11A1.7 1.7 0 0 0 4.67 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.11A1.7 1.7 0 0 0 15.1 4.67a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.03c.12.63.63 1.09 1.27 1.09H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49.88z"/></svg>'
+  };
+
+  var ITEMS = [
+    ['catalog', 'كتالوج العطور', 'Perfume Catalog', IC.catalog],
+    ['lab',     'اصنع عطرك',    'Create Your Perfume', IC.lab],
+    ['compare', 'مقارنة العطور', 'Perfume Comparison', IC.compare],
+    ['saved',   'المفضلة والخلطات', 'Favorites & Blends', IC.saved],
+    ['about',   'عن المختبر',   'About the Lab', IC.about]
+  ];
+
+  function savedCount(){
+    var n = 0;
+    try{ if(typeof favs === 'function') n += favs().length; }catch(e){}
+    try{ if(typeof blends === 'function') n += blends().length; }catch(e){}
+    return n;
+  }
+  function stats(){
+    var A = window.__AROMA__ || {};
+    var n = (A.DATA && A.DATA.length) || 0, m = (A.MATS && A.MATS.length) || 0;
+    if(!n) return '';
+    return L(n + ' عطرًا · ' + m + ' مكوّنًا', n + ' perfumes · ' + m + ' ingredients');
+  }
+
+  function navBtn(k, ar, en, ic, tool){
+    return '<button type="button"' + (tool ? ' data-tool="1"' : '') + ' data-k="' + k + '">' + ic +
+      '<span>' + L(ar, en) + '</span></button>';
+  }
+
+  function render(){
+    if(brandEl){
+      var small = brandEl.querySelector('small');
+      if(small) small.textContent = L('مختبر العطور · AROMA LAB', 'PERFUME LAB · AROMA LAB');
+    }
+    if(navEl) navEl.innerHTML = ITEMS.map(function(it){ return navBtn(it[0], it[1], it[2], it[3], false); }).join('');
+    if(toolsEl){
+      toolsEl.innerHTML = '<div class="stHead">' + L('أدوات', 'Tools') + '</div>' +
+        navBtn('settings', 'إعدادات المساعد', 'Assistant settings', IC.gear, true);
+    }
+    if(menu){
+      menu.setAttribute('aria-label', L('القائمة', 'Menu'));
+      menu.setAttribute('title', L('القائمة', 'Menu'));
+    }
+    side.setAttribute('aria-label', L('تنقّل المختبر', 'Lab navigation'));
+    if(navEl) navEl.setAttribute('aria-label', L('أقسام المختبر', 'Lab sections'));
+    if(statEl) statEl.textContent = stats();
+    refreshBadges();
+    mark();
+  }
+
+  function refreshBadges(){
+    var b = side.querySelector('button[data-k="saved"]');
+    if(!b) return;
+    var old = b.querySelector('.nb');
+    if(old) old.parentNode.removeChild(old);
+    var n = savedCount();
+    if(n){ var s = document.createElement('span'); s.className = 'nb'; s.textContent = n; b.appendChild(s); }
+  }
+
+  function mark(){
+    var c = document.getElementById('tabCatalog'), l = document.getElementById('tabLab');
+    var v = '';
+    if(c && c.getAttribute('aria-selected') === 'true') v = 'catalog';
+    else if(l && l.getAttribute('aria-selected') === 'true') v = 'lab';
+    var btns = side.querySelectorAll('button[data-k]');
+    for(var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if(b.getAttribute('data-tool')) continue;
+      var on = b.getAttribute('data-k') === v;
+      if(on){ b.classList.add('on'); b.setAttribute('aria-current', 'true'); }
+      else { b.classList.remove('on'); b.removeAttribute('aria-current'); }
+    }
+  }
+
+  /* ---------------- الدرج ---------------- */
+  var pushed = false;
+  var mq = window.matchMedia ? window.matchMedia('(max-width:1000px)') : null;
+  function drawerMode(){ return !mq || mq.matches; }
+
+  function openNav(){
+    document.body.classList.add('navOpen');
+    if(menu) menu.setAttribute('aria-expanded', 'true');
+    if(drawerMode() && !pushed && window.history && history.pushState){
+      try{ history.pushState({ aromaSide: 1 }, ''); pushed = true; }catch(e){}
+    }
+    if(drawerMode()){
+      var f = side.querySelector('button.on') || side.querySelector('button[data-k]');
+      if(f){ try{ f.focus({ preventScroll: true }); }catch(e){ try{ f.focus(); }catch(e2){} } }
+    }
+  }
+  function closeNav(fromPop){
+    if(!document.body.classList.contains('navOpen') && !pushed) return;
+    document.body.classList.remove('navOpen');
+    if(menu) menu.setAttribute('aria-expanded', 'false');
+    if(pushed){ pushed = false; if(!fromPop){ try{ history.back(); }catch(e){} } }
+  }
+
+  function act(k){
+    if(k === 'settings'){ closeNav(); press('#btnAiHub'); return; }
+    if(k === 'about'){ closeNav(); press('#btnAbout'); return; }
+    closeNav();
+    if(k === 'catalog' || k === 'lab'){
+      var A = window.__AROMA__;
+      if(A && typeof A.setView === 'function'){ try{ A.setView(k); }catch(e){ press(k === 'catalog' ? '#tabCatalog' : '#tabLab'); } }
+      else press(k === 'catalog' ? '#tabCatalog' : '#tabLab');
+    } else if(k === 'compare'){
+      var F = window.__AROMA_FEATURES__;
+      if(F && typeof F.openCompare === 'function'){ try{ F.openCompare(); }catch(e){ press('#btnCmp'); } }
+      else press('#btnCmp');
+    } else if(k === 'saved'){
+      var opened = false;
+      try{ if(typeof openSaved === 'function'){ openSaved('fav'); opened = true; } }catch(e){}
+      if(!opened) press('#btnFavs');
+    }
+    setTimeout(function(){ mark(); refreshBadges(); }, 60);
+  }
+
+  side.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-k]') : null;
+    if(!b) return;
+    e.preventDefault();
+    act(b.getAttribute('data-k'));
+  });
+
+  if(menu) menu.addEventListener('click', function(e){
+    e.preventDefault();
+    if(document.body.classList.contains('navOpen')) closeNav(); else openNav();
+  });
+  if(veil) veil.addEventListener('click', function(){ closeNav(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('navOpen')) closeNav();
+  });
+  window.addEventListener('popstate', function(){
+    if(document.body.classList.contains('navOpen')) closeNav(true);
+  });
+  window.addEventListener('resize', function(){
+    if(!drawerMode() && document.body.classList.contains('navOpen')) closeNav(true);
+  });
+
+  /* اللغة: الصفحة تُعيد كتابة النصوص عند التبديل، فنبني المدخلات من جديد بعدها */
+  var lb = document.getElementById('btnLang');
+  if(lb) lb.addEventListener('click', function(){ setTimeout(render, 140); });
+
+  /* شارة المحفوظات تتبع عدّادي الهيدر */
+  if(window.MutationObserver){
+    var t = 0, mo = new MutationObserver(function(){ clearTimeout(t); t = setTimeout(refreshBadges, 80); });
+    ['favBadge', 'blendBadge'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) mo.observe(el, { attributes: true, childList: true, characterData: true, subtree: true });
+    });
+    ['tabCatalog', 'tabLab'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) new MutationObserver(mark).observe(el, { attributes: true, attributeFilter: ['aria-selected'] });
+    });
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+  else render();
 })();
 </script>
 </body>
