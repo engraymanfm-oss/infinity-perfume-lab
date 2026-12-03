@@ -5552,6 +5552,8 @@ function init(){
   syncModeUI();
 }
 init();
+/* v2.1 · واجهة مختصرة لمحرك التشابه والترشّي كي يستخدمها مساعد إنفنيتي */
+try{ window.__AROMA_FEATURES__ = { dupesFor:dupesFor, layerRecs:layerRecs, similarity:similarity, profOf:profOf, famLabel:famLabel, plab:plab, NOTE_LABEL:NOTE_LABEL }; }catch(e){}
 })();
 
 </script>
@@ -7389,6 +7391,11 @@ function N(s){
 function fmtN(n){ try{ return (typeof fmt === 'function') ? fmt(n) : String(n); }catch(e){ return String(n); } }
 function img(p){ try{ if(typeof imgOf === 'function') return imgOf(p.id); }catch(e){} return 'img/'+p.id+'.webp'; }
 function data(){ return (typeof DATA !== 'undefined' && DATA) ? DATA : []; }
+function feat(){ return window.__AROMA_FEATURES__ || {}; }
+function dupesX(p,k){ var f=feat(); try{ if(f.dupesFor) return f.dupesFor(p,k); }catch(e){} try{ if(typeof dupesFor === 'function') return dupesFor(p,k); }catch(e){} return []; }
+function layerX(p,k){ var f=feat(); try{ if(f.layerRecs) return f.layerRecs(p,k); }catch(e){} try{ if(typeof layerRecs === 'function') return layerRecs(p,k); }catch(e){} return []; }
+function simX(a,b){ var f=feat(); try{ if(f.similarity) return f.similarity(a,b); }catch(e){} try{ if(typeof similarity === 'function') return similarity(a,b); }catch(e){} return { pct:0, shared:[] }; }
+function profX(p){ var f=feat(); try{ if(f.profOf) return f.profOf(p); }catch(e){} try{ if(typeof profOf === 'function') return profOf(p); }catch(e){} return null; }
 function mats(){ return (typeof MATS !== 'undefined' && MATS) ? MATS : []; }
 function layerNotes2(p,l){
   try{ if(typeof layerNotes === 'function') return layerNotes(p,l); }catch(e){}
@@ -7833,13 +7840,11 @@ function listMsg(ps, titleAr, titleEn, footAr, footEn, pct){
 }
 function compareMsg(a,b){ return { kind:'compare', a:a, b:b }; }
 function dupesMsg(p){
-  var list = [];
-  try{ list = (typeof dupesFor === 'function') ? dupesFor(p,5) : []; }catch(e){ list = []; }
+  var list = dupesX(p,5);
   return { kind:'dupematch', p:p, rows:list.map(function(x){ return { p:x.p, pct:x.s && x.s.pct, shared:x.s && x.s.shared }; }) };
 }
 function layerMsg(p){
-  var list = [];
-  try{ list = (typeof layerRecs === 'function') ? layerRecs(p,5) : []; }catch(e){ list = []; }
+  var list = layerX(p,5);
   return { kind:'layermatch', p:p, rows:list.map(function(x){ return { p:x.q, pct:Math.round(55 + 45 * Math.min(1, x.score / 0.85)), shared:x.sharedAcc }; }) };
 }
 function storesMsg(p, alsoWeb){
@@ -7880,7 +7885,7 @@ function recommend(q){
   var scored = list.map(function(p){
     var s = weight(p);
     try{
-      var pr = (typeof profOf === 'function') ? profOf(p) : null;
+      var pr = profX(p);
       if(pr && pr.layer){
         if(strong) s += pr.layer[2] * 8;
         if(sillage) s += pr.layer[0] * 5;
@@ -8036,7 +8041,7 @@ function rowHTML(r, pct){
 }
 function cmpHTML(a, b){
   var sim = { pct:0, shared:[] };
-  try{ if(typeof similarity === 'function') sim = similarity(a,b); }catch(e){}
+  try{ sim = simX(a,b); }catch(e){}
   var winner = weight(a) >= weight(b) ? a : b;
   var row = function(label, va, vb, win){
     return '<tr><td>' + esc0(label) + '</td><td class="' + (win === 'a' ? 'win' : '') + '">' + va + '</td><td class="' + (win === 'b' ? 'win' : '') + '">' + vb + '</td></tr>';
@@ -8044,7 +8049,7 @@ function cmpHTML(a, b){
   var notesRow = function(label, l){
     return '<tr><td>' + esc0(label) + '</td><td>' + (layerNotes2(a,l).slice(0,3).map(noteChip).join('') || '—') + '</td><td>' + (layerNotes2(b,l).slice(0,3).map(noteChip).join('') || '—') + '</td></tr>';
   };
-  var shared = (sim.shared || []).slice(0,4).map(function(k){ var lab = (typeof NOTE_LABEL !== 'undefined' && NOTE_LABEL.get(k)) || k; return esc0(noteName(lab)); }).join('، ');
+  var shared = (sim.shared || []).slice(0,4).map(function(k){ var lab = (feat().NOTE_LABEL && feat().NOTE_LABEL.get) ? feat().NOTE_LABEL.get(k) : k; lab = lab || k; return esc0(noteName(lab)); }).join('، ');
   return '<b>' + L('مقارنة ','Comparing ') + esc0(a.n) + ' × ' + esc0(b.n) + '</b>'
     + '<table class="cmpT"><thead><tr><th></th><th>' + esc0(a.n) + '</th><th>' + esc0(b.n) + '</th></tr></thead><tbody>'
     + row(L('التقييم','Rating'), '★ ' + (a.r||0).toFixed(2) + ' <small>(' + fmtN(a.v||0) + ')</small>', '★ ' + (b.r||0).toFixed(2) + ' <small>(' + fmtN(b.v||0) + ')</small>', weight(a) >= weight(b) ? 'a' : 'b')
