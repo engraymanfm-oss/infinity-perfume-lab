@@ -1935,7 +1935,7 @@ header.top{background:rgba(7,11,24,.97);border-bottom:1px solid var(--line)}
   background:rgba(201,162,39,.16)!important;border-color:rgba(201,162,39,.55)!important;
   color:var(--gold-hi)!important;box-shadow:none!important;font-weight:700;
 }
-.facetLabel{color:var(--txt-2);letter-spacing:.14em}
+.facetLabel{color:var(--txt-2);letter-spacing:.14em;white-space:nowrap}
 .resultCount{color:var(--txt-2)}
 .resultCount b{color:var(--gold-hi)}
 
@@ -1965,6 +1965,7 @@ header.top{background:rgba(7,11,24,.97);border-bottom:1px solid var(--line)}
 @media (min-width:901px){
   #facetRows{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
   #facetRows .facet[data-facet="fam"]{grid-column:1/-1}
+  #facetRows .facetLabel{flex:0 0 88px}
 }
 
 /* ---------- الحقول ---------- */
