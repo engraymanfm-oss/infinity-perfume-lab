@@ -1938,11 +1938,12 @@ header.top{background:rgba(7,11,24,.97);border-bottom:1px solid var(--line)}
 
 /* ---------- صفّ البحث + فلاتر سريعة (الكتالوج) ---------- */
 .catTop{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,500px);
-  gap:12px 32px;align-items:end;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;
   border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:14px;
 }
-.catFind{display:grid;gap:10px;min-width:0}
+.catTitle{flex:1 1 auto;min-width:0;order:1}
+.catFind{order:2;flex:0 1 360px;min-width:240px}
+.quickFacet{order:3;flex:1 1 300px;min-width:0}
 .search{width:100%;margin:0;position:relative}
 .search input{
   background:#080E1E;border:1px solid var(--line);border-radius:999px;
@@ -1954,9 +1955,14 @@ header.top{background:rgba(7,11,24,.97);border-bottom:1px solid var(--line)}
 .quickFacet{min-width:0}
 .quickFacet .facet{margin:0;align-items:center;gap:8px}
 .quickFacet .facetLabel{flex:0 0 auto;padding-top:0;font-size:10.5px;letter-spacing:.16em}
-.quickFacet .chips{gap:6px}
-.quickFacet .chip{padding:7px 14px;font-size:12px}
+.quickFacet .chips{gap:7px}
+.quickFacet .chip{padding:8px 14px;font-size:12px}
 .facetBar{margin:8px 0 18px;gap:12px}
+/* صفوف الفلاتر عمودان متوازنان على الشاشة الواسعة، والعائلة العطرية بعرض كامل */
+@media (min-width:901px){
+  #facetRows{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+  #facetRows .facet[data-facet="fam"]{grid-column:1/-1}
+}
 
 /* ---------- الحقول ---------- */
 .libSearch input,.modal input,.aiSet input,.aiSet textarea,.aiSet select{
@@ -2001,7 +2007,9 @@ footer.foot span:first-child{color:var(--txt-2)}
   .icoLab{font-size:9.5px;letter-spacing:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .langBtn{flex:0 0 48px;height:46px;border-radius:14px}
   .tabs{order:3;width:100%;justify-content:center;margin-top:2px}
-  .catTop{grid-template-columns:1fr;align-items:start;gap:14px}
+  .catTop{gap:10px}
+  .catFind{order:1;flex:1 1 100%;min-width:0}
+  .quickFacet{order:2;flex:1 1 100%}
   .quickFacet .facetLabel{display:none}
   .quickFacet .chips{gap:6px}
 }
@@ -2230,8 +2238,8 @@ footer.foot span:first-child{color:var(--txt-2)}
           <input id="qSearch" type="search" placeholder="ابحث بالاسم أو العلامة أو المكوّن…" aria-label="بحث في الكتالوج" autocomplete="off">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         </div>
-        <div class="quickFacet" id="quickFacet"></div>
       </div>
+      <div class="quickFacet" id="quickFacet"></div>
     </div>
     <div id="facetRows"></div>
     <div class="facetBar">
