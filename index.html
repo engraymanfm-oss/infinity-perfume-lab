@@ -8037,7 +8037,7 @@ function webHTML(m){
   var en = isEN();
   var w = m.w || null;
   var pick = null;
-  if(w){ pick = en ? (w.en || w.ar) : (w.ar || w.en); }
+  if(w){ pick = (w.prefer === 'en') ? (w.en || w.ar) : (en ? (w.en || w.ar) : (w.ar || w.en)); }
   var html = '<span class="webHead">' + esc0(en ? WEB_HEAD_EN : WEB_HEAD_AR) + '</span>';
   if(pick){
     html += '<div class="webHit"><b>' + esc0(pick.title) + '</b><p>' + esc0(pick.extract) + '</p>'
@@ -8142,8 +8142,8 @@ function palBuild(){
       + '<div class="chatLog" id="chatLog" aria-live="polite"></div>'
       + '<div class="chatChips" id="chatChips"></div>'
       + '<div class="palBody" id="palOut"></div>'
-      + '<div class="palFoot" id="palFoot"><div class="palCompose"><input id="palIn" type="search" placeholder="' + esc0(L('اسألني: أفضل عطر عودي · بديل Sauvage · قارن Khamrah و Layton…','Ask me: best oud · a dupe for Sauvage · compare Khamrah and Layton…')) + '" autocomplete="off" spellcheck="false" aria-label="' + esc0(L('سؤالك للمساعد','Your question')) + '"><button class="palSend" id="palSend" type="button" title="' + esc0(L('أرسل','Send')) + '" aria-label="' + esc0(L('أرسل','Send')) + '">➤</button></div>'
-      + '<div class="palFootBar"><span><kbd>Enter</kbd> ' + L('إرسال','send') + '</span><span class="palHint" id="palHint">' + hintText() + '</span></div></div>'
+      + '<div class="palFoot" id="palFoot"><div class="palCompose"><input id="palIn" type="search" placeholder="' + esc0(L('اسألني: أفضل عطر عودي · بديل Sauvage · قارن Khamrah و Layton…','Ask me: best oud · a dupe for Sauvage · compare Khamrah and Layton…')) + '" autocomplete="off" spellcheck="false" aria-label="' + esc0(L('سؤالك للمساعد','Your question to the assistant')) + '"><button class="palSend" id="palSend" type="button" title="' + esc0(L('أرسل','Send')) + '" aria-label="' + esc0(L('أرسل','Send')) + '">➤</button></div>'
+      + '<div class="palFootBar"><span><kbd>Enter</kbd> <span id="palEnter">' + L('إرسال','send') + '</span></span><span class="palHint" id="palHint">' + hintText() + '</span></div></div>'
       + '<div class="aiSet" id="aiSet"></div>'
     + '</div>';
   document.body.appendChild(w);
@@ -8293,8 +8293,15 @@ function refreshTexts(){
     talk.setAttribute('title', L('محادثة مباشرة: اتكلم وأنا أرد بالصوت ثم أرجّع لك المايك','Live voice: speak, I answer by voice, then hand the mic back'));
     if(!VM.on) vmPaint(L('جاهز — اضغط واتكلم','Ready — tap and speak'));
   }
-  var close = el('palClose'); if(close) close.setAttribute('title', L('إغلاق','Close'));
-  var gear = el('palGear'); if(gear) gear.setAttribute('title', L('إعدادات الذكاء الحي','Live AI settings'));
+  var close = el('palClose'); if(close){ close.setAttribute('title', L('إغلاق','Close')); close.setAttribute('aria-label', L('إغلاق','Close')); }
+  var gear = el('palGear'); if(gear){ gear.setAttribute('title', L('إعدادات الذكاء الحي','Live AI settings')); gear.setAttribute('aria-label', L('إعدادات الذكاء الحي','Live AI settings')); }
+  var mic = el('palMic'); if(mic){ mic.setAttribute('title', L('تكلّم — سؤال واحد','Speak — one question')); mic.setAttribute('aria-label', L('إدخال صوتي','Voice input')); }
+  var send = el('palSend'); if(send){ send.setAttribute('title', L('أرسل','Send')); send.setAttribute('aria-label', L('أرسل','Send')); }
+  var en2 = el('palEnter'); if(en2) en2.textContent = L('إرسال','send');
+  var dlg = el('palWrap') && el('palWrap').querySelector('.palBox');
+  if(dlg) dlg.setAttribute('aria-label', L('مساعد إنفنيتي','Infinity Assistant'));
+  var inp2 = el('palIn');
+  if(inp2) inp2.setAttribute('aria-label', L('سؤالك للمساعد','Your question to the assistant'));
   var hint = el('palHint'); if(hint) hint.textContent = MODE === 'search' ? L('بحث فوري في عطور ومكوّنات المختبر','Instant search across the lab’s perfumes and ingredients') : hintText();
   var inp = el('palIn');
   if(inp) inp.placeholder = MODE === 'search' ? L('اكتب اسم عطر أو دار أو نوتة…','Type a perfume, house or note…') : L('اسألني: أفضل عطر عودي · بديل Sauvage · قارن Khamrah و Layton…','Ask me: best oud · a dupe for Sauvage · compare Khamrah and Layton…');
@@ -8364,7 +8371,10 @@ function webThenDone(q, pend, aiWhy){
   return webLookup(q, mode).then(function(w){
     var idx = CHAT.indexOf(pend);
     var m;
-    if(w && (w.ar || w.en)) m = { kind:'web', w:w, rows:stores };
+    if(w && (w.ar || w.en)){
+      if(mode === 'perfumer' && w.en) w.prefer = 'en';
+      m = { kind:'web', w:w, rows:stores };
+    }
     else if(stores) m = { kind:'stores', rows:stores };
     else m = { kind:'none' };
     if(idx >= 0){
