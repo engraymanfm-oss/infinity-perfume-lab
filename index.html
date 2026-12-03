@@ -1541,6 +1541,9 @@ body.sheetOpenObs .cmpTray{display:none!important}
 @media (max-width:520px){.langBtn{height:34px;min-width:38px;padding:0 7px}.langBtn .lA{font-size:12.5px}.langBtn .lE{font-size:14px}}
 html[dir="ltr"] footer.foot{direction:ltr}
 html[dir="ltr"] .cardName,html[dir="ltr"] .dnaDesc,html[dir="ltr"] .pfBio{letter-spacing:0}
+html[dir="ltr"] .facetLabel{flex-basis:100px;letter-spacing:.04em;white-space:nowrap}
+html[dir="ltr"] .libFilterPanel .facetLabel{flex-basis:100%;white-space:normal}
+@media (max-width:768px){html[dir="ltr"] .facetLabel{flex-basis:100%;white-space:normal}}
 </style>
 </head>
 <body>
@@ -5479,6 +5482,7 @@ var DICT = {
 "أضف للمقارنة": "Add to compare",
 "أضف مكوّنًا": "Add ingredient",
 "أضف مكوّنًا آخر لتبدأ التركيبة": "Add one more ingredient to start the formula",
+"أضف مكوّنًا أو عطرًا": "Add an ingredient or perfume",
 "أضف مكوّنًا أو عطرًا أولًا": "Add an ingredient or perfume first",
 "أضف مكوّنًا ثم حرّك المؤشر ليتغيّر التوازن فعليًا": "Add an ingredient, then move the dial to shift the balance",
 "أعشاب": "Herbs",
@@ -6549,6 +6553,7 @@ var DICT = {
 "لو لابو": "Le Labo",
 "لويس فيتون": "Louis Vuitton",
 "لويوي": "Loewe",
+"ليبدأ التفاعل": "to start the reaction",
 "ليتزيا كوبيبا": "Litsea Cubeba",
 "ليكويدامبار": "Liquidambar",
 "ليكيور البرقوق": "Plum Liqueur",
@@ -6588,7 +6593,7 @@ var DICT = {
 "محسوبة من النوتات والعائلات.": "calculated from the notes and families.",
 "محفوظاتي": "My Saved",
 "مختبر العطور": "Perfume Lab",
-"مختبر العطور · AROMA LAB": "Perfume Lab · AROMA LAB",
+"مختبر العطور · AROMA LAB": "AROMA LAB",
 "مختبر عطور تفاعلي: كتالوج": "An interactive perfume lab: a catalog of",
 "مخزن مظلم": "Dark storage",
 "مدخن": "Smoky",
@@ -6820,19 +6825,19 @@ var RULES = [
     return r === m[2] ? null : m[1] + ' ' + r;
   }],
   [/^من (.+)$/, function(m){ return 'from '+w(m[1]); }],
-  [/^أضف (.+) مع (.+) إلى البيكر$/, function(m){ return 'Add '+m[1]+' with '+m[2]+' to the beaker'; }],
-  [/^أضف (.+) إلى البيكر$/, function(m){ return 'Add '+m[1]+' to the beaker'; }],
-  [/^أضف (.+) إلى المفضلة$/, function(m){ return 'Add '+m[1]+' to favorites'; }],
-  [/^أضف (.+) إلى المقارنة$/, function(m){ return 'Add '+m[1]+' to compare'; }],
-  [/^أضف (.+) للمقارنة$/, function(m){ return 'Add '+m[1]+' to compare'; }],
-  [/^إزالة (.+) من المفضلة$/, function(m){ return 'Remove '+m[1]+' from favorites'; }],
-  [/^إزالة (.+)$/, function(m){ return 'Remove '+m[1]; }],
-  [/^إنقاص نسبة (.+)$/, function(m){ return 'Decrease '+m[1]+"'s share"; }],
-  [/^زيادة نسبة (.+)$/, function(m){ return 'Increase '+m[1]+"'s share"; }],
-  [/^إنقاص (.+)$/, function(m){ return 'Decrease '+m[1]; }],
-  [/^زيادة (.+)$/, function(m){ return 'Increase '+m[1]; }],
-  [/^نسبة (.+)$/, function(m){ return m[1]+' share'; }],
-  [/^نسخ وصفة (.+)$/, function(m){ return 'Copy the recipe of '+m[1]; }],
+  [/^أضف (.+) مع (.+) إلى البيكر$/, function(m){ return 'Add '+w(m[1])+' with '+w(m[2])+' to the beaker'; }],
+  [/^أضف (.+) إلى البيكر$/, function(m){ return 'Add '+w(m[1])+' to the beaker'; }],
+  [/^أضف (.+) إلى المفضلة$/, function(m){ return 'Add '+w(m[1])+' to favorites'; }],
+  [/^أضف (.+) إلى المقارنة$/, function(m){ return 'Add '+w(m[1])+' to compare'; }],
+  [/^أضف (.+) للمقارنة$/, function(m){ return 'Add '+w(m[1])+' to compare'; }],
+  [/^إزالة (.+) من المفضلة$/, function(m){ return 'Remove '+w(m[1])+' from favorites'; }],
+  [/^إزالة (.+)$/, function(m){ return 'Remove '+w(m[1]); }],
+  [/^إنقاص نسبة (.+)$/, function(m){ return 'Decrease '+w(m[1])+"'s share"; }],
+  [/^زيادة نسبة (.+)$/, function(m){ return 'Increase '+w(m[1])+"'s share"; }],
+  [/^إنقاص (.+)$/, function(m){ return 'Decrease '+w(m[1]); }],
+  [/^زيادة (.+)$/, function(m){ return 'Increase '+w(m[1]); }],
+  [/^نسبة (.+)$/, function(m){ return w(m[1])+' share'; }],
+  [/^نسخ وصفة (.+)$/, function(m){ return 'Copy the recipe of '+w(m[1]); }],
   [/^اختر (العطر الأول|العطر الثاني)$/, function(m){ return 'Choose '+(m[1]==='العطر الأول'?'the first perfume':'the second perfume'); }],
   [/^تغيير العطر (الأول|الثاني)$/, function(m){ return 'Change the '+(m[1]==='الأول'?'first':'second')+' perfume'; }],
   [/^اختر (العطر الأول|العطر الثاني) لتبدأ المقارنة$/, function(m){ return 'Choose '+(m[1]==='العطر الأول'?'the first perfume':'the second perfume')+' to start comparing'; }]
