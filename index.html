@@ -1545,6 +1545,206 @@ html[dir="ltr"] .facetLabel{flex-basis:100px;letter-spacing:.04em;white-space:no
 html[dir="ltr"] .libFilterPanel .facetLabel{flex-basis:100%;white-space:normal}
 @media (max-width:768px){html[dir="ltr"] .facetLabel{flex-basis:100%;white-space:normal}}
 </style>
+<style id="assistantCss">
+/* ==================================================================
+   v2.1 · مساعد إنفنيتي (Infinity Assistant) — مختبر العطور
+   خفيف على المعالج: بلا backdrop-filter، حركات transform/opacity فقط
+   ================================================================== */
+#aromaOrb{position:fixed;inset-inline-end:16px;bottom:16px;z-index:120;width:62px;height:62px;border-radius:50%;padding:0;
+  display:grid;place-items:center;cursor:pointer;border:1px solid rgba(240,225,196,.55);
+  background:radial-gradient(circle at 32% 24%,#123a6b 0%,#0a1c34 46%,#050506 100%);
+  box-shadow:0 12px 30px rgba(0,0,0,.62),0 0 0 1px rgba(5,5,6,.6) inset;
+  transition:transform .2s ease,box-shadow .2s ease;will-change:transform}
+#aromaOrb:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 16px 34px rgba(0,0,0,.66)}
+#aromaOrb:active{transform:translateY(0) scale(.98)}
+#aromaOrb:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#aromaOrb svg{width:42px;height:42px;display:block;pointer-events:none}
+#aromaOrb .orbRing{position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(240,225,196,.34);
+  animation:orbPulse 3.6s ease-out infinite;pointer-events:none}
+@keyframes orbPulse{0%{transform:scale(.9);opacity:.85}70%{transform:scale(1.16);opacity:0}100%{opacity:0}}
+body.trayOpen #aromaOrb{bottom:96px}
+@media (max-width:520px){#aromaOrb{width:54px;height:54px;inset-inline-end:12px;bottom:14px}#aromaOrb svg{width:36px;height:36px}body.trayOpen #aromaOrb{bottom:88px}}
+@media (prefers-reduced-motion:reduce){#aromaOrb .orbRing{animation:none}}
+
+#palWrap{position:fixed;inset:0;z-index:520;display:none}
+#palWrap.on{display:block}
+#palWrap[data-notr]{direction:inherit}
+.palBack{position:absolute;inset:0;background:rgba(3,6,12,.86)}
+.palBox{position:relative;max-width:650px;margin:6vh auto 0;display:flex;flex-direction:column;max-height:88vh;
+  background:linear-gradient(178deg,#07203f 0%,#051529 42%,#050506 100%);
+  border:1px solid rgba(240,225,196,.30);border-radius:20px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.05);
+  animation:palUp .2s cubic-bezier(.2,.8,.2,1);contain:layout paint}
+@keyframes palUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.palHead{padding:10px 12px;border-bottom:1px solid rgba(240,225,196,.12);
+  background:linear-gradient(180deg,rgba(11,60,122,.38),rgba(5,21,41,.10))}
+.palTop{display:flex;align-items:center;gap:9px;min-width:0}
+.palIco{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 26%,#123a6b,#050506 90%);border:1px solid rgba(240,225,196,.45);
+  box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.palIco svg{width:30px;height:30px;display:block}
+.palWho{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.palWho b{color:var(--gold);font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.palWho small{color:var(--muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.palTabs{display:inline-flex;gap:2px;background:rgba(5,5,6,.45);border:1px solid rgba(240,225,196,.14);
+  border-radius:99px;padding:3px;margin-inline-start:auto;flex:0 0 auto}
+.palTabs button{border:0;background:transparent;color:var(--sand);font-size:11.5px;padding:5px 11px;border-radius:99px;
+  font-family:inherit;cursor:pointer;transition:background .18s,color .18s;white-space:nowrap}
+.palTabs button.on{background:linear-gradient(180deg,#F6EBD3,#DBCDAF);color:#00224B;font-weight:700}
+.palActs{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.palGear,.micBtn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(240,225,196,.22);
+  background:rgba(5,5,6,.45);color:var(--gold);font-size:13px;line-height:1;cursor:pointer;font-family:inherit}
+.palGear:hover,.micBtn:hover{border-color:var(--gold);background:rgba(11,60,122,.5)}
+.micBtn.rec{background:var(--gold);color:#050506;border-color:var(--gold)}
+.micBtn.off{opacity:.4}
+.palGear.live{color:#9be0b0;border-color:rgba(155,224,176,.55)}
+.palVoice{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px 0}
+.palVoice button{display:inline-flex;align-items:center;gap:6px;background:rgba(8,59,113,.55);border:1px solid rgba(127,178,229,.38);
+  color:var(--sky);border-radius:99px;padding:6px 12px;font-family:inherit;font-size:11.5px;cursor:pointer;flex:0 0 auto}
+.palVoice button:hover{border-color:var(--gold);color:var(--gold)}
+.palVoice button.on{background:linear-gradient(180deg,#F6EBD3,#DBCDAF);border-color:var(--gold);color:#050506;font-weight:700}
+.palVoice .vWave{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
+.palVoice .vWave s{width:2px;height:4px;background:currentColor;border-radius:2px;text-decoration:none;display:block}
+.palVoice button.on .vWave s{animation:vBar .8s ease-in-out infinite}
+.palVoice button.on .vWave s:nth-child(2){animation-delay:.12s}
+.palVoice button.on .vWave s:nth-child(3){animation-delay:.24s}
+.palVoice button.on .vWave s:nth-child(4){animation-delay:.36s}
+@keyframes vBar{0%,100%{height:3px}50%{height:10px}}
+.palVoice .vState{font-size:10.5px;color:var(--muted);line-height:1.5;flex:1 1 120px;min-width:0}
+.palVoice .vState.on{color:var(--gold)}
+.palVoice .vState.bad{color:#e8a3a3}
+.chatLog{display:flex;flex-direction:column;gap:9px;padding:12px 13px;overflow:auto;flex:1 1 auto;min-height:120px;
+  scrollbar-width:thin;overscroll-behavior:contain}
+.chatLog::-webkit-scrollbar{width:6px}
+.chatLog::-webkit-scrollbar-thumb{background:rgba(127,178,229,.26);border-radius:99px}
+.msg{max-width:92%;border-radius:14px;padding:9px 11px;font-size:12.8px;line-height:1.85;border:1px solid rgba(240,225,196,.10);
+  word-break:break-word;overflow-wrap:anywhere}
+.msg.user{align-self:flex-start;background:linear-gradient(135deg,rgba(11,60,122,.95),rgba(0,34,75,.9));color:#fff;
+  border-color:rgba(240,225,196,.22)}
+.msg.bot{align-self:flex-end;background:rgba(8,59,113,.34);color:var(--txt)}
+.msg.bot b{color:var(--gold)}
+.msg ul{margin:5px 0 0;padding-inline-start:17px}
+.msg li{margin-bottom:3px}
+.msg a{color:var(--sky);text-decoration:none}
+.msg a:hover{color:var(--gold)}
+.msg .meta{display:block;margin-top:6px;font-size:9.5px;color:var(--muted);line-height:1.6}
+.msg .sysNote{display:block;font-size:11px;color:var(--muted);line-height:1.8}
+.msg .aiErr{border-radius:10px;background:rgba(122,40,40,.25);border:1px solid rgba(232,163,163,.4);color:#f0cfcf;
+  font-size:10.5px;line-height:1.7;padding:7px 9px;margin-top:6px}
+.typing{display:inline-block;color:var(--gold);letter-spacing:3px;animation:tPulse 1.1s infinite}
+@keyframes tPulse{0%,100%{opacity:.35}50%{opacity:1}}
+.msgSay{margin-top:6px;background:rgba(8,59,113,.4);border:1px solid rgba(127,178,229,.32);color:var(--gold);
+  border-radius:99px;padding:2px 10px;font-family:inherit;font-size:10.5px;cursor:pointer}
+.msgSay:hover,.msgSay.on{border-color:var(--gold);color:#fff}
+.chatChips{display:flex;gap:6px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none;flex:0 0 auto}
+.chatChips::-webkit-scrollbar{display:none}
+.chatChips button{background:rgba(8,59,113,.45);border:1px solid rgba(127,178,229,.32);color:var(--sky);border-radius:99px;
+  padding:6px 11px;font-family:inherit;font-size:11px;cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:border-color .16s,color .16s}
+.chatChips button:hover{border-color:var(--gold);color:var(--gold)}
+.palFoot{padding:8px 12px 10px;border-top:1px solid rgba(240,225,196,.10);background:rgba(5,5,6,.35)}
+.palCompose{display:flex;align-items:center;gap:8px;background:rgba(5,5,6,.55);border:1px solid rgba(240,225,196,.18);
+  border-radius:14px;padding:4px 4px 4px 12px}
+.palCompose:focus-within{border-color:rgba(240,225,196,.5)}
+.palCompose input{flex:1 1 auto;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:13px;padding:9px 0;font-family:inherit}
+.palCompose input::placeholder{color:rgba(222,214,194,.42)}
+.palSend{width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;border:1px solid rgba(240,225,196,.4);
+  background:linear-gradient(180deg,#F6EBD3,#DBCDAF);color:#00224B;font-size:15px;cursor:pointer;font-weight:700}
+.palSend:active{transform:translateY(1px)}
+.palFootBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:9.5px;color:var(--muted)}
+.palFootBar kbd{background:rgba(240,225,196,.10);border:1px solid rgba(240,225,196,.16);border-radius:4px;padding:0 4px;font-size:9px}
+.palHint{color:var(--gold);text-align:end;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palBody{display:none;flex:1 1 auto;overflow:auto;padding:6px 0;min-height:120px}
+.palWrapSearch .palBody{display:block}
+.palWrapSearch .chatLog,.palWrapSearch .chatChips{display:none}
+.palGrp{color:var(--muted);font-size:10px;letter-spacing:1px;padding:10px 14px 4px}
+.palRow{display:flex;align-items:center;gap:10px;padding:8px 13px;cursor:pointer;width:100%;text-align:start;
+  border:0;background:transparent;border-inline-start:2px solid transparent;color:inherit;font-family:inherit}
+.palRow:hover,.palRow:focus-visible{background:rgba(11,60,122,.32);border-inline-start-color:var(--gold);outline:0}
+.palRow img{width:30px;height:38px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.plTx{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.plTx b{color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plTx small{color:var(--muted);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plRate{flex:0 0 auto;color:var(--gold);font-size:10.5px;direction:ltr;unicode-bidi:isolate}
+.palEmpty{padding:18px 14px;color:var(--muted);font-size:12px;line-height:1.8}
+
+/* ---------- بطاقة عطر داخل المحادثة ---------- */
+.pcCard{display:flex;gap:11px;align-items:flex-start}
+.pcImg{width:66px;height:86px;object-fit:contain;flex:0 0 auto;border-radius:10px;background:rgba(5,5,6,.35);
+  border:1px solid rgba(240,225,196,.12);padding:3px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.pcTx{min-width:0;flex:1 1 auto}
+.pcName{display:block;color:#fff;font-size:14px;font-weight:700;line-height:1.35}
+.pcBrand{display:block;color:var(--gold);font-size:10.5px;letter-spacing:.02em;margin-top:1px}
+.pcMeta{display:flex;flex-wrap:wrap;gap:4px 9px;color:var(--muted);font-size:10px;margin-top:5px}
+.pcMeta bdi{color:var(--gold);font-weight:700}
+.pcLayer{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:10px}
+.pcLayer i{font-style:normal;color:var(--muted);min-width:48px}
+.palNote{display:inline-block;background:rgba(240,225,196,.07);border:1px solid rgba(240,225,196,.14);border-radius:99px;
+  padding:1px 7px;color:var(--sand);font-size:9.5px;line-height:1.6}
+.pcActs{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.pcActs button{background:rgba(8,59,113,.45);border:1px solid rgba(127,178,229,.32);color:var(--gold);border-radius:99px;
+  padding:4px 10px;font-family:inherit;font-size:10px;cursor:pointer}
+.pcActs button:hover{border-color:var(--gold);background:rgba(11,60,122,.6)}
+.pcActs button.pri{background:linear-gradient(180deg,#F6EBD3,#DBCDAF);color:#00224B;border-color:var(--gold);font-weight:700}
+.pcDesc{margin-top:8px;font-size:11.5px;line-height:1.8;color:var(--sand)}
+
+/* ---------- جدول المقارنة ---------- */
+.cmpT{width:100%;border-collapse:collapse;font-size:10.5px;margin:4px 0 2px;table-layout:fixed}
+.cmpT th,.cmpT td{padding:5px 4px;border-bottom:1px solid rgba(240,225,196,.10);text-align:start;vertical-align:top;line-height:1.6}
+.cmpT thead th{color:var(--gold);font-size:11px}
+.cmpT td:first-child,.cmpT th:first-child{color:var(--muted);width:30%}
+.cmpT td:not(:first-child){color:var(--sand)}
+.cmpT .win{color:var(--gold);font-weight:700}
+.cmpWin{margin-top:7px;font-size:11px;color:var(--sky);line-height:1.8}
+
+/* ---------- نتيجة الويب ---------- */
+.webHead{display:block;color:var(--gold);font-size:12px;line-height:1.8;margin-bottom:6px}
+.webHit b{display:block;color:#fff;font-size:12.5px;line-height:1.5}
+.webHit p{margin:5px 0 6px;font-size:11.5px;line-height:1.85;color:var(--sand)}
+.webHit a{font-size:10.5px}
+.stores{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.stores a{background:rgba(8,59,113,.45);border:1px solid rgba(127,178,229,.34);color:var(--gold);border-radius:99px;
+  padding:4px 10px;font-size:10.5px;text-decoration:none}
+.stores a:hover{border-color:var(--gold);background:rgba(11,60,122,.6)}
+.webNote{display:block;margin-top:7px;font-size:10px;color:var(--muted);line-height:1.7}
+
+/* ---------- الإعدادات ---------- */
+.aiSet{display:none;padding:10px 14px 16px;overflow:auto;max-height:66vh}
+.aiSet.on{display:block}
+#palWrap.setOpen .chatLog,#palWrap.setOpen .chatChips,#palWrap.setOpen .palFoot,#palWrap.setOpen .palBody,#palWrap.setOpen .palVoice{display:none}
+.aiSet h3{color:var(--gold);font-size:14px;display:flex;align-items:center;gap:8px;margin:4px 0 6px;font-weight:700}
+.aiSet .x{margin-inline-start:auto;background:rgba(5,5,6,.5);border:1px solid rgba(127,178,229,.36);color:var(--gold);
+  border-radius:8px;padding:3px 9px;font-family:inherit;font-size:11px;cursor:pointer}
+.aiSet .back{background:rgba(8,59,113,.55);border:1px solid rgba(127,178,229,.36);color:var(--gold);border-radius:99px;
+  padding:4px 11px;font-family:inherit;font-size:10.5px;cursor:pointer;margin-bottom:8px}
+.aiSet p{color:var(--sand);font-size:11px;line-height:1.8;margin:0 0 8px}
+.aiSet label{display:block;color:var(--sky);font-size:10.5px;margin:9px 0 4px}
+.aiSet input[type=text],.aiSet input[type=password],.aiSet select{width:100%;background:rgba(5,5,6,.55);
+  border:1px solid rgba(240,225,196,.18);border-radius:10px;padding:8px 10px;color:#fff;font-family:inherit;font-size:12px;outline:0}
+.aiSet input:focus,.aiSet select:focus{border-color:rgba(240,225,196,.55)}
+.aiSet .row{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.aiSet .row button,.aiSet .row a{flex:1 1 120px;text-align:center;border-radius:10px;padding:8px 10px;font-family:inherit;
+  font-size:11px;cursor:pointer;text-decoration:none}
+.aiSet .save{background:linear-gradient(180deg,#F6EBD3,#DBCDAF);border:1px solid var(--gold);color:#00224B;font-weight:700}
+.aiSet .ghost{background:rgba(5,5,6,.4);border:1px solid rgba(127,178,229,.36);color:var(--gold)}
+.aiSet .danger{background:transparent;border:1px solid rgba(222,214,194,.28);color:var(--sand)}
+.aiSet .st{font-size:10.5px;color:var(--muted);margin-top:9px;line-height:1.7;display:block}
+.aiSet .st.ok{color:#9be0b0}
+.aiSet .st.bad{color:#e8a3a3}
+.aiSet .aiHint{font-size:10px;color:var(--muted);line-height:1.7;margin:4px 0 0}
+.aiSet .vChk{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--sand);font-size:11px}
+.aiSet .vChk input{width:16px;height:16px;accent-color:#DBCDAF}
+
+@media (max-width:640px){
+  .palBox{margin:2.5vh 7px 0;max-height:94vh;border-radius:16px}
+  .chatLog{padding:10px 10px}
+  .msg{max-width:96%;font-size:12.4px}
+  .palWho b{font-size:13.5px}
+  .palWho small{font-size:9.5px}
+  .palTabs button{padding:5px 9px;font-size:10.5px}
+  .palActs{gap:4px}
+  .palGear,.micBtn{width:28px;height:28px}
+}
+</style>
 </head>
 <body>
 <!-- ===== v1.8.2 · الانترو الصوتي: #splash ثابت في رأس الصفحة، وعنصر الصوت
@@ -2730,6 +2930,7 @@ function openSheet(id){
         <button class="btn ghost" data-close-sheet>إغلاق</button>
       </div>
       <div class="sheetExtra">
+        <button class="xbtn" type="button" data-aiask="${p.id}">✦ اسأل إنفنيتي عن هذا</button>
         <button class="xbtn" type="button" data-dupe="${p.id}">🔍 اعرض عطور تشبهه</button>
         <button class="xbtn" type="button" data-cmp="${p.id}" aria-pressed="false">⚖️ قارن عطرين</button>
         <button class="xbtn" type="button" data-layer="${p.id}">✨ وش أرش فوق عطري؟</button>
@@ -7154,6 +7355,1408 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 else start();
 })();
 
+</script>
+<script id="assistantJs">
+/* ==================================================================
+   v2.1 · مساعد إنفنيتي (Infinity Assistant) — مختبر العطور
+   نفس فكرة منصة إنفنيتي: محادثة + بحث + محادثة صوتية مباشرة + ذكاء حي
+   اختلافان: شعار زجاجة عطر، وتخصص حصري في العطور (Strict Perfume Scope)
+   ================================================================== */
+(function(){
+'use strict';
+if(window.__aromaAIloaded) return;
+window.__aromaAIloaded = 1;
+
+var LS_CFG = 'aroma_ai_cfg';
+var LS_VOICE = 'aroma_voice_cfg';
+
+/* ---------------- اللغة ---------------- */
+function isEN(){ try{ return !!(window.I18N && window.I18N.en()); }catch(e){ return false; } }
+function L(ar,en){ return isEN() ? en : ar; }
+function T(s){ try{ return (window.I18N && s) ? window.I18N.t(String(s)) : String(s); }catch(e){ return String(s); } }
+function langTag(){ return isEN() ? 'en' : 'ar'; }
+function esc0(s){
+  if(typeof esc === 'function') return esc(String(s == null ? '' : s));
+  return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; });
+}
+function N(s){
+  var t;
+  try{ t = (typeof norm === 'function') ? norm(String(s == null ? '' : s)) : String(s == null ? '' : s).toLowerCase(); }
+  catch(e){ t = String(s == null ? '' : s).toLowerCase(); }
+  return t.replace(/[^\u0600-\u06FFa-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function fmtN(n){ try{ return (typeof fmt === 'function') ? fmt(n) : String(n); }catch(e){ return String(n); } }
+function img(p){ try{ if(typeof imgOf === 'function') return imgOf(p.id); }catch(e){} return 'img/'+p.id+'.webp'; }
+function data(){ return (typeof DATA !== 'undefined' && DATA) ? DATA : []; }
+function mats(){ return (typeof MATS !== 'undefined' && MATS) ? MATS : []; }
+function layerNotes2(p,l){
+  try{ if(typeof layerNotes === 'function') return layerNotes(p,l); }catch(e){}
+  return (p.nt||[]).filter(function(x){ return x[1] === l; }).map(function(x){ return x[0]; });
+}
+function famName(p){
+  try{
+    var fam = (typeof FAM !== 'undefined' && FAM[p.nt && p.nt[0] ? p.nt[0][2] : 14]) || 'متنوع';
+    var lab = (typeof FAMLABEL !== 'undefined' && FAMLABEL[fam]) || fam;
+    return isEN() ? T(lab) : lab;
+  }catch(e){ return L('متنوّع','Balanced'); }
+}
+function genderTxt(p){
+  if(p.g === 'men') return L('رجالي','Men');
+  if(p.g === 'women') return L('نسائي','Women');
+  return L('للجنسين','Unisex');
+}
+function seasonTxt(p){
+  var se = p.se || {};
+  var sum = (se.w||0)+(se.sp||0)+(se.su||0)+(se.f||0);
+  if(!sum) return '';
+  var arr = [[L('الشتاء','Winter'),se.w||0],[L('الربيع','Spring'),se.sp||0],[L('الصيف','Summer'),se.su||0],[L('الخريف','Autumn'),se.f||0]];
+  arr.sort(function(a,b){ return b[1]-a[1]; });
+  return arr[0][0] + (arr[1][1] > 22 ? ' · ' + arr[1][0] : '');
+}
+function noteChip(n){ return '<span class="palNote">' + esc0(isEN() ? T(n) : n) + '</span>'; }
+function noteName(n){ return isEN() ? T(n) : String(n); }
+
+/* ---------------- فهرس البيانات (يُبنى مرة واحدة عند أول فتح) ---------------- */
+var IX = null;
+function index(){
+  if(IX) return IX;
+  IX = { names:[], brands:new Map(), notes:new Map() };
+  var i, j, p, k;
+  for(i=0;i<data().length;i++){
+    p = data()[i];
+    IX.names.push({ p:p, n:N(p.n), b:N(p.b), ba:N(p.bAr) });
+    if(p.b){ k = N(p.b); if(k) brandAdd(k, p.b, p.bAr, p); }
+    if(p.bAr){ k = N(p.bAr); if(k) brandAdd(k, p.bAr, p.bAr, p); }
+    for(j=0;j<(p.nt||[]).length;j++){
+      k = N(p.nt[j][0]);
+      if(!k) continue;
+      if(!IX.notes.has(k)) IX.notes.set(k, { key:k, label:p.nt[j][0], ps:[] });
+      IX.notes.get(k).ps.push(p);
+    }
+  }
+  for(i=0;i<mats().length;i++){
+    k = N(mats()[i].n);
+    if(!k) continue;
+    if(!IX.notes.has(k)) IX.notes.set(k, { key:k, label:mats()[i].n, ps:[], mat:mats()[i] });
+  }
+  return IX;
+}
+function brandAdd(k, en, ar, p){
+  if(!IX.brands.has(k)) IX.brands.set(k, { key:k, en:en, ar:ar, ps:[] });
+  IX.brands.get(k).ps.push(p);
+}
+function hasPhrase(qn, key){
+  if(!key || key.length < 2) return false;
+  return (' ' + qn + ' ').indexOf(' ' + key + ' ') >= 0;
+}
+function namesIn(q){
+  var ix = index(), qn = N(q), padded = ' ' + qn + ' ', hits = [], i, it, at, cq, ck;
+  for(i=0;i<ix.names.length;i++){
+    it = ix.names[i];
+    if(!it.n || it.n.length < 3) continue;
+    at = padded.indexOf(' ' + it.n + ' ');
+    if(at < 0){
+      cq = padded.replace(/ /g,''); ck = it.n.replace(/ /g,'');
+      if(ck.length >= 7 && cq.indexOf(ck) >= 0) at = 0;
+    }
+    if(at >= 0) hits.push({ p:it.p, at:at, len:it.n.length });
+  }
+  hits.sort(function(a,b){ return a.at - b.at || b.len - a.len; });
+  var out = [];
+  for(i=0;i<hits.length;i++){
+    var h = hits[i];
+    if(out.some(function(o){ return o.p === h.p; })) continue;
+    if(out.some(function(o){ return o.at <= h.at && o.at + o.len >= h.at + h.len && o.len > h.len; })) continue;
+    out.push(h);
+  }
+  return out.map(function(h){ return h.p; });
+}
+function brandsIn(q){
+  var ix = index(), qn = N(q), out = [];
+  ix.brands.forEach(function(v,k){ if(k.length >= 3 && hasPhrase(qn,k)) out.push(v); });
+  return out;
+}
+function notesIn(q){
+  var ix = index(), qn = N(q), out = [];
+  ix.notes.forEach(function(v,k){ if(k.length >= 3 && hasPhrase(qn,k)) out.push(v); });
+  out.sort(function(a,b){ return b.ps.length - a.ps.length; });
+  return out;
+}
+
+/* ---------------- عائلات ونوايا ---------------- */
+var FAMWORDS = [
+  ['خشبي', /خشبي|أخشاب|اخشاب|wood|woody/],
+  ['شرقي', /شرقي|oriental/],
+  ['زهري', /زهري|زهور|floral/],
+  ['حمضي', /حمضي|حمضيات|citrus/],
+  ['أروماتيك', /اروماتيك|أروماتك|aromatic/],
+  ['فوجير', /فوجير|fougere/],
+  ['تشيبر', /تشيبر|chypre/],
+  ['جورماند', /جورماند|غورماند|gourmand/],
+  ['جلدي', /جلدي|جلود|leather/],
+  ['مائي', /مائي|aquatic|marine/],
+  ['مسكي', /مسكي|musk/],
+  ['حار', /حار|توابل|spicy|spice/],
+  ['عنبري', /عنبري|amber/],
+  ['فاكهي', /فاكهي|فواكه|fruity/],
+  ['عود', /عودي|oud|oudy/],
+  ['ترابي', /ترابي|earthy/],
+  ['بودري', /بودري|powdery/],
+  ['بلسمي', /بلسمي|balsamic/]
+];
+function famIn(q){
+  var nq = N(q);
+  for(var i=0;i<FAMWORDS.length;i++){ if(FAMWORDS[i][1].test(nq)) return FAMWORDS[i][0]; }
+  return null;
+}
+var PERF_RE = /(عطر|عطور|عطري|عطريه|نوت|نوته|نوتات|مسك|عود|عنبر|ورد|ياسمين|فانيل|فانيلا|خشب|أخشاب|اخشاب|حمضيات|زهري|شرقي|جورماند|غورماند|جلدي|مائي|بودري|تشيبر|فوجير|ارومات|أرومات|توابل|حار|مسكي|عنبري|فاكهي|ترابي|بلسمي|ريحان|زعفران|برغموت|صندل|باتشولي|فيتيفر|لافندر|مصمم عطور|مصممه عطور|مصمم العطر|من صمم|دار عطور|دور عطور|تركيز|ثبات|فوحان|بخور|بيكر|خلطه|خلطة|دمج|بديل|ديوب|ايفيور|بارفان|perfume|fragrance|parfum|scent|cologne|eau de|edt|edp|oud|amber|musk|rose|jasmine|vanilla|sandalwood|patchouli|vetiver|sillage|longevity|layering|dupe|perfumer|flanker|decant|sample)/i;
+var OFF_RE = /(برشلون|ريال مدريد|مبار[اةه]|هداف|الدوري|كورة|كره القدم|football|soccer|barcelona|سياس[ةه]|انتخابات|رئيس|رئيسة|وزير|حكوم[ةه]|عاصم[ةه]|دول[ةه]|اقتصاد|بيتكوين|bitcoin|اسهم|أأسهم|بورص[ةه]|طقس|امطار|أمطار|برمج[ةه]|كود|javascript|python|html|css|سيرفر|بريد|ايميل|فيلم|مسلسل|انمي|أنمي|لعبة|لعبه|موسيقى|اغني[ةه]|أغنية|صح[ةه]|دواء|مرض|طبيب|دين|صلاه|صلاة|قران|قرآن|حديث شريف|تاريخ|جغرافيا|رياضيات|معادلة|فيزياء|كيمياء|سيار[ةه]|سفر|فندق|طيران|وظيف[ةه]|راتب|جامع[ةه]|دراس[ةه]|امتحان|زواج|اطفال|أطفال|طبخ|اكل|أكل|مطعم|قهو[ةه]|هاتف|جوال|ايفون|iphone|samsung|كمبيوتر|لابتوب|chatgpt|openai|javascript|excel|bitcoin)/i;
+function scopeOf(q){
+  var perf = PERF_RE.test(String(q || ''));
+  var off = OFF_RE.test(N(q));
+  if(perf) return 'perfume';
+  if(off) return 'off';
+  return 'unknown';
+}
+
+/* ---------------- شعار الزجاجة (SVG) ---------------- */
+var uid = 0;
+function logoSVG(size){
+  uid++;
+  var a = 'ag' + uid, b = 'ab' + uid, c = 'al' + uid, d = 'ah' + uid;
+  return '<svg viewBox="0 0 64 64" role="img" aria-hidden="true" width="' + (size||42) + '" height="' + (size||42) + '" xmlns="http://www.w3.org/2000/svg">'
+    + '<defs>'
+    + '<linearGradient id="' + a + '" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FBF3E2"/><stop offset="0.55" stop-color="#DCC08A"/><stop offset="1" stop-color="#A57F45"/></linearGradient>'
+    + '<linearGradient id="' + b + '" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#1B4C86"/><stop offset="0.5" stop-color="#0B2B52"/><stop offset="1" stop-color="#06101F"/></linearGradient>'
+    + '<linearGradient id="' + c + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E3B4E"/><stop offset="1" stop-color="#5A2233"/></linearGradient>'
+    + '<radialGradient id="' + d + '" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7FB2E5" stop-opacity="0.32"/><stop offset="1" stop-color="#7FB2E5" stop-opacity="0"/></radialGradient>'
+    + '</defs>'
+    + '<circle cx="32" cy="32" r="30" fill="url(#' + d + ')"/>'
+    + '<rect x="26" y="7" width="12" height="9" rx="2.6" fill="url(#' + a + ')"/>'
+    + '<rect x="29.6" y="15.4" width="4.8" height="4.6" fill="url(#' + a + ')" opacity="0.85"/>'
+    + '<path d="M21.5 25.5c0-3.1 2.6-5.3 5.6-5.3h9.8c3 0 5.6 2.2 5.6 5.3v19.6c0 5-3.9 9-8.8 9h-3.4c-4.9 0-8.8-4-8.8-9z" fill="url(#' + b + ')" stroke="url(#' + a + ')" stroke-width="1.5"/>'
+    + '<path d="M23.4 39.4h17.2v5.6c0 4.2-3.3 7.6-7.5 7.6h-2.2c-4.2 0-7.5-3.4-7.5-7.6z" fill="url(#' + c + ')"/>'
+    + '<path d="M23.4 39.4h17.2" stroke="#F0E1C4" stroke-opacity="0.45" stroke-width="0.8"/>'
+    + '<path d="M24.6 30.2c1.9-2.1 4.3-2.9 6.6-2" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+    + '<path d="M47.2 16.6l1.5 3.9 3.9 1.5-3.9 1.5-1.5 3.9-1.5-3.9-3.9-1.5 3.9-1.5z" fill="#FBF3E2" opacity="0.92"/>'
+    + '<circle cx="15.6" cy="20.4" r="1.7" fill="#E8C66A" opacity="0.9"/>'
+    + '<circle cx="17.4" cy="46.8" r="1.2" fill="#F0E1C4" opacity="0.6"/>'
+    + '</svg>';
+}
+
+/* ---------------- إعدادات الذكاء الحي ---------------- */
+var PROVIDERS = [
+  { id:'gemini', n:'Google Gemini', kind:'gemini', base:'https://generativelanguage.googleapis.com/v1beta', model:'gemini-2.5-flash', key:'https://aistudio.google.com/apikey',
+    freeAr:'مفتاح مجاني بلا بطاقة', freeEn:'Free key, no card', noteAr:'API أصلي · يقرأ موديلات مفتاحك تلقائيًا.', noteEn:'Native API · discovers your key’s models automatically.' },
+  { id:'groq', n:'Groq', kind:'openai', base:'https://api.groq.com/openai/v1', model:'openai/gpt-oss-120b', key:'https://console.groq.com/keys',
+    freeAr:'طبقة مجانية بلا بطاقة', freeEn:'Free tier, no card', noteAr:'استدلال فائق السرعة.', noteEn:'Very fast inference.' },
+  { id:'openrouter', n:'OpenRouter', kind:'openai', base:'https://openrouter.ai/api/v1', model:'google/gemma-4-31b-it:free', key:'https://openrouter.ai/keys',
+    freeAr:'موديلات :free مجانية', freeEn:'Free :free models', noteAr:'أبقِ لاحقة :free على الموديل المجاني.', noteEn:'Keep the :free suffix for a free model.' },
+  { id:'mistral', n:'Mistral', kind:'openai', base:'https://api.mistral.ai/v1', model:'mistral-small-latest', key:'https://console.mistral.ai/api-keys/',
+    freeAr:'طبقة مجانية للتجربة', freeEn:'Free trial tier', noteAr:'موديلات أوروبية سريعة.', noteEn:'Fast European models.' },
+  { id:'cerebras', n:'Cerebras', kind:'openai', base:'https://api.cerebras.ai/v1', model:'llama-3.3-70b', key:'https://cloud.cerebras.ai/',
+    freeAr:'طبقة مجانية بلا بطاقة', freeEn:'Free tier, no card', noteAr:'أسرع استدلال للنماذج المفتوحة.', noteEn:'Fastest open-model inference.' },
+  { id:'custom', n:'Custom OpenAI-Compatible', kind:'openai', base:'', model:'', key:'',
+    freeAr:'أي خدمة تدعم /chat/completions', freeEn:'Any /chat/completions service', noteAr:'أدخل Base URL كاملًا واسم الموديل.', noteEn:'Enter the full Base URL and model name.' }
+];
+function aiCfg(){
+  var o = {};
+  try{ o = JSON.parse(localStorage.getItem(LS_CFG) || '{}') || {}; }catch(e){ o = {}; }
+  var pid = o.pid || 'gemini';
+  var P = null;
+  for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === pid){ P = PROVIDERS[i]; break; } }
+  if(!P) P = PROVIDERS[0];
+  return { pid:P.id, kind:P.kind, base:String(o.base || P.base || '').trim(), model:String(o.model || P.model || '').trim(), key:String(o.key || '').trim() };
+}
+function aiSave(c){
+  try{ localStorage.setItem(LS_CFG, JSON.stringify({ pid:c.pid, base:c.base, model:c.model, key:c.key })); }catch(e){}
+}
+function aiReady(){
+  var c = aiCfg();
+  return !!(c.base && c.model && c.key);
+}
+function aiLabel(){
+  var c = aiCfg();
+  var P = PROVIDERS[0];
+  for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === c.pid) P = PROVIDERS[i]; }
+  return P.n + (c.model ? ' · ' + c.model : '');
+}
+function aiErr(e){
+  var m = String((e && e.message) || e || '');
+  if(typeof navigator !== 'undefined' && navigator.onLine === false) return L('لا يوجد اتصال بالإنترنت','No internet connection');
+  if(/API key not valid|API_KEY_INVALID|invalid api key|401/i.test(m)) return L('المفتاح غير صالح — تحقّق منه في ⚙','Invalid API key — check it in ⚙');
+  if(/429|quota|RESOURCE_EXHAUSTED|rate limit/i.test(m)) return L('تجاوزت حصة المزوّد الآن — أعد المحاولة بعد دقيقة','Provider quota reached — try again in a minute');
+  if(/403|PERMISSION_DENIED/i.test(m)) return L('المفتاح ما عنده صلاحية على هذا الموديل','This key has no access to that model');
+  if(/404|not found|not supported|not available/i.test(m)) return L('الموديل غير متاح لحسابك الآن','Model unavailable for your account');
+  if(/Failed to fetch|NetworkError|Load failed|Network request failed/i.test(m)) return L('تعذر الوصول إلى المزوّد من هذه الشبكة','Could not reach the provider from this network');
+  if(/CORS|blocked by|Mixed Content/i.test(m)) return L('المتصفح حجب الطلب (CORS)','The browser blocked the request (CORS)');
+  if(/timeout|aborted|AbortError/i.test(m)) return L('انتهى وقت الطلب قبل الرد','The request timed out');
+  return m.replace(/\s+/g,' ').slice(0,140) || L('خطأ غير معروف','Unknown error');
+}
+var GEM_CACHE = null;
+function geminiModels(key){
+  if(GEM_CACHE && GEM_CACHE.key === key) return Promise.resolve(GEM_CACHE.list);
+  var ctl = null, t = null;
+  try{ ctl = new AbortController(); t = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 9000); }catch(e){ ctl = null; }
+  var opt = {}; if(ctl) opt.signal = ctl.signal;
+  return fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key) + '&pageSize=100', opt)
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ if(!r.ok) throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); return d; }); })
+    .then(function(d){
+      var list = (d.models || []).filter(function(m){ return (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0; })
+        .map(function(m){ return String(m.name || '').replace('models/',''); })
+        .filter(function(n){ return /^gemini/.test(n); });
+      var score = function(n){ return /2\.5-flash(?!-lite)/.test(n) ? 0 : (/2\.0-flash(?!-lite)/.test(n) ? 1 : (/flash-lite/.test(n) ? 2 : (/2\.5-pro/.test(n) ? 3 : (/flash/.test(n) ? 4 : 5)))); };
+      list.sort(function(a,b){ return score(a) - score(b) || a.length - b.length; });
+      if(list.length) GEM_CACHE = { key:key, list:list };
+      return list;
+    })
+    .catch(function(){ GEM_CACHE = { key:key, list:[] }; return []; })
+    .then(function(list){ try{ clearTimeout(t); }catch(e){} return list; });
+}
+function sysPrompt(){
+  var c = aiCfg();
+  var base = L(
+    'أنت «مساعد إنفنيتي» (Infinity Assistant) داخل «مختبر العطور — The ∞ Engineer». تخصصك حصري في العطور وعالمها فقط: النوتات، العائلات العطرية، المصممون والأنوف، دور العطور، التركيز والثبات والفوحان، التركيبات والدمج والطبقات، البدائل (Dupes)، الأسعار ومواقع الشراء الموثوقة، والتوصيات العطرية.\n' +
+    'قواعد صارمة لا تُخالَف:\n' +
+    '1) إذا كان السؤال خارج عالم العطور (رياضة، سياسة، أخبار، برمجة، طب، دين، جغرافيا، طقس، أو أي موضوع آخر) فاعتذر بلطف وقل إن تخصصك حصري في العطور، ولا تجب ولا تبحث إطلاقًا.\n' +
+    '2) لا تستخدم البحث (Google Search) ولا أي أداة بحث إلا في موضوع عطري صريح.\n' +
+    '3) اعتمد أولًا على بيانات مختبر العطور المرفقة في السياق، واذكر اسم العطر كما هو في البيانات.\n' +
+    '4) إذا لم تجد المعلومة في بيانات المختبر واعتمدت على معرفتك أو بحثك في الإنترنت، فابدأ ردك حرفيًا بهذه العبارة: «ما حصلت المعلومة في مختبر العطور ولكن بحثت لك في الإنترنت ووجدت:»\n' +
+    '5) أجب بالعربية الفصحى المبسطة بلمسة سعودية خفيفة، بإيجاز ونقاط قصيرة، ولا تخترع أرقامًا أو أسعارًا أو نوتات غير موجودة.',
+    'You are “Infinity Assistant” inside “The ∞ Engineer — Infinity Perfume Lab”. Your expertise is exclusively perfume and its world: notes, fragrance families, perfumers and noses, perfume houses, concentration, longevity and sillage, blending and layering, dupes, prices and trusted retailers, and perfume recommendations.\n' +
+    'Strict rules that must never be broken:\n' +
+    '1) If the question is outside the perfume world (sports, politics, news, programming, medicine, religion, geography, weather, or anything else), politely decline and say your scope is strictly perfume; do not answer and do not search at all.\n' +
+    '2) Never use Google Search or any search tool for anything except an explicitly perfume-related topic.\n' +
+    '3) Rely first on the Infinity Perfume Lab data in the attached context, and use perfume names exactly as they appear there.\n' +
+    '4) If the answer is not in the lab data and you rely on your own knowledge or an internet search, begin your reply with exactly: “I couldn\'t find that in Infinity Perfume Lab, so I searched the internet and found:”\n' +
+    '5) Answer in clear, concise English with short bullet points, and never invent numbers, prices, or notes that are not in the data.'
+  );
+  return base;
+}
+function ctxText(q){
+  var parts = [];
+  parts.push(L('عدد عطور المختبر: ','Perfumes in the lab: ') + fmtN(data().length) + L(' عطرًا · ',' · ') + fmtN(mats().length) + L(' مكوّنًا عطريًا',' perfume ingredients'));
+  if(ITEM){
+    parts.push(L('العطر المفتوح الآن: ','Perfume currently open: ') + ITEM.n + ' — ' + ITEM.b + ' | ' + L('العائلة: ','Family: ') + ITEM.f + ' | ' + L('التقييم: ','Rating: ') + ITEM.r + '/5 | ' +
+      L('الهرم: افتتاحية ','Pyramid: top ') + layerNotes2(ITEM,0).slice(0,6).join('، ') + L(' · قلب ',' · heart ') + layerNotes2(ITEM,1).slice(0,6).join('، ') + L(' · قاعدة ',' · base ') + layerNotes2(ITEM,2).slice(0,6).join('، '));
+  }
+  var ps = namesIn(q).slice(0,2);
+  ps.forEach(function(p){
+    parts.push(L('عطر مطابق لسؤاله: ','Perfume matching the question: ') + p.n + ' — ' + p.b + ' (' + p.y + ') | ' + L('العائلة: ','family: ') + p.f + ' | ' + L('الأكوردات: ','accords: ') + (p.ac||[]).slice(0,6).join('، ') +
+      ' | ' + L('الافتتاحية: ','top: ') + layerNotes2(p,0).slice(0,5).join('، ') + ' | ' + L('القلب: ','heart: ') + layerNotes2(p,1).slice(0,5).join('، ') + ' | ' + L('القاعدة: ','base: ') + layerNotes2(p,2).slice(0,5).join('، '));
+  });
+  return parts.join('\n');
+}
+function histText(){
+  var out = [];
+  for(var i=Math.max(0, HIST.length - 6); i<HIST.length; i++){ if(HIST[i].text) out.push(HIST[i]); }
+  return out;
+}
+function aiCall(q){
+  var c = aiCfg();
+  if(!aiReady()) return Promise.reject(new Error('no-key'));
+  var hist = histText();
+  var sys = sysPrompt() + '\n\n' + L('[سياق مختبر العطور الحالي — اعتمد عليه أولًا]','[Current Infinity Perfume Lab context — rely on this first]') + '\n' + ctxText(q);
+  if(c.pid === 'gemini') return gemNative(q, c, sys, hist);
+  return openaiCall(q, c, sys, hist);
+}
+function gemNative(q, c, sys, hist){
+  var base = (c.base || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/,'');
+  var contents = hist.map(function(m){ return { role: m.role === 'user' ? 'user' : 'model', parts:[{ text:m.text }] }; });
+  contents.push({ role:'user', parts:[{ text:q }] });
+  return geminiModels(c.key).then(function(live){
+    var models = [c.model].filter(Boolean);
+    (live || []).forEach(function(m){ if(models.indexOf(m) < 0 && models.length < 4) models.push(m); });
+    if(!models.length) models = ['gemini-2.5-flash'];
+    var lastErr = null;
+    var attempt = function(i, grounding){
+      if(i >= models.length) return Promise.reject(lastErr || new Error(L('تعذر الاتصال بـGemini','Could not reach Gemini')));
+      var model = models[i];
+      var body = { contents:contents, systemInstruction:{ parts:[{ text:sys }] }, generationConfig:{ temperature:0.45, maxOutputTokens:1100 } };
+      if(grounding) body.tools = [{ googleSearch:{} }];
+      return fetch(base + '/models/' + model + ':generateContent?key=' + encodeURIComponent(c.key), {
+        method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body)
+      }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          if(!r.ok){
+            var msg = (d && d.error && d.error.message) || ('HTTP ' + r.status);
+            lastErr = new Error(msg + ' [' + r.status + ']');
+            if(grounding && /tool|google_search|grounding|unsupported|invalid/i.test(msg)) return attempt(i, false);
+            if(r.status === 429) return new Promise(function(res){ setTimeout(res, 1200); }).then(function(){ return attempt(i+1, grounding); });
+            return attempt(i+1, grounding);
+          }
+          var cand = (d.candidates && d.candidates[0]) || null;
+          var txt = ((cand && cand.content && cand.content.parts) || []).map(function(p){ return p.text || ''; }).join('\n').trim();
+          if(txt) return { text:txt, model:model };
+          lastErr = new Error(L('رد فارغ','Empty reply') + ((cand && cand.finishReason) ? ' (' + cand.finishReason + ')' : ''));
+          return attempt(i+1, grounding);
+        });
+      }).catch(function(e){ lastErr = e; return attempt(i+1, grounding); });
+    };
+    return attempt(0, true);
+  });
+}
+function openaiCall(q, c, sys, hist){
+  var base = String(c.base || '').replace(/\/+$/,'');
+  if(!base || !c.model) return Promise.reject(new Error(L('أكمل Base URL واسم الموديل في الإعدادات','Complete the Base URL and model in settings')));
+  var headers = { 'Content-Type':'application/json' };
+  if(c.key) headers['Authorization'] = 'Bearer ' + c.key;
+  var messages = [{ role:'system', content:sys }].concat(hist.map(function(m){ return { role:m.role, content:m.text }; })).concat([{ role:'user', content:q }]);
+  var body = { model:c.model, messages:messages, temperature:0.45, max_tokens:1100, stream:false };
+  if(/openrouter\.ai/i.test(base)){ headers['HTTP-Referer'] = 'https://engraymanfm-oss.github.io/infinity-perfume-lab/'; headers['X-Title'] = 'Infinity Perfume Lab'; }
+  return fetch(base + '/chat/completions', { method:'POST', headers:headers, body:JSON.stringify(body) }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){
+      if(!r.ok){
+        var msg = (d && d.error && (d.error.message || d.error)) || ('HTTP ' + r.status);
+        throw new Error(String(msg) + ' [' + r.status + ']');
+      }
+      var ch = (d.choices && d.choices[0]) || {};
+      var txt = String((ch.message && ch.message.content) || ch.text || '').trim();
+      if(!txt) throw new Error(L('رد فارغ','Empty reply'));
+      return { text:txt, model:c.model };
+    });
+  });
+}
+
+/* ---------------- بحث الإنترنت (للعطور فقط) ---------------- */
+function trimTxt(t, max){
+  var x = String(t || '').replace(/\s+/g,' ').trim();
+  if(x.length <= max) return x;
+  var cut = x.slice(0, max);
+  var i = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('، '), cut.lastIndexOf('؛ '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+  if(i > max * 0.45) cut = cut.slice(0, i+1);
+  return cut.replace(/[\s.،؛]+$/,'') + '…';
+}
+function cleanQ(q){
+  var t = String(q || '').replace(/[؟?!.،,؛;:]+/g,' ').replace(/\s+/g,' ').trim();
+  t = t.replace(/^(?:يا\s+)?(?:من\s+هو|من\s+هي|من\s+هم|ما\s+هو|ما\s+هي|ماذا\s+عن|وش\s+هو|وش\s+هي|ايش\s+هو|ايش\s+هي|إيش\s+هو|إيش\s+هي|اخبرني\s+عن|أخبرني\s+عن|قولي\s+عن|قل\s+لي\s+عن|ابحث\s+عن|بحث\s+عن|معلومات\s+عن|تعريف)\s+/i,'');
+  t = t.replace(/^(?:who\s+is|who\s+was|who\s+are|what\s+is|what\s+are|what\s+was|tell\s+me\s+about|search\s+for|info\s+about)\s+/i,'');
+  return t.slice(0,120);
+}
+function fetchJSON(url, ms){
+  var ctl = null;
+  try{ ctl = new AbortController(); }catch(e){ ctl = null; }
+  var t = setTimeout(function(){ try{ if(ctl) ctl.abort(); }catch(e){} }, ms || 7000);
+  var opt = { headers:{ 'Accept':'application/json' } };
+  if(ctl) opt.signal = ctl.signal;
+  return fetch(url, opt).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(j){ clearTimeout(t); return j; }, function(e){ clearTimeout(t); throw e; });
+}
+function pickPage(j, term, host){
+  var pages = j && j.query && j.query.pages;
+  if(!pages) return null;
+  var arr = Object.keys(pages).map(function(k){ return pages[k]; }).filter(Boolean).sort(function(a,b){ return (a.index||99) - (b.index||99); });
+  var toks = N(term).split(' ').filter(function(w){ return w.length > 2; });
+  for(var i=0;i<arr.length;i++){
+    var p = arr[i];
+    var ex = String(p.extract || '').replace(/\s+/g,' ').trim();
+    if(ex.length < 50) continue;
+    var hay = N(String(p.title || '') + ' ' + ex);
+    if(toks.length && arr.length > 1 && !toks.some(function(t){ return hay.indexOf(t) >= 0; })) continue;
+    var title = String(p.title || term);
+    return { title:title, extract:trimTxt(ex, 460),
+      url:'https://' + host + '/wiki/' + encodeURIComponent(title.replace(/ /g,'_')),
+      source:host, thumb:String((p.thumbnail && p.thumbnail.source) || '') };
+  }
+  return null;
+}
+function wiki(term, lang){
+  var host = (lang === 'en' ? 'en' : 'ar') + '.wikipedia.org';
+  var url = 'https://' + host + '/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(term)
+    + '&gsrlimit=3&prop=extracts%7Cpageimages&exintro=1&explaintext=1&exsentences=4'
+    + '&piprop=thumbnail&pithumbsize=200&format=json&origin=*';
+  return fetchJSON(url, 6500).then(function(j){ return pickPage(j, term, host); }).catch(function(){ return null; });
+}
+function webLookup(q, mode){
+  var pm = namesIn(q)[0] || null;
+  var base = pm ? pm.n : (cleanQ(q) || String(q || '').slice(0, 80));
+  var hasAr = /[\u0600-\u06FF]/.test(base);
+  var termAr = hasAr ? base : (base + ' عطر');
+  var termEn = base;
+  if(!/perfume|fragrance|parfum|scent|cologne|oud|eau de/i.test(termEn)) termEn += ' perfume';
+  if(mode === 'perfumer'){ termAr += ' مصمم عطور'; termEn += ' perfumer'; }
+  return Promise.all([wiki(termAr,'ar'), wiki(termEn,'en')]).then(function(res){
+    var ar = res[0], en = res[1];
+    if(!ar && !en){
+      return fetchJSON('https://api.duckduckgo.com/?q=' + encodeURIComponent(termEn) + '&format=json&no_html=1&skip_disambig=1&t=infinity-perfume-lab', 5000)
+        .then(function(j){
+          var abs = String((j && j.AbstractText) || '').trim();
+          if(abs.length > 40) return { ar:null, en:{ title:String((j && j.Heading) || termEn), extract:trimTxt(abs, 420), url:String((j && j.AbstractURL) || ''), source:'duckduckgo.com', thumb:'' } };
+          return null;
+        }).catch(function(){ return null; });
+    }
+    return { ar:ar, en:en };
+  }).catch(function(){ return null; });
+}
+function bestStoreQuery(p){
+  var brand = String(p.b || '').replace(/\s+(Fragrances|Perfumes|Parfums)$/i,'').trim();
+  var name = String(p.n || '').replace(/\s*\|\s*/g,' ').replace(/\s+/g,' ').trim();
+  if(name.toLowerCase().indexOf(brand.toLowerCase()) === 0) return name;
+  return (brand + ' ' + name).trim();
+}
+function storeLinks(p){
+  var q = encodeURIComponent(p ? bestStoreQuery(p) : '');
+  return [
+    { t:L('أمازون السعودية','Amazon Saudi'), u:'https://www.amazon.sa/s?k=' + q },
+    { t:L('قولدن سنت','Golden Scent'), u:'https://www.goldenscent.com/ar/catalogsearch/result/?q=' + q },
+    { t:L('سيفورا السعودية','Sephora Saudi'), u:'https://www.sephora.me/sa-ar/search?q=' + q }
+  ];
+}
+
+/* ---------------- الإجابات المحلية ---------------- */
+function weight(p){
+  var r = p.r || 0, v = p.v || 0;
+  return r * 10 + Math.min(3.2, Math.log10(v + 1)) * 1.1;
+}
+function topList(list, k){
+  return list.slice().sort(function(a,b){ return weight(b) - weight(a); }).slice(0, k || 5);
+}
+function rowsOf(list, extra){
+  return list.map(function(p){
+    return { p:p, why: extra ? extra(p) : '' };
+  });
+}
+function perfumeMsg(p){ return { kind:'perfume', p:p }; }
+function listMsg(ps, titleAr, titleEn, footAr, footEn, pct){
+  return { kind:'list', rows:rowsOf(ps), titleAr:titleAr, titleEn:titleEn, footAr:footAr, footEn:footEn, pct:pct || null };
+}
+function compareMsg(a,b){ return { kind:'compare', a:a, b:b }; }
+function dupesMsg(p){
+  var list = [];
+  try{ list = (typeof dupesFor === 'function') ? dupesFor(p,5) : []; }catch(e){ list = []; }
+  return { kind:'dupematch', p:p, rows:list.map(function(x){ return { p:x.p, pct:x.s && x.s.pct, shared:x.s && x.s.shared }; }) };
+}
+function layerMsg(p){
+  var list = [];
+  try{ list = (typeof layerRecs === 'function') ? layerRecs(p,5) : []; }catch(e){ list = []; }
+  return { kind:'layermatch', p:p, rows:list.map(function(x){ return { p:x.q, pct:Math.round(55 + 45 * Math.min(1, x.score / 0.85)), shared:x.sharedAcc }; }) };
+}
+function storesMsg(p, alsoWeb){
+  return { kind:'stores', p:p || null, rows:storeLinks(p), web:alsoWeb || null };
+}
+function recommend(q){
+  var nq = N(q);
+  var g = /رجالي|رجال|للرجال|men|masculine/.test(nq) ? 'men' : (/نسائي|نساء|للنساء|حريمي|feminine|women/.test(nq) ? 'women' : (/للجنسين|يونيسكس|unisex/.test(nq) ? 'unisex' : null));
+  var season = /شتوي|شتاء|برد|winter/.test(nq) ? 'شتوي' : (/صيف|صيفي|summer/.test(nq) ? 'صيفي' : (/ربيع|spring/.test(nq) ? 'ربيعي' : (/خريف|autumn|fall/.test(nq) ? 'خريفي' : null)));
+  var time = /ليلي|ليل|مساء|night|evening/.test(nq) ? 'ليلي' : (/نهاري|نهار|صباح|daytime/.test(nq) ? 'نهاري' : null);
+  var occ = /مناسب|مناسبات|occasion|زفاف|عرس/.test(nq) ? 'مناسبات' : (/سهر|سهرات|party/.test(nq) ? 'سهرات' : (/عمل|دوام|مكتب|office|work/.test(nq) ? 'عمل' : (/يومي|كل يوم|daily|everyday/.test(nq) ? 'يومي' : (/حميم|رومانس|romantic|date/.test(nq) ? 'حميمة' : (/خاص|special/.test(nq) ? 'خاص' : null)))));
+  var fam = famIn(q);
+  var nt = notesIn(q)[0] || null;
+  var wantsBest = /افضل|أفضل|احسن|أحسن|اقوى|أقوى|best|top|recommend|اقترح|رشح|أرشح|ترشيح|يناسب|مناسب/.test(nq);
+  var strong = /ثبات|يثبت|يدوم|دوام|longevity|اخر|تدوم|يبقى/.test(nq);
+  var sillage = /فوحان|يفوح|sillage|projection|واضح|قوي/.test(nq);
+  if(!wantsBest && !g && !season && !time && !occ && !fam && !nt && !strong && !sillage) return null;
+
+  var list = data().slice();
+  if(g) list = list.filter(function(p){ return p.g === g || p.g === 'unisex'; });
+  if(season) list = list.filter(function(p){ return (p.tg || []).indexOf(season) >= 0; });
+  if(time) list = list.filter(function(p){ return (p.tg || []).indexOf(time) >= 0; });
+  if(occ) list = list.filter(function(p){ return (p.tg || []).indexOf(occ) >= 0; });
+  if(fam) list = list.filter(function(p){ return (p.ft || []).indexOf(fam) >= 0 || N(p.f).indexOf(N(fam)) >= 0; });
+  if(nt) list = list.filter(function(p){ return (p.nt || []).some(function(x){ return N(x[0]) === nt.key; }); });
+  /* لو ضاقت النتيجة جدًا، خفّف المناسبة والوقت أولًا */
+  if(list.length < 3 && (occ || time)){
+    occ = null; time = null;
+    list = data().slice();
+    if(g) list = list.filter(function(p){ return p.g === g || p.g === 'unisex'; });
+    if(season) list = list.filter(function(p){ return (p.tg || []).indexOf(season) >= 0; });
+    if(fam) list = list.filter(function(p){ return (p.ft || []).indexOf(fam) >= 0 || N(p.f).indexOf(N(fam)) >= 0; });
+    if(nt) list = list.filter(function(p){ return (p.nt || []).some(function(x){ return N(x[0]) === nt.key; }); });
+  }
+  if(list.length < 3) return null;
+  list = list.filter(function(p){ return (p.v || 0) >= 40 || (p.r || 0) >= 4.2; });
+  if(list.length < 3) list = data().slice();
+  var scored = list.map(function(p){
+    var s = weight(p);
+    try{
+      var pr = (typeof profOf === 'function') ? profOf(p) : null;
+      if(pr && pr.layer){
+        if(strong) s += pr.layer[2] * 8;
+        if(sillage) s += pr.layer[0] * 5;
+      }
+    }catch(e){}
+    if(nt && (p.nt || []).some(function(x){ return N(x[0]) === nt.key; })) s += 2.5;
+    return { p:p, s:s };
+  }).sort(function(a,b){ return b.s - a.s; });
+  var picked = [];
+  var brands = {};
+  for(var i=0;i<scored.length && picked.length<5;i++){
+    var p = scored[i].p;
+    var br = p.b || '';
+    if((brands[br] || 0) >= 1) continue;
+    brands[br] = (brands[br] || 0) + 1;
+    picked.push(p);
+  }
+  if(!picked.length) picked = scored.slice(0,5).map(function(x){ return x.p; });
+
+  var bitsAr = [], bitsEn = [];
+  if(g === 'men'){ bitsAr.push('رجالي'); bitsEn.push('men'); }
+  if(g === 'women'){ bitsAr.push('نسائي'); bitsEn.push('women'); }
+  if(g === 'unisex'){ bitsAr.push('للجنسين'); bitsEn.push('unisex'); }
+  if(season){ bitsAr.push(season); bitsEn.push(season === 'شتوي' ? 'winter' : season === 'صيفي' ? 'summer' : season === 'ربيعي' ? 'spring' : 'autumn'); }
+  if(occ){ bitsAr.push(occ); bitsEn.push(occ === 'مناسبات' ? 'occasions' : occ === 'سهرات' ? 'evenings out' : occ === 'عمل' ? 'work' : occ === 'يومي' ? 'everyday' : occ === 'حميمة' ? 'intimate' : 'special'); }
+  if(time){ bitsAr.push(time); bitsEn.push(time === 'ليلي' ? 'night' : 'daytime'); }
+  if(fam){ bitsAr.push('عائلة ' + fam); bitsEn.push((T(fam) || fam) + ' family'); }
+  if(nt){ bitsAr.push('نوتة ' + nt.label); bitsEn.push(T(nt.label) + ' note'); }
+  if(strong){ bitsAr.push('ثبات أطول'); bitsEn.push('longer longevity'); }
+  if(sillage){ bitsAr.push('فوحان أوضح'); bitsEn.push('stronger sillage'); }
+
+  var footAr = strong ? 'الثبات تقدير من نسبة القاعدة في الهرم العطري — يتغيّر بالتركيز ونوع الجلد والجو.'
+             : sillage ? 'الفوحان تقدير من ثقل الافتتاحية والقاعدة — يتغيّر بالتركيز وطريقة الرش.'
+             : 'الترشيح من تقييمات المختبر وعددها، مع تنويع الدور كي لا تتكرر نفس العائلة.';
+  var footEn = strong ? 'Longevity is estimated from the share of base notes in the pyramid — concentration, skin and weather change it.'
+             : sillage ? 'Sillage is estimated from the weight of the opening and base — concentration and spraying change it.'
+             : 'Ranked by the lab’s ratings and vote counts, with the houses diversified so one family does not repeat.';
+  return listMsg(picked, 'أفضل ما يناسب طلبك', 'Best matches for your request', footAr, footEn);
+}
+function countMsg(){
+  var fams = {}, notes = {};
+  data().forEach(function(p){ (p.nt || []).forEach(function(n){ notes[N(n[0])] = 1; }); (p.ft || []).forEach(function(f){ fams[f] = 1; }); });
+  var nNotes = Object.keys(notes).length;
+  var nFams = Object.keys(fams).length;
+  return { kind:'text',
+    ar:'مختبر العطور فيه <b>' + fmtN(data().length) + '</b> عطرًا موثقًا بالهرم العطري وصورة الزجاجة، و<b>' + fmtN(mats().length) + '</b> مكوّنًا عطريًا للتركيب، و<b>' + fmtN(nNotes) + '</b> نوتة مختلفة على <b>' + fmtN(nFams) + '</b> عائلة عطرية. تقدر تسألني عن أي عطر أو نوتة أو بديل أو خلطة.',
+    en:'Infinity Perfume Lab holds <b>' + fmtN(data().length) + '</b> documented perfumes with a scent pyramid and bottle photo, <b>' + fmtN(mats().length) + '</b> ingredients for blending, and <b>' + fmtN(nNotes) + '</b> distinct notes across <b>' + fmtN(nFams) + '</b> fragrance families. Ask me about any perfume, note, dupe or blend.' };
+}
+function randomMsg(){
+  var pool = data().filter(function(p){ return (p.r || 0) >= 4.3 && (p.v || 0) >= 300; });
+  if(!pool.length) pool = data();
+  var p = pool[Math.floor(Math.random() * pool.length)];
+  return { kind:'perfume', p:p, introAr:'اختيار عشوائي من أعلى المختبر تقييمًا:', introEn:'A random pick from the lab’s top-rated:' };
+}
+function localAnswer(q){
+  var nq = N(q);
+  if(/كم عطر|كم عدد|عدد العطور|how many perfumes|how many/.test(nq) && /عطر|perfume/.test(nq)) return countMsg();
+  var ps = namesIn(q);
+  var wantsCompare = /قارن|مقارنة|الفرق بين|ضد|vs|compare/.test(nq);
+  if(ps.length >= 2 && wantsCompare) return compareMsg(ps[0], ps[1]);
+  if(ps.length && /بديل|يشبه|شبيه|ديوب|dupe|alternative|similar/.test(nq)) return dupesMsg(ps[0]);
+  if(ps.length && /ارش فوق|أرش فوق|فوقه|فوقها|طبقات|طبقة|لايرنق|layering|layer|دمج مع|اخلط|أخلط/.test(nq)) return layerMsg(ps[0]);
+  if(ps.length && /مصمم|صمم|perfumer|nose|من صمم|who made/.test(nq)) return null; /* → إنترنت */
+  if(ps.length && /سعر|بكم|كم سعر|وين اشتري|من وين|شراء|متجر|price|buy|store|shop/.test(nq)) return null; /* → إنترنت + متاجر */
+  if(ps.length && /ثبات|يثبت|يدوم|فوحان|يفوح|تركيز|longevity|sillage|concentration/.test(nq)) return null; /* → إنترنت */
+  if(ps.length === 1) return perfumeMsg(ps[0]);
+  if(ps.length > 1) return listMsg(topList(ps,6), 'العطور التي ذكرتها', 'The perfumes you mentioned', 'اضغط أي عطر لفتح بطاقته كاملة.', 'Tap any perfume to open its full card.');
+  var brs = brandsIn(q);
+  if(brs.length) return listMsg(topList(brs[0].ps,6), 'أبرز عطور ' + (isEN() ? brs[0].en : brs[0].ar), 'Top ' + brs[0].en + ' perfumes', 'من بيانات المختبر، مرتبة بالتقييم.', 'From the lab data, ranked by rating.');
+  var rec = recommend(q);
+  if(rec) return rec;
+  var nts = notesIn(q);
+  if(nts.length && nts[0].ps.length) return listMsg(topList(nts[0].ps,6), 'عطور تحتوي ' + (isEN() ? T(nts[0].label) : nts[0].label), 'Perfumes with ' + T(nts[0].label), 'مرتبة بالتقييم من بيانات المختبر.', 'Ranked by rating from the lab data.');
+  if(/اقترح|فاجئ|عشوائي|random|surprise/.test(nq)) return randomMsg();
+  return null;
+}
+
+/* ---------------- الرسائل والعرض ---------------- */
+var CHAT = [], HIST = [], MODE = 'chat', ITEM = null, ROWS = [], SEL = 0, BUILT = false;
+var REFUSE_AR = 'تخصصي حصري في العطور وعالمها فقط 🌿 — النوتات، العائلات العطرية، المصممون والدور، التركيبات والدمج، البدائل، الأسعار ومواقع الشراء، والتوصيات. سؤالك خارج هذا النطاق، وما أبحث في الإنترنت إلا عن العطور. اسألني عن أي عطر أو نوتة أو خلطة وأنا أخدمك.';
+var REFUSE_EN = 'My scope is strictly perfume and its world 🌿 — notes, fragrance families, perfumers and houses, blending and layering, dupes, prices and trusted retailers, and recommendations. Your question is outside that scope, and I only search the internet for perfume. Ask me about any perfume, note or blend.';
+var WEB_HEAD_AR = 'ما حصلت المعلومة في مختبر العطور ولكن بحثت لك في الإنترنت ووجدت:';
+var WEB_HEAD_EN = 'I couldn\'t find that in Infinity Perfume Lab, so I searched the internet and found:';
+
+function userMsg(q){ return { role:'user', q:q }; }
+function typing(){ return { role:'bot', pending:true }; }
+function bot(m){ m.role = 'bot'; return m; }
+
+function plainOf(m){
+  try{
+    switch(m.kind){
+      case 'text': return (isEN() ? m.en : m.ar).replace(/<[^>]*>/g,' ');
+      case 'perfume': return m.p.n + ' — ' + m.p.b + ' · ' + famName(m.p) + ' · ' + (m.p.r||0).toFixed(2) + '/5';
+      case 'list': return (isEN() ? m.titleEn : m.titleAr) + ': ' + m.rows.map(function(r){ return r.p.n; }).join('، ');
+      case 'compare': return m.a.n + ' × ' + m.b.n;
+      case 'dupematch': return (isEN() ? 'Closest to ' : 'أقرب عطور لـ ') + m.p.n + ': ' + m.rows.map(function(r){ return r.p.n; }).join('، ');
+      case 'layermatch': return (isEN() ? 'Best to layer over ' : 'أفضل ما يُرش فوق ') + m.p.n + ': ' + m.rows.map(function(r){ return r.p.n; }).join('، ');
+      case 'web': return L(WEB_HEAD_AR, WEB_HEAD_EN) + ' ' + ((m.w && (m.w.en || m.w.ar) && (m.w.en || m.w.ar).title) || '');
+      case 'none': return L('بحثت في مختبر العطور وفي الإنترنت ولم أجد نتيجة دقيقة.','I searched the lab and the internet and found no exact answer.');
+      case 'stores': return L('ما حصلت المعلومة في مختبر العطور ولكن بحثت لك في الإنترنت ووجدت: روابط شراء موثوقة.','I couldn\'t find that in Infinity Perfume Lab, so I searched the internet and found trusted purchase links.');
+      case 'refuse': return L(REFUSE_AR, REFUSE_EN).replace(/🌿/g,'');
+      case 'clarify': return L('وضّح لي سؤالك العطري أكثر.','Please clarify your perfume question.');
+      case 'welcome': return L('أهلًا، أنا مساعد إنفنيتي.','Hi, I am Infinity Assistant.');
+    }
+  }catch(e){}
+  return '';
+}
+
+function perfumeCard(p, intro){
+  var top = layerNotes2(p,0), heart = layerNotes2(p,1), base = layerNotes2(p,2);
+  var chips = function(arr){ return arr.slice(0,4).map(noteChip).join(''); };
+  var desc = '';
+  try{ desc = (typeof describePerfume === 'function') ? describePerfume(p) : ''; }catch(e){ desc = ''; }
+  return (intro ? '<div style="margin-bottom:6px">' + esc0(intro) + '</div>' : '')
+    + '<div class="pcCard"><img class="pcImg" src="' + esc0(img(p)) + '" alt="" loading="lazy" decoding="async"><div class="pcTx">'
+    + '<b class="pcName">' + esc0(p.n) + '</b>'
+    + '<span class="pcBrand">' + esc0(isEN() ? (p.b || '') : (p.bAr || p.b || '')) + (p.y ? ' · ' + p.y : '') + '</span>'
+    + '<span class="pcMeta"><bdi>★ ' + (p.r || 0).toFixed(2) + '</bdi><span>' + fmtN(p.v || 0) + ' ' + L('تقييم','ratings') + '</span><span>' + esc0(genderTxt(p)) + '</span><span>' + esc0(famName(p)) + '</span>' + (seasonTxt(p) ? '<span>' + esc0(seasonTxt(p)) + '</span>' : '') + '</span>'
+    + '<div class="pcLayer"><i>' + L('الافتتاحية','Top') + '</i>' + (chips(top) || '<span class="palNote">—</span>') + '</div>'
+    + '<div class="pcLayer"><i>' + L('القلب','Heart') + '</i>' + (chips(heart) || '<span class="palNote">—</span>') + '</div>'
+    + '<div class="pcLayer"><i>' + L('القاعدة','Base') + '</i>' + (chips(base) || '<span class="palNote">—</span>') + '</div>'
+    + '</div></div>'
+    + (desc ? '<div class="pcDesc">' + esc0(desc) + '</div>' : '')
+    + '<div class="pcActs">'
+    + '<button type="button" class="pri" data-open="' + esc0(p.id) + '">' + L('افتح البطاقة','Open card') + '</button>'
+    + '<button type="button" data-addp="' + esc0(p.id) + '">' + L('أضف للبيكر','Add to beaker') + '</button>'
+    + '<button type="button" data-dupes="' + esc0(p.id) + '">' + L('البدائل','Dupes') + '</button>'
+    + '</div>';
+}
+function rowHTML(r, pct){
+  var p = r.p;
+  var meta = esc0(famName(p)) + ' · ★ ' + (p.r||0).toFixed(2) + ' · ' + esc0(layerNotes2(p,2).slice(0,2).map(noteName).join('، '));
+  return '<button type="button" class="palRow" data-open="' + esc0(p.id) + '">'
+    + '<img src="' + esc0(img(p)) + '" alt="" loading="lazy" decoding="async">'
+    + '<span class="plTx"><b>' + esc0(p.n) + '</b><small>' + meta + (r.why ? ' · ' + esc0(r.why) : '') + '</small></span>'
+    + (pct ? '<span class="plRate">' + pct + '%</span>' : '<span class="plRate">★' + (p.r||0).toFixed(1) + '</span>')
+    + '</button>';
+}
+function cmpHTML(a, b){
+  var sim = { pct:0, shared:[] };
+  try{ if(typeof similarity === 'function') sim = similarity(a,b); }catch(e){}
+  var winner = weight(a) >= weight(b) ? a : b;
+  var row = function(label, va, vb, win){
+    return '<tr><td>' + esc0(label) + '</td><td class="' + (win === 'a' ? 'win' : '') + '">' + va + '</td><td class="' + (win === 'b' ? 'win' : '') + '">' + vb + '</td></tr>';
+  };
+  var notesRow = function(label, l){
+    return '<tr><td>' + esc0(label) + '</td><td>' + (layerNotes2(a,l).slice(0,3).map(noteChip).join('') || '—') + '</td><td>' + (layerNotes2(b,l).slice(0,3).map(noteChip).join('') || '—') + '</td></tr>';
+  };
+  var shared = (sim.shared || []).slice(0,4).map(function(k){ var lab = (typeof NOTE_LABEL !== 'undefined' && NOTE_LABEL.get(k)) || k; return esc0(noteName(lab)); }).join('، ');
+  return '<b>' + L('مقارنة ','Comparing ') + esc0(a.n) + ' × ' + esc0(b.n) + '</b>'
+    + '<table class="cmpT"><thead><tr><th></th><th>' + esc0(a.n) + '</th><th>' + esc0(b.n) + '</th></tr></thead><tbody>'
+    + row(L('التقييم','Rating'), '★ ' + (a.r||0).toFixed(2) + ' <small>(' + fmtN(a.v||0) + ')</small>', '★ ' + (b.r||0).toFixed(2) + ' <small>(' + fmtN(b.v||0) + ')</small>', weight(a) >= weight(b) ? 'a' : 'b')
+    + row(L('العائلة','Family'), esc0(famName(a)), esc0(famName(b)))
+    + row(L('سنة الإصدار','Year'), a.y || '—', b.y || '—')
+    + row(L('الجنس','Gender'), esc0(genderTxt(a)), esc0(genderTxt(b)))
+    + row(L('أكثر ما يناسبه','Best for'), esc0(seasonTxt(a) || '—'), esc0(seasonTxt(b) || '—'))
+    + notesRow(L('الافتتاحية','Top'), 0) + notesRow(L('القلب','Heart'), 1) + notesRow(L('القاعدة','Base'), 2)
+    + '</tbody></table>'
+    + '<div class="cmpWin">' + L('نسبة التشابه بينهما: ','Similarity between them: ') + '<b>' + sim.pct + '%</b>'
+    + (shared ? L(' · نوتات مشتركة: ',' · shared notes: ') + shared : '')
+    + '<br>' + L('الأعلى تقييمًا في المختبر: ','Higher rated in the lab: ') + '<b>' + esc0(winner.n) + '</b> (' + (winner.r||0).toFixed(2) + '/5)</div>'
+    + '<div class="pcActs"><button type="button" data-open="' + esc0(a.id) + '">' + L('بطاقة ','Card ') + esc0(a.n) + '</button><button type="button" data-open="' + esc0(b.id) + '">' + L('بطاقة ','Card ') + esc0(b.n) + '</button></div>';
+}
+function webHTML(m){
+  var en = isEN();
+  var w = m.w || null;
+  var pick = null;
+  if(w){ pick = en ? (w.en || w.ar) : (w.ar || w.en); }
+  var html = '<span class="webHead">' + esc0(en ? WEB_HEAD_EN : WEB_HEAD_AR) + '</span>';
+  if(pick){
+    html += '<div class="webHit"><b>' + esc0(pick.title) + '</b><p>' + esc0(pick.extract) + '</p>'
+      + (pick.url ? '<a href="' + esc0(pick.url) + '" target="_blank" rel="noopener noreferrer">' + (en ? 'Read on ' : 'اقرأ في ') + esc0(pick.source) + ' ↗</a>' : '<span class="meta">' + esc0(pick.source) + '</span>')
+      + '</div>';
+    if(w && ((!en && !w.ar) || (en && !w.en))){
+      html += '<span class="webNote">' + (en ? 'Quoted from the Arabic source.' : 'المصدر متاح بالإنجليزية — الاقتباس كما ورد.') + '</span>';
+    }
+    html += '<span class="webNote">' + L('المصدر: ويكيبيديا (عربي/إنجليزي) — اقتباس مباشر، والتفاصيل الكاملة في الرابط.','Source: Wikipedia (Arabic/English) — a direct excerpt; full detail is at the link.') + '</span>';
+  }
+  if(m.rows && m.rows.length){
+    html += '<div class="webNote">' + L('وللسعر والشراء، هذه متاجر موثوقة تبحث لك بالاسم:','For price and purchase, these trusted stores search by name:') + '</div>'
+      + '<div class="stores">' + m.rows.map(function(s){ return '<a href="' + esc0(s.u) + '" target="_blank" rel="noopener noreferrer">' + esc0(s.t) + ' ↗</a>'; }).join('') + '</div>'
+      + '<span class="webNote">' + L('الأسعار تتغيّر يوميًا وتختلف بالحجم والعرض — تحقّق من المتجر قبل الشراء.','Prices change daily and vary by size and offer — check the store before buying.') + '</span>';
+  }
+  if(!pick && !(m.rows && m.rows.length)){
+    html += '<div class="webHit"><p>' + L('ما لقيت نتيجة عطرية دقيقة لهذا السؤال في المصادر المفتوحة.','I found no precise perfume result for this question in the open sources.') + '</p></div>';
+  }
+  return html;
+}
+function welcomeHTML(){
+  return '<b>' + L('أهلًا، أنا مساعد إنفنيتي','Hi, I am Infinity Assistant') + '</b>'
+    + '<ul>'
+    + '<li>' + L('تخصصي حصري في العطور: النوتات، العائلات، المصممون، الدور، التركيبات، البدائل والأسعار.','My scope is strictly perfume: notes, families, perfumers, houses, blends, dupes and prices.') + '</li>'
+    + '<li>' + L('أبحث أولًا داخل مختبر العطور (' + fmtN(data().length) + ' عطرًا)، ولو ما لقيت المعلومة أبحث عنها في الإنترنت — في العطور فقط.','I look first inside Infinity Perfume Lab (' + fmtN(data().length) + ' perfumes), then search the internet only for perfume.') + '</li>'
+    + '<li>' + L('كل عطر في كتالوج المختبر فيه زر «اسأل إنفنيتي عن هذا» يفتحني على بطاقته.','Every perfume in the lab catalogue has an “Ask Infinity about this” button that opens me on its card.') + '</li>'
+    + '<li>' + L('فعّل المحادثة المباشرة وتكلّم بلا يدين، أو أضف مفتاحًا مجانيًا من ⚙ لذكاء حي أعمق.','Turn on live voice and talk hands-free, or add a free key from ⚙ for deeper live AI.') + '</li>'
+    + '</ul>';
+}
+function msgHTML(m){
+  if(m.role === 'user') return esc0(m.q);
+  if(m.pending) return '<span class="typing">●●●</span>';
+  switch(m.kind){
+    case 'welcome': return welcomeHTML();
+    case 'text': return isEN() ? m.en : m.ar;
+    case 'perfume': return perfumeCard(m.p, isEN() ? m.introEn : m.introAr);
+    case 'list':
+      return '<b>' + esc0(isEN() ? m.titleEn : m.titleAr) + '</b>'
+        + (m.rows.length ? m.rows.map(function(r){ return rowHTML(r, m.pct); }).join('') : '<div class="palEmpty">' + L('ما فيه نتائج مطابقة.','No matching results.') + '</div>')
+        + (m.footAr ? '<span class="meta">' + esc0(isEN() ? m.footEn : m.footAr) + '</span>' : '');
+    case 'compare': return cmpHTML(m.a, m.b);
+    case 'dupematch':
+      return '<b>' + L('أقرب 5 عطور لـ ','5 closest perfumes to ') + esc0(m.p.n) + '</b>'
+        + '<span class="meta">' + L('محسوبة من تقاطع النوتات والعائلات والأكوردات.','Computed from shared notes, families and accords.') + '</span>'
+        + m.rows.map(function(r){ return rowHTML(r, r.pct ? r.pct + '%' : null); }).join('');
+    case 'layermatch':
+      return '<b>' + L('أفضل 5 عطور تُرشّ فوق ','5 best perfumes to layer over ') + esc0(m.p.n) + '</b>'
+        + '<span class="meta">' + L('الأقرب توافقًا لا الأكثر شبهًا.','Chosen for harmony, not similarity.') + '</span>'
+        + m.rows.map(function(r){ return rowHTML(r, r.pct ? r.pct + '%' : null); }).join('');
+    case 'web': return webHTML(m);
+    case 'stores': return webHTML({ w:null, rows:m.rows });
+    case 'none': return '<b>' + L('بحثت في مختبر العطور وفي الإنترنت ولم أجد نتيجة دقيقة.','I searched the lab and the internet and found no exact answer.') + '</b><ul>'
+      + '<li>' + L('جرّب اسم عطر أو دار أو نوتة صريحة — مثل «عود»، «Khamrah»، «ديور».','Try a clear perfume, house or note — like “oud”, “Khamrah”, “Dior”.') + '</li>'
+      + '<li>' + L('أو أضف مفتاحًا مجانيًا من ⚙ لذكاء حي يقرأ ويقارن أعمق.','Or add a free key from ⚙ for deeper live AI.') + '</li></ul>';
+    case 'refuse': return isEN() ? REFUSE_EN : REFUSE_AR;
+    case 'clarify': return L('سؤالك ما بان لي إنه عن العطور. وضّح لي عطرًا أو نوتة أو دار عطور، وأنا أخدمك.','Your question does not look perfume-related to me. Name a perfume, note or house, and I will help.');
+  }
+  return '';
+}
+function renderChat(){
+  var log = document.getElementById('chatLog');
+  if(!log) return;
+  log.innerHTML = CHAT.map(function(m,i){
+    var say = (m.role === 'bot' && !m.pending && m.plain) ? '<button type="button" class="msgSay" data-say="' + i + '">🔊 ' + L('اسمع الرد','Listen') + '</button>' : '';
+    var err = (m.err || m._err) ? '<div class="aiErr">' + esc0(m.err || m._err) + '</div>' : '';
+    return '<div class="msg ' + (m.role === 'user' ? 'user' : 'bot') + '">' + msgHTML(m) + err + say + '</div>';
+  }).join('');
+  log.scrollTop = log.scrollHeight;
+}
+function buildChips(){
+  var box = document.getElementById('chatChips');
+  if(!box) return;
+  var list = isEN()
+    ? ['Best oud perfume', 'Women’s summer perfumes', 'A dupe for Sauvage', 'Compare Khamrah and Angels’ Share']
+    : ['أفضل عطر عودي', 'عطور نسائية صيفية', 'بديل Sauvage', 'قارن Khamrah و Angels’ Share'];
+  box.innerHTML = list.map(function(q){ return '<button type="button" data-chip="' + esc0(q) + '">' + esc0(q) + '</button>'; }).join('');
+}
+function subText(){
+  return aiReady() ? L('ذكاء حي · ','Live AI · ') + aiLabel() : L('محرك مختبر العطور · بلا مفتاح','Perfume Lab engine · keyless');
+}
+function hintText(){
+  return aiReady() ? L('الذكاء الحي مفعّل — ','Live AI on — ') + aiLabel() : L('محرك مختبر العطور المحلي — بلا مفتاح وبلا انتظار','Local Perfume Lab engine — keyless, instant');
+}
+
+/* ---------------- بناء الواجهة ---------------- */
+function el(id){ return document.getElementById(id); }
+function palBuild(){
+  if(BUILT) return;
+  BUILT = true;
+  var w = document.createElement('div');
+  w.id = 'palWrap';
+  w.setAttribute('data-notr','');
+  w.innerHTML = '<div class="palBack" id="palBack"></div>'
+    + '<div class="palBox" role="dialog" aria-modal="true" aria-label="' + esc0(L('مساعد إنفنيتي','Infinity Assistant')) + '">'
+      + '<div class="palHead"><div class="palTop">'
+        + '<span class="palIco" id="palIco">' + logoSVG(30) + '</span>'
+        + '<div class="palWho"><b id="palTitle">' + L('مساعد إنفنيتي','Infinity Assistant') + '</b><small id="palSub">' + subText() + '</small></div>'
+        + '<div class="palTabs" id="palTabs"><button type="button" data-m="chat" class="on">' + L('محادثة','Chat') + '</button><button type="button" data-m="search">' + L('بحث','Search') + '</button></div>'
+        + '<div class="palActs" id="palActs"><button class="palGear" id="palLang" type="button" title="' + esc0(L('التبديل إلى الإنجليزية','Switch to Arabic')) + '" aria-label="' + esc0(L('التبديل إلى الإنجليزية','Switch to Arabic')) + '">' + (isEN() ? 'E/ع' : 'ع/E') + '</button><button class="palGear" id="palGear" type="button" title="' + esc0(L('إعدادات الذكاء الحي','Live AI settings')) + '" aria-label="' + esc0(L('إعدادات الذكاء الحي','Live AI settings')) + '">⚙</button><button class="palGear" id="palClose" type="button" title="' + esc0(L('إغلاق','Close')) + '" aria-label="' + esc0(L('إغلاق','Close')) + '">✕</button></div>'
+      + '</div></div>'
+      + '<div class="palVoice"><button id="palTalk" type="button" aria-pressed="false" data-state="off" title="' + esc0(L('محادثة مباشرة: اتكلم وأنا أرد بالصوت ثم أرجّع لك المايك','Live voice: speak, I answer by voice, then hand the mic back')) + '"><i class="vWave" aria-hidden="true"><s></s><s></s><s></s><s></s></i><b>' + L('محادثة مباشرة','Live voice') + '</b></button><span class="vState" id="palVState">' + L('جاهز — اضغط واتكلم','Ready — tap and speak') + '</span></div>'
+      + '<div class="chatLog" id="chatLog" aria-live="polite"></div>'
+      + '<div class="chatChips" id="chatChips"></div>'
+      + '<div class="palBody" id="palOut"></div>'
+      + '<div class="palFoot" id="palFoot"><div class="palCompose"><input id="palIn" type="search" placeholder="' + esc0(L('اسألني: أفضل عطر عودي · بديل Sauvage · قارن Khamrah و Layton…','Ask me: best oud · a dupe for Sauvage · compare Khamrah and Layton…')) + '" autocomplete="off" spellcheck="false" aria-label="' + esc0(L('سؤالك للمساعد','Your question')) + '"><button class="palSend" id="palSend" type="button" title="' + esc0(L('أرسل','Send')) + '" aria-label="' + esc0(L('أرسل','Send')) + '">➤</button></div>'
+      + '<div class="palFootBar"><span><kbd>Enter</kbd> ' + L('إرسال','send') + '</span><span class="palHint" id="palHint">' + hintText() + '</span></div></div>'
+      + '<div class="aiSet" id="aiSet"></div>'
+    + '</div>';
+  document.body.appendChild(w);
+
+  el('palBack').addEventListener('click', palClose);
+  var inp = el('palIn');
+  inp.addEventListener('input', function(){ if(MODE === 'search') renderSearch(inp.value); });
+  inp.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ palClose(); return; }
+    if(MODE === 'search'){
+      if(e.key === 'ArrowDown'){ e.preventDefault(); SEL = Math.min(SEL + 1, ROWS.length - 1); paintSel(); return; }
+      if(e.key === 'ArrowUp'){ e.preventDefault(); SEL = Math.max(SEL - 1, 0); paintSel(); return; }
+      if(e.key === 'Enter'){ e.preventDefault(); var rr = ROWS[SEL]; if(rr) { openPerfume(rr.p.id); } return; }
+      return;
+    }
+    if(e.key === 'Enter'){ e.preventDefault(); var v = inp.value.trim(); if(v){ inp.value = ''; ask(v); } }
+  });
+  el('palSend').addEventListener('click', function(){
+    var v = el('palIn').value;
+    if(MODE === 'search'){ var rr = ROWS[SEL]; if(rr) openPerfume(rr.p.id); return; }
+    if(!v.trim()) return;
+    el('palIn').value = ''; ask(v);
+  });
+  el('palTabs').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(b) setMode(b.getAttribute('data-m'));
+  });
+  el('palGear').addEventListener('click', aiSetToggle);
+  el('palLang').addEventListener('click', function(){
+    try{ window.I18N.apply(isEN() ? 'ar' : 'en'); }catch(e){}
+    setTimeout(function(){ try{ refreshTexts(); }catch(e){} }, 70);
+  });
+  el('palClose').addEventListener('click', palClose);
+  el('palTalk').addEventListener('click', vmToggle);
+  el('chatLog').addEventListener('click', function(ev){
+    var t = ev.target;
+    var say = t.closest('[data-say]');
+    if(say){
+      var m = CHAT[+say.getAttribute('data-say')];
+      if(!m) return;
+      say.classList.add('on');
+      ttsSpeak(String(m.plain || '').slice(0,1200), { end:function(){ say.classList.remove('on'); }, fail:function(){ say.classList.remove('on'); sayNote(L('تعذر تشغيل الصوت — تأكد من إعدادات الصوت.','Audio failed — check the device volume.')); } });
+      return;
+    }
+    var o = t.closest('[data-open]'); if(o){ openPerfume(o.getAttribute('data-open')); return; }
+    var a = t.closest('[data-addp]');
+    if(a){ try{ if(typeof addPerfume === 'function') addPerfume(a.getAttribute('data-addp')); }catch(e){} return; }
+    var d = t.closest('[data-dupes]');
+    if(d){
+      var p = findById(d.getAttribute('data-dupes'));
+      if(p){ pushBot(dupesMsg(p)); renderChat(); }
+      return;
+    }
+  });
+  el('chatChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-chip]'); if(b) ask(b.getAttribute('data-chip'));
+  });
+  el('palOut').addEventListener('click', function(e){
+    var o = e.target.closest('[data-open]');
+    if(o){ openPerfume(o.getAttribute('data-open')); }
+  });
+  micBoot();
+  chatWelcome();
+  aiSetBuild();
+}
+function findById(id){
+  for(var i=0;i<data().length;i++){ if(String(data()[i].id) === String(id)) return data()[i]; }
+  return null;
+}
+function chatWelcome(){
+  if(!CHAT.length) CHAT.push(bot({ kind:'welcome' }));
+  renderChat(); buildChips();
+}
+function openPerfume(id){
+  palClose();
+  try{ if(typeof openSheet === 'function') openSheet(String(id)); }catch(e){}
+}
+function palOpen(q){
+  palBuild();
+  ITEM = null;
+  el('palWrap').classList.add('on');
+  setMode('chat');
+  chatWelcome();
+  refreshTexts();
+  if(q){ ask(String(q)); }
+  else { var i = el('palIn'); if(i) setTimeout(function(){ i.focus(); }, 80); }
+}
+function palClose(){
+  try{ if(VM.on) vmOff(); }catch(e){}
+  try{ ttsStop(); }catch(e){}
+  var w = el('palWrap'); if(w){ w.classList.remove('on','setOpen'); }
+  var box = el('aiSet'); if(box) box.classList.remove('on');
+  var i = el('palIn'); if(i) i.value = '';
+}
+function setMode(m){
+  MODE = (m === 'search') ? 'search' : 'chat';
+  var w = el('palWrap'); if(!w) return;
+  w.classList.toggle('palWrapSearch', MODE === 'search');
+  var tabs = el('palTabs');
+  if(tabs) Array.prototype.forEach.call(tabs.querySelectorAll('button'), function(b){ b.classList.toggle('on', b.getAttribute('data-m') === MODE); });
+  var hint = el('palHint');
+  if(hint) hint.textContent = MODE === 'search' ? L('بحث فوري في عطور ومكوّنات المختبر','Instant search across the lab’s perfumes and ingredients') : hintText();
+  var inp = el('palIn');
+  if(inp){
+    inp.value = '';
+    inp.placeholder = MODE === 'search'
+      ? L('اكتب اسم عطر أو دار أو نوتة…','Type a perfume, house or note…')
+      : L('اسألني: أفضل عطر عودي · بديل Sauvage · قارن Khamrah و Layton…','Ask me: best oud · a dupe for Sauvage · compare Khamrah and Layton…');
+    setTimeout(function(){ inp.focus(); }, 60);
+  }
+  if(MODE === 'search') renderSearch('');
+}
+function renderSearch(q){
+  var out = el('palOut'); if(!out) return;
+  var nq = N(q);
+  ROWS = []; SEL = 0;
+  var list = [];
+  if(!nq){
+    list = topList(data(), 8).map(function(p){ return { p:p, why:L('الأعلى تقييمًا','Top rated') }; });
+  }else{
+    var seen = {};
+    namesIn(q).forEach(function(p){ if(!seen[p.id]){ seen[p.id] = 1; list.push({ p:p, why:L('اسم مطابق','Name match') }); } });
+    var extra = data().filter(function(p){
+      if(seen[p.id]) return false;
+      return p.nt.some(function(n){ return N(n[0]).indexOf(nq) >= 0; }) || N(p.b).indexOf(nq) >= 0 || N(p.bAr).indexOf(nq) >= 0 || N((p.ac||[]).join(' ')).indexOf(nq) >= 0 || N(p.f).indexOf(nq) >= 0;
+    }).sort(function(a,b){ return weight(b) - weight(a); }).slice(0,14);
+    extra.forEach(function(p){ if(!seen[p.id]){ seen[p.id] = 1; list.push({ p:p, why:L('من البيانات','From the data') }); } });
+  }
+  ROWS = list.slice(0, 16);
+  out.innerHTML = '<div class="palGrp">' + (nq ? L('نتائج البحث','Search results') : L('أعلى العطور تقييمًا','Top-rated perfumes')) + '</div>'
+    + (ROWS.length ? ROWS.map(function(r, i){ return rowHTML(r).replace('class="palRow"', 'class="palRow" data-i="' + i + '"'); }).join('') : '<div class="palEmpty">' + L('ولا نتيجة — جرّب كلمة أقصر.','No results — try a shorter word.') + '</div>');
+  out.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ openPerfume(b.getAttribute('data-open')); }); });
+  paintSel();
+}
+function paintSel(){
+  var out = el('palOut'); if(!out) return;
+  out.querySelectorAll('[data-i]').forEach(function(el2){ el2.classList.toggle('on', +el2.getAttribute('data-i') === SEL); });
+}
+function refreshTexts(){
+  if(!BUILT) return;
+  var t = el('palTitle'); if(t) t.textContent = L('مساعد إنفنيتي','Infinity Assistant');
+  var s = el('palSub'); if(s) s.textContent = subText();
+  var tabs = el('palTabs');
+  if(tabs){ var bs = tabs.querySelectorAll('button'); if(bs[0]) bs[0].textContent = L('محادثة','Chat'); if(bs[1]) bs[1].textContent = L('بحث','Search'); }
+  var talk = el('palTalk');
+  if(talk){
+    var bEl = talk.querySelector('b'); if(bEl) bEl.textContent = L('محادثة مباشرة','Live voice');
+    talk.setAttribute('title', L('محادثة مباشرة: اتكلم وأنا أرد بالصوت ثم أرجّع لك المايك','Live voice: speak, I answer by voice, then hand the mic back'));
+    if(!VM.on) vmPaint(L('جاهز — اضغط واتكلم','Ready — tap and speak'));
+  }
+  var close = el('palClose'); if(close) close.setAttribute('title', L('إغلاق','Close'));
+  var gear = el('palGear'); if(gear) gear.setAttribute('title', L('إعدادات الذكاء الحي','Live AI settings'));
+  var hint = el('palHint'); if(hint) hint.textContent = MODE === 'search' ? L('بحث فوري في عطور ومكوّنات المختبر','Instant search across the lab’s perfumes and ingredients') : hintText();
+  var inp = el('palIn');
+  if(inp) inp.placeholder = MODE === 'search' ? L('اكتب اسم عطر أو دار أو نوتة…','Type a perfume, house or note…') : L('اسألني: أفضل عطر عودي · بديل Sauvage · قارن Khamrah و Layton…','Ask me: best oud · a dupe for Sauvage · compare Khamrah and Layton…');
+  var box = el('aiSet');
+  if(box && box.classList.contains('on')) aiSetRender();
+  var lb = el('palLang');
+  if(lb){
+    lb.textContent = isEN() ? 'E/ع' : 'ع/E';
+    lb.setAttribute('title', L('التبديل إلى الإنجليزية','Switch to Arabic'));
+    lb.setAttribute('aria-label', L('التبديل إلى الإنجليزية','Switch to Arabic'));
+  }
+  renderChat(); buildChips();
+  if(MODE === 'search') renderSearch(el('palIn') ? el('palIn').value : '');
+}
+
+/* ---------------- الإرسال ---------------- */
+function pushBot(m){ CHAT.push(bot(m)); }
+function ask(q){
+  q = String(q || '').trim();
+  if(!q) return Promise.resolve('');
+  setMode('chat');
+  CHAT.push(userMsg(q));
+  if(CHAT.length > 1 && CHAT[0].kind === 'welcome') CHAT.shift();
+  var pend = typing(); CHAT.push(pend); renderChat();
+  if(VM.on) vmPaint(L('أفكّر…','Thinking…'), 'on');
+  var scope = scopeOf(q);
+  var done = function(m, src){
+    var idx = CHAT.indexOf(pend); if(idx < 0) return m;
+    CHAT[idx] = bot(m);
+    m.plain = plainOf(m) + (src ? ' · ' + src : '');
+    HIST.push({ role:'user', text:q });
+    HIST.push({ role:'assistant', text:plainOf(m) });
+    renderChat();
+    if(VM.on){ VM.busy = false; vmSpeak(plainOf(m)); }
+    else if(vcfg().auto){ try{ ttsSpeak(plainOf(m).slice(0,1200)); }catch(e){} }
+    return m;
+  };
+  if(scope === 'off'){ var rm = done({ kind:'refuse' }, L('بدون بحث — خارج نطاق العطور','no search — outside perfume scope')); return Promise.resolve(plainOf(rm)); }
+  if(aiReady()){
+    return aiCall(q).then(function(r){
+      var am = done({ kind:'text', ar:r.text, en:r.text }, aiLabel() + ' · ' + L('رد حي','live'));
+      return plainOf(am);
+    }).catch(function(e){
+      var why = aiErr(e);
+      var loc = localAnswer(q);
+      if(loc){
+        loc._err = L('الذكاء الحي ما اشتغل: ','Live AI failed: ') + why + L(' — اللي فوق جواب محرك المختبر المحلي.',' — the answer above is from the local lab engine.');
+        var lm = done(loc, '');
+        return plainOf(lm);
+      }
+      if(scope === 'perfume'){ return webThenDone(q, pend, why); }
+      var cm = done({ kind:'clarify' }, '');
+      return plainOf(cm);
+    });
+  }
+  var local = localAnswer(q);
+  if(local){ var l2 = done(local, L('من بيانات مختبر العطور','from the lab data')); return Promise.resolve(plainOf(l2)); }
+  if(scope === 'perfume'){ return webThenDone(q, pend); }
+  var c2 = done({ kind:'clarify' }, '');
+  return Promise.resolve(plainOf(c2));
+}
+function webThenDone(q, pend, aiWhy){
+  if(VM.on) vmPaint(L('أبحث في الإنترنت…','Searching the internet…'), 'on');
+  var mode = /مصمم|صمم|perfumer|nose/.test(N(q)) ? 'perfumer' : '';
+  var ps = namesIn(q);
+  var stores = (/سعر|بكم|شراء|متجر|وين اشتري|price|buy|store|shop/.test(N(q)) && ps[0]) ? storeLinks(ps[0]) : null;
+  return webLookup(q, mode).then(function(w){
+    var idx = CHAT.indexOf(pend);
+    var m;
+    if(w && (w.ar || w.en)) m = { kind:'web', w:w, rows:stores };
+    else if(stores) m = { kind:'stores', rows:stores };
+    else m = { kind:'none' };
+    if(idx >= 0){
+      var bm = bot(m);
+      if(aiWhy) bm.err = aiWhy;
+      CHAT[idx] = bm;
+      bm.plain = plainOf(bm);
+      HIST.push({ role:'user', text:q });
+      HIST.push({ role:'assistant', text:plainOf(bm) });
+      renderChat();
+      if(VM.on){ VM.busy = false; vmSpeak(plainOf(bm)); }
+      else if(vcfg().auto){ try{ ttsSpeak(plainOf(bm).slice(0,1200)); }catch(e){} }
+    }
+    return plainOf(bm);
+  });
+}
+function sayNote(txt){
+  CHAT.push(bot({ kind:'text', ar:'<span class="sysNote">' + esc0(txt) + '</span>', en:'<span class="sysNote">' + esc0(txt) + '</span>' }));
+  renderChat();
+}
+
+/* ---------------- الصوت ---------------- */
+var TTS = { voices:[], ar:null, en:null };
+function ttsOk(){ return ('speechSynthesis' in window) && !!window.SpeechSynthesisUtterance; }
+function ttsRefresh(){
+  if(!ttsOk()) return false;
+  try{
+    var vs = speechSynthesis.getVoices() || [];
+    if(!vs.length) return false;
+    TTS.voices = vs;
+    TTS.ar = vs.filter(function(v){ return /^ar[-_]SA/i.test(v.lang); })[0] || vs.filter(function(v){ return /^ar/i.test(v.lang); })[0] || null;
+    TTS.en = vs.filter(function(v){ return /^en[-_]US/i.test(v.lang); })[0] || vs.filter(function(v){ return /^en/i.test(v.lang); })[0] || null;
+    return true;
+  }catch(e){ return false; }
+}
+if(ttsOk()){
+  ttsRefresh();
+  try{ speechSynthesis.addEventListener('voiceschanged', ttsRefresh); }catch(e){ try{ speechSynthesis.onvoiceschanged = ttsRefresh; }catch(e2){} }
+}
+function ttsStop(){ try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} }
+function ttsSpeak(text, hooks){
+  hooks = hooks || {};
+  if(!text){ if(hooks.fail) hooks.fail('no-tts'); return false; }
+  ttsStop();
+  if(!ttsOk()){ if(hooks.fail) hooks.fail('no-tts'); return false; }
+  if(!TTS.voices.length) ttsRefresh();
+  try{
+    var u = new SpeechSynthesisUtterance(String(text));
+    var en = isEN();
+    u.lang = en ? 'en-US' : 'ar-SA'; u.rate = 1.03; u.pitch = 1; u.volume = 1;
+    var vv = en ? TTS.en : TTS.ar;
+    if(vv) u.voice = vv;
+    if(hooks.start) u.onstart = function(){ hooks.start(); };
+    if(hooks.end) u.onend = function(){ hooks.end(); };
+    u.onerror = function(e){ if(hooks.fail) hooks.fail((e && e.error) || 'error'); };
+    speechSynthesis.speak(u);
+    if(speechSynthesis.paused){ try{ speechSynthesis.resume(); }catch(e){} }
+    return true;
+  }catch(e){ if(hooks.fail) hooks.fail('error'); return false; }
+}
+function vcfg(){
+  var o = {};
+  try{ o = JSON.parse(localStorage.getItem(LS_VOICE) || '{}') || {}; }catch(e){ o = {}; }
+  return { auto: !!o.auto };
+}
+function vcfgSave(c){ try{ localStorage.setItem(LS_VOICE, JSON.stringify({ auto:!!c.auto })); }catch(e){} }
+
+var VM = { on:false, rec:null, listening:false, speaking:false, busy:false, gen:0, speakGen:0, restartT:0, endT:0, greeted:false };
+function vmSR(){ return window.SpeechRecognition || window.webkitSpeechRecognition; }
+function vmPaint(state, cls){
+  var b = el('palTalk'), s = el('palVState');
+  if(b){
+    var on = VM.on === true;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('data-state', !on ? 'off' : (VM.speaking ? 'speak' : (VM.busy ? 'think' : (VM.listening ? 'listen' : 'idle'))));
+  }
+  if(s && state !== undefined && state !== null){ s.className = 'vState' + (cls ? ' ' + cls : ''); s.textContent = state; }
+  else if(s && cls){ s.className = 'vState ' + cls; }
+}
+function vmStopRec(){
+  VM.gen++; VM.listening = false;
+  var r = VM.rec; VM.rec = null;
+  if(r){ try{ r.abort(); }catch(e){} }
+}
+function vmSchedule(delay){
+  clearTimeout(VM.restartT);
+  VM.restartT = setTimeout(function(){
+    VM.restartT = 0;
+    if(VM.on !== true || VM.busy === true || VM.speaking === true || VM.listening === true) return;
+    vmListen();
+  }, Math.max(120, delay || 380));
+}
+function vmOff(msg){
+  VM.on = false; VM.busy = false; VM.speaking = false;
+  VM.speakGen++; clearTimeout(VM.endT); VM.endT = 0;
+  clearTimeout(VM.restartT); VM.restartT = 0;
+  vmStopRec(); ttsStop();
+  vmPaint(msg || L('المحادثة المباشرة متوقفة','Live voice is off'));
+}
+function vmListen(){
+  if(VM.on !== true || VM.busy === true || VM.speaking === true) return;
+  var SR = vmSR(); if(!SR) return;
+  vmStopRec();
+  var gen = VM.gen, en = isEN();
+  var rec = new SR();
+  rec.lang = en ? 'en-US' : 'ar-SA';
+  rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 1;
+  VM.rec = rec;
+  rec.onstart = function(){ if(gen !== VM.gen || VM.on !== true) return; VM.listening = true; vmPaint(L('أسمعك… اتكلم','Listening… speak'), 'on'); };
+  rec.onresult = function(e){
+    if(gen !== VM.gen) return;
+    var q = '';
+    try{ q = (e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript || '').trim(); }catch(_e){}
+    VM.listening = false;
+    if(!q){ vmSchedule(500); return; }
+    VM.busy = true; VM.speaking = false;
+    vmStopRec();
+    vmPaint(L('أفكّر…','Thinking…'), 'on');
+    try{ Promise.resolve(ask(q)).catch(function(){ VM.busy = false; vmSchedule(700); }); }
+    catch(err){ VM.busy = false; vmSchedule(700); }
+  };
+  rec.onerror = function(ev){
+    if(gen !== VM.gen) return;
+    VM.listening = false;
+    var er = (ev && ev.error) || '';
+    if(er === 'not-allowed' || er === 'service-not-allowed'){ vmOff(L('المايك مرفوض من المتصفح','Microphone blocked by the browser')); sayNote(micHelpMsg()); return; }
+    if(er === 'audio-capture'){ vmOff(L('ما لقيت مايك على هذا الجهاز','No microphone found')); return; }
+    if(er === 'no-speech' || er === 'aborted'){ if(VM.on === true && VM.busy !== true) vmSchedule(450); return; }
+    if(VM.on === true && VM.busy !== true){ vmPaint(L('أعيد المحاولة…','Listening again…'), 'on'); vmSchedule(850); }
+  };
+  rec.onend = function(){ if(gen !== VM.gen) return; VM.listening = false; if(VM.on === true && VM.busy !== true && VM.speaking !== true) vmSchedule(420); };
+  try{ rec.start(); }catch(e){ if(VM.on === true && VM.busy !== true) vmSchedule(650); }
+}
+function vmSpeechDone(my){
+  if(my !== VM.speakGen) return;
+  VM.speakGen++; VM.speaking = false;
+  clearTimeout(VM.endT); VM.endT = 0;
+  if(VM.on === true){ vmPaint(L('دورك — اتكلم','Your turn — speak'), 'on'); vmSchedule(260); }
+}
+function vmSpeechFail(my, why){
+  if(my !== VM.speakGen) return;
+  VM.speakGen++; VM.speaking = false;
+  clearTimeout(VM.endT); VM.endT = 0;
+  vmPaint(L('النطق ما اشتغل على هذا الجهاز','Voice playback failed') + (why ? ' (' + why + ')' : '') + L(' — الرد مكتوب فوق',' — the reply is written above'), 'bad');
+  if(VM.on === true) vmSchedule(950);
+}
+function vmSpeak(text){
+  if(VM.on !== true){ VM.busy = false; return; }
+  var plain = String(text || '').replace(/\s+/g,' ').trim().slice(0,900);
+  if(!plain){ VM.busy = false; vmSchedule(300); return; }
+  var my = ++VM.speakGen;
+  VM.speaking = true; VM.busy = false;
+  vmPaint(L('أتحدّث…','Speaking…'), 'on');
+  var words = plain.split(/\s+/).length;
+  var guard = Math.min(90000, Math.max(4000, Math.round(words * 430) + 3000));
+  clearTimeout(VM.endT);
+  VM.endT = setTimeout(function(){ if(my === VM.speakGen) vmSpeechDone(my); }, guard);
+  var ok = false;
+  try{ ok = ttsSpeak(plain, { start:function(){ if(my === VM.speakGen) vmPaint(L('أتحدّث…','Speaking…'), 'on'); }, end:function(){ vmSpeechDone(my); }, fail:function(why){ vmSpeechFail(my, why); } }); }
+  catch(e){ vmSpeechFail(my, 'error'); return; }
+  if(!ok) vmSpeechFail(my, 'no-tts');
+}
+function vmOn(){
+  var SR = vmSR();
+  if(!SR){ vmPaint(L('المتصفح ما يدعم المايك — استخدم 🎙 أو اكتب سؤالك','This browser has no mic — use 🎙 or type'), 'bad'); return; }
+  micDenied().then(function(denied){
+    if(denied){ VM.on = false; vmPaint(L('المايك مرفوض من المتصفح','Microphone blocked'), 'bad'); sayNote(micHelpMsg()); return; }
+    vmOnGo();
+  });
+}
+function vmOnGo(){
+  VM.on = true; VM.busy = false; VM.speaking = false;
+  clearTimeout(VM.restartT); VM.restartT = 0;
+  vmPaint(L('أسمعك… اتكلم','Listening… speak'), 'on');
+  if(!ttsOk()) vmPaint(L('المايك شغّال، لكن ما فيه محرك نطق — الرد بيظهر نصًا','Mic is on, but there is no speech engine — replies will appear as text'), 'bad');
+  if(VM.greeted !== true){
+    VM.greeted = true;
+    sayNote(L('وضع المحادثة المباشرة مفعّل: اتكلم وأنا أرد عليك بالصوت، وكل ما أخلّص أرجّع لك المايك. اضغط الزر مرة ثانية للإيقاف.','Live voice is on: speak and I will answer by voice, then hand the mic back. Tap the button again to stop.'));
+  }
+  vmListen();
+}
+function vmToggle(){ if(VM.on === true) vmOff(); else vmOn(); }
+function micHelpMsg(){
+  return L('المتصفح رفض إذن المايك. اضغط أيقونة القفل جنب رابط الموقع، اختر «السماح» للمايك، ثم حدّث الصفحة وأعد المحاولة.',
+           'The browser blocked the microphone. Open the lock icon next to the site address, allow the microphone, then reload and try again.');
+}
+function micDenied(){
+  return new Promise(function(res){
+    try{
+      if(!navigator.permissions || !navigator.permissions.query) return res(false);
+      var p = navigator.permissions.query({ name:'microphone' });
+      if(p && p.then) p.then(function(st){ res(!!st && st.state === 'denied'); }).catch(function(){ res(false); });
+      else res(false);
+    }catch(_e){ res(false); }
+  });
+}
+var MIC_REC = null;
+function micBoot(){
+  var acts = el('palActs');
+  if(!acts || el('palMic')) return;
+  var SR = vmSR();
+  var b = document.createElement('button');
+  b.id = 'palMic'; b.className = 'micBtn' + (SR ? '' : ' off'); b.type = 'button';
+  b.title = SR ? L('تكلّم — سؤال واحد','Speak — one question') : L('الصوت غير مدعوم — اكتب سؤالك','Voice unsupported — type your question');
+  b.setAttribute('aria-label', L('إدخال صوتي','Voice input'));
+  b.innerHTML = '🎙';
+  acts.insertBefore(b, el('palGear'));
+  b.addEventListener('click', function(ev){
+    ev.preventDefault();
+    var inp = el('palIn');
+    if(!SR){ if(inp){ inp.focus(); } return; }
+    if(MIC_REC){ try{ MIC_REC.stop(); }catch(e){} MIC_REC = null; b.classList.remove('rec'); return; }
+    micDenied().then(function(denied){
+      if(denied){ sayNote(micHelpMsg()); return; }
+      var rec = new SR();
+      rec.lang = isEN() ? 'en-US' : 'ar-SA'; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 1;
+      MIC_REC = rec; b.classList.add('rec');
+      rec.onresult = function(e){
+        var q = (e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript || '').trim();
+        if(q){ if(inp) inp.value = ''; ask(q); }
+      };
+      rec.onerror = function(){ b.classList.remove('rec'); MIC_REC = null; };
+      rec.onend = function(){ b.classList.remove('rec'); MIC_REC = null; };
+      try{ rec.start(); }catch(e){ b.classList.remove('rec'); MIC_REC = null; }
+    });
+  });
+}
+
+/* ---------------- إعدادات الذكاء الحي ---------------- */
+function aiSetBuild(){
+  var box = el('aiSet');
+  if(!box) return;
+  box.innerHTML = '<h3>⚙ ' + L('إعدادات المساعد','Assistant settings') + ' <button class="x" id="aiSetX" type="button">' + L('إغلاق ✕','Close ✕') + '</button></h3>'
+    + '<button class="back" id="aiSetBack" type="button">↩ ' + L('رجوع للمحادثة','Back to chat') + '</button>'
+    + '<p>' + L('مساعد إنفنيتي يشتغل فورًا بلا مفتاح من بيانات مختبر العطور. ولو تبي إجابات حيّة أعمق، اختر مزوّدًا بمفتاح مجاني. كل شيء يُحفظ في متصفحك فقط ولا يُرسل إلا للمزوّد نفسه.','Infinity Assistant works instantly, keyless, from the Perfume Lab data. For deeper live answers, pick a provider with a free key. Everything is stored in your browser only and sent only to that provider.') + '</p>'
+    + '<label for="aiProv">' + L('المزوّد','Provider') + '</label><select id="aiProv"></select>'
+    + '<div class="aiHint" id="aiProvNote"></div>'
+    + '<label for="aiBase">Base URL</label><input id="aiBase" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1">'
+    + '<label for="aiModel">' + L('الموديل','Model') + '</label><input id="aiModel" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="model-name">'
+    + '<label for="aiKey">API Key</label><input id="aiKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="sk-... · AIza...">'
+    + '<div class="row"><button class="save" id="aiSave" type="button">' + L('حفظ الإعداد','Save settings') + '</button><a class="ghost" id="aiKeyLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">' + L('خذ مفتاح مجاني ↗','Get a free key ↗') + '</a></div>'
+    + '<div class="row"><button class="ghost" id="aiTest" type="button">' + L('اختبر الآن','Test now') + '</button><button class="danger" id="aiDel" type="button">' + L('حذف المفتاح من جهازي','Delete the key') + '</button></div>'
+    + '<span class="st" id="aiSt"></span>'
+    + '<label class="vChk"><input type="checkbox" id="aiAuto"> ' + L('اقرأ ردود المساعد تلقائيًا بصوت الجهاز','Read assistant replies aloud automatically') + '</label>';
+  var $id = function(id){ return document.getElementById(id); };
+  var fill = function(){
+    var c = aiCfg(), P = PROVIDERS[0];
+    for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === c.pid) P = PROVIDERS[i]; }
+    var sel = $id('aiProv');
+    sel.innerHTML = PROVIDERS.map(function(x){ return '<option value="' + x.id + '"' + (x.id === c.pid ? ' selected' : '') + '>' + esc0(x.n) + '</option>'; }).join('');
+    $id('aiBase').value = c.base || '';
+    $id('aiModel').value = c.model || '';
+    $id('aiKey').value = '';
+    $id('aiProvNote').textContent = (isEN() ? P.freeEn : P.freeAr) + ' · ' + (isEN() ? P.noteEn : P.noteAr);
+    $id('aiKeyLink').href = P.key || '#';
+    $id('aiAuto').checked = vcfg().auto;
+  };
+  var st = function(){
+    var s = $id('aiSt'); if(!s) return;
+    var ok = aiReady();
+    s.textContent = ok ? L('الذكاء الحي مفعّل ✓ — ','Live AI on ✓ — ') + aiLabel() : L('الوضع المحلي — بلا مفتاح','Local mode — keyless');
+    s.className = 'st' + (ok ? ' ok' : '');
+    var g = el('palGear'); if(g) g.classList.toggle('live', ok);
+    var h = el('palHint'); if(h && MODE === 'chat') h.textContent = hintText();
+    var sb = el('palSub'); if(sb) sb.textContent = subText();
+  };
+  var closeSet = function(){ box.classList.remove('on'); var w = el('palWrap'); if(w) w.classList.remove('setOpen'); };
+  $id('aiSetX').addEventListener('click', closeSet);
+  $id('aiSetBack').addEventListener('click', closeSet);
+  $id('aiProv').addEventListener('change', function(){
+    var pid = $id('aiProv').value, P = PROVIDERS[0];
+    for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === pid) P = PROVIDERS[i]; }
+    aiSave({ pid:pid, base:P.base || '', model:P.model || '', key:(aiCfg().pid === pid ? aiCfg().key : '') });
+    fill(); st();
+  });
+  $id('aiSave').addEventListener('click', function(){
+    var s = $id('aiSt');
+    var cfg = { pid:$id('aiProv').value, base:$id('aiBase').value.trim(), model:$id('aiModel').value.trim(), key:($id('aiKey').value || '').trim() || aiCfg().key };
+    if(!cfg.base || !cfg.model){ s.textContent = L('أكمل Base URL واسم الموديل أولًا','Complete the Base URL and model first'); s.className = 'st bad'; return; }
+    if(!cfg.key){ s.textContent = L('الصق مفتاح الـAPI أولًا','Paste the API key first'); s.className = 'st bad'; return; }
+    aiSave(cfg); $id('aiKey').value = ''; st();
+  });
+  $id('aiDel').addEventListener('click', function(){
+    var c = aiCfg(); c.key = ''; aiSave(c); $id('aiKey').value = ''; st();
+  });
+  $id('aiTest').addEventListener('click', function(){
+    var s = $id('aiSt');
+    if(!aiReady()){ s.textContent = L('احفظ الإعداد أولًا، ثم اختبره','Save the settings first, then test'); s.className = 'st bad'; return; }
+    s.textContent = L('جاري الاختبار…','Testing…'); s.className = 'st';
+    aiCall(L('اكتب جملة عطرية قصيرة جدًا.','Write one very short perfume sentence.')).then(function(r){
+      s.textContent = L('الاتصال يعمل ✓ — رد من ','Connection works ✓ — reply from ') + r.model; s.className = 'st ok';
+    }).catch(function(e){ s.textContent = L('ما اشتغل: ','Failed: ') + aiErr(e); s.className = 'st bad'; });
+  });
+  $id('aiAuto').addEventListener('change', function(){ vcfgSave({ auto: $id('aiAuto').checked }); });
+  fill(); st();
+}
+function aiSetRender(){ aiSetBuild(); }
+function aiSetToggle(){
+  var box = el('aiSet');
+  if(!box) return;
+  var w = el('palWrap');
+  var open = box.classList.toggle('on');
+  if(w) w.classList.toggle('setOpen', open);
+  if(open){ aiSetBuild(); var i = el('aiKey'); if(i) setTimeout(function(){ i.focus(); }, 60); }
+}
+
+/* ---------------- زر المساعد العائم ---------------- */
+function bootOrb(){
+  if(el('aromaOrb')) return;
+  var b = document.createElement('button');
+  b.id = 'aromaOrb'; b.type = 'button';
+  b.title = L('مساعد إنفنيتي — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)');
+  b.setAttribute('aria-label', L('مساعد إنفنيتي','Infinity Assistant'));
+  b.setAttribute('data-notr','');
+  b.innerHTML = logoSVG(42) + '<span class="orbRing"></span>';
+  document.body.appendChild(b);
+  b.addEventListener('click', function(){ palOpen(''); });
+  addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) && e.key && e.key.toLowerCase() === 'k'){
+      e.preventDefault();
+      var open = el('palWrap') && el('palWrap').classList.contains('on');
+      if(open) palClose(); else palOpen('');
+    } else if(e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement && document.activeElement.tagName || '')){
+      e.preventDefault(); palOpen('');
+    } else if(e.key === 'Escape'){
+      var w = el('palWrap');
+      if(w && w.classList.contains('on')) palClose();
+    }
+  });
+  /* درج المقارنة السفلي: ارفع الزر كي لا يغطيه */
+  try{
+    var tray = document.querySelector('.cmpTray');
+    if(tray){
+      var sync = function(){ document.body.classList.toggle('trayOpen', !tray.hidden && tray.offsetParent !== null); };
+      if(window.MutationObserver) new MutationObserver(sync).observe(tray, { attributes:true, attributeFilter:['hidden'] });
+      sync();
+    }
+  }catch(e){}
+}
+
+/* ---------------- اللغة والربط ---------------- */
+function wireLang(){
+  var b = document.getElementById('btnLang');
+  if(!b) return;
+  b.addEventListener('click', function(){ setTimeout(function(){ try{ refreshTexts(); var o=el('aromaOrb'); if(o) o.setAttribute('title', L('مساعد إنفنيتي — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)')); }catch(e){} }, 90); });
+}
+function wireSheet(){
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-aiask]') : null;
+    if(!t) return;
+    e.preventDefault(); e.stopPropagation();
+    var id = t.getAttribute('data-aiask');
+    var p = findById(id);
+    if(!p) return;
+    ITEM = p;
+    try{ if(typeof closeSheet === 'function') closeSheet(); }catch(_e){}
+    setTimeout(function(){
+      palOpen('');
+      ITEM = p;
+      CHAT.push(userMsg(L('اسأل إنفنيتي عن هذا','Ask Infinity about this') + ': ' + p.n));
+      var m = perfumeMsg(p);
+      CHAT.push(bot(m));
+      m.plain = plainOf(m);
+      HIST.push({ role:'user', text:L('اشرح لي عطر ','Tell me about ') + p.n });
+      HIST.push({ role:'assistant', text:plainOf(m) });
+      renderChat();
+    }, 120);
+  }, true);
+}
+function boot(){
+  bootOrb();
+  wireLang();
+  wireSheet();
+  try{
+    if(window.I18N && window.I18N.dict){
+      window.I18N.dict['✦ اسأل إنفنيتي عن هذا'] = '✦ Ask Infinity about this';
+      window.I18N.dict['✦ اسأل إنفنيتي عن هذا العطر'] = '✦ Ask Infinity about this perfume';
+    }
+  }catch(e){}
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+/* واجهة للاختبار والتشغيل */
+window.AromaAI = {
+  open: palOpen, close: palClose, ask: function(q){ return ask(q); },
+  state: function(){ return { built:BUILT, chat:CHAT, mode:MODE, item:ITEM, ai:aiReady() }; },
+  local: localAnswer, scope: scopeOf, html: msgHTML, plain: plainOf,
+  logoSVG: logoSVG
+};
+})();
 </script>
 </body>
 </html>
