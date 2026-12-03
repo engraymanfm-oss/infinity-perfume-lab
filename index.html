@@ -7980,8 +7980,7 @@ var REFUSE_EN = 'My scope is strictly perfume and its world 🌿 — notes, frag
 var WEB_HEAD_AR = 'ما حصلت المعلومة في مختبر العطور ولكن بحثت لك في الإنترنت ووجدت:';
 var WEB_HEAD_EN = 'I couldn\'t find that in Infinity Perfume Lab, so I searched the internet and found:';
 
-function userMsg(q){ return { role:'user', q:q }; }
-function typing(){ return { role:'bot', pending:true }; }
+function userMsg(q){ return { role:'user', q:q }; }function typing(){ return { role:'bot', pending:true }; }
 function bot(m){ m.role = 'bot'; return m; }
 
 function plainOf(m){
@@ -8094,7 +8093,7 @@ function welcomeHTML(){
     + '</ul>';
 }
 function msgHTML(m){
-  if(m.role === 'user') return esc0(m.q);
+  if(m.role === 'user') return esc0(m.q != null ? m.q : (isEN() ? (m.qEn || '') : (m.qAr || '')));
   if(m.pending) return '<span class="typing">●●●</span>';
   switch(m.kind){
     case 'welcome': return welcomeHTML();
@@ -8340,6 +8339,8 @@ function refreshTexts(){
     lb.setAttribute('title', L('التبديل إلى الإنجليزية','Switch to Arabic'));
     lb.setAttribute('aria-label', L('التبديل إلى الإنجليزية','Switch to Arabic'));
   }
+  var orb = el('aromaOrb');
+  if(orb){ orb.setAttribute('title', L('مساعد إنفنيتي — محادثة عطرية (Ctrl+K)','Infinity Assistant — perfume chat (Ctrl+K)')); orb.setAttribute('aria-label', L('مساعد إنفنيتي','Infinity Assistant')); }
   renderChat(); buildChips();
   if(MODE === 'search') renderSearch(el('palIn') ? el('palIn').value : '');
 }
@@ -8762,7 +8763,7 @@ function wireSheet(){
     setTimeout(function(){
       palOpen('');
       ITEM = p;
-      CHAT.push(userMsg(L('اسأل إنفنيتي عن هذا','Ask Infinity about this') + ': ' + p.n));
+      CHAT.push({ role:'user', qAr:('اسأل إنفنيتي عن هذا: ' + p.n), qEn:('Ask Infinity about this: ' + p.n) });
       var m = perfumeMsg(p);
       CHAT.push(bot(m));
       m.plain = plainOf(m);
