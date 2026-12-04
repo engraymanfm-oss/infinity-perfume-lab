@@ -841,6 +841,18 @@ header.top{
 .seg button{position:relative;z-index:1;background:none!important;box-shadow:none!important}
 .seg button[aria-pressed="true"]{background:none!important;color:#00224B;font-weight:700}
 
+/* ===== v3.1 · احتياط التباين لمقبض الشرائح =====
+   المقبض الذهبي (.tabLeaf/.segLeaf) يُقاس بعد ظهور الحاوي؛ وقبل القياس (تبويب المختبر قبل أول فتح،
+   أو تغيير حجم، أو أول تحميل) كان عرضه 0px فيبقى التبويب النشط نصًا كحليًا على خلفية كحلية = مخفيًا.
+   الآن: المقبض يظهر فقط بعد قياس حقيقي (leafLive)، وإلى أن يحدث ذلك يرتدي التبويب النشط القرص بنفسه. */
+.tabs .tabLeaf,.seg .segLeaf{opacity:0;transition:opacity .18s ease}
+.tabs.leafLive .tabLeaf,.seg.leafLive .segLeaf{opacity:1}
+.tabs:not(.leafLive) button[aria-selected="true"],
+.seg:not(.leafLive) button[aria-pressed="true"]{
+  background:linear-gradient(180deg,#F8EED9,#DCCFB2)!important;
+  color:#00224B!important;font-weight:700;
+  box-shadow:0 8px 20px rgba(240,225,196,.22), inset 0 1px 0 rgba(255,255,255,.8)!important}
+
 /* ---------- Gold Knob Slider (نمط المرجع 132534) ---------- */
 .nsl{position:relative;height:34px;margin-top:4px;--v:50%;direction:ltr;touch-action:pan-y}
 .nsl .slider{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;z-index:3;
@@ -4026,6 +4038,9 @@ function setView(v){
     if(S.mode==="dna" && typeof dnaRenderPyr==="function"){ dnaRenderFormula(); dnaRenderPyr(); dnaSync(-1); }
   }
   const tb=$(".tabs"); if(tb) moveLeaf(tb);
+  /* v3.1: شرائح أوضاع المختبر تُقاس الآن لمّا يصير التبويب مرئيًا (كانت تبقى غير مقيسة حتى أول ضغطة) */
+  const sg=$("#modeSeg");
+  if(sg){ moveLeaf(sg); requestAnimationFrame(function(){ moveLeaf(sg); }); }
 }
 function setMode(m){
   S.mode=m;
@@ -4409,7 +4424,12 @@ function moveLeaf(container){
   if(!leaf) return;
   const on = container.querySelector('[aria-selected="true"],[aria-pressed="true"]');
   if(!on) return;
-  const c = container.getBoundingClientRect(), b = on.getBoundingClientRect();
+  const c = container.getBoundingClientRect(), bw = on.getBoundingClientRect().width;
+  /* v3.1: حاوٍ مخفي أو غير مقيس (تبويب المختبر قبل أول فتح) لا نُصغّر مقبضه إلى صفر؛
+     نُبقي التبويب النشط على القرص الاحتياطي في CSS حتى يصبح القياس حقيقيًا. */
+  if(!(c.width > 1) || !(bw > 1)){ container.classList.remove("leafLive"); return; }
+  container.classList.add("leafLive");
+  const b = on.getBoundingClientRect();
   const x = b.left - c.left - container.clientLeft;
   const y = b.top - c.top - container.clientTop;
   leaf.style.width = b.width+"px";
@@ -4633,6 +4653,13 @@ function boot(){
   const relayout = ()=>$$(".tabs, .seg").forEach(el=>{ const leaf=el.querySelector(".tabLeaf,.segLeaf"); if(leaf) leaf._x=undefined; moveLeaf(el); });
   addEventListener("resize", relayout);
   addEventListener("load", relayout);
+  /* v3.1: أي تغيّر في مقاس الشريط (ظهور تبويب، دوران الجوال، خط لم يُحمّل بعد) يعيد ضبط المقبض */
+  if(window.ResizeObserver){
+    try{
+      const ro = new ResizeObserver(function(es){ es.forEach(function(e){ moveLeaf(e.target); setTimeout(function(){ moveLeaf(e.target); }, 80); }); });
+      $$(".tabs, .seg").forEach(function(el){ ro.observe(el); });
+    }catch(_e){}
+  }
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(relayout).catch(()=>{});
   setTimeout(relayout, 600);
 }
@@ -9134,7 +9161,8 @@ function vmListen(){
     if(gen !== VM.gen) return;
     VM.listening = false;
     var er = (ev && ev.error) || '';
-    if(er === 'not-allowed' || er === 'service-not-allowed'){ vmOff(L('المايك مرفوض من المتصفح','Microphone blocked by the browser')); sayNote(micHelpMsg()); return; }
+    if(er === 'not-allowed'){ vmOff(L('المايك مرفوض من المتصفح','Microphone blocked by the browser')); sayNote(micHelpMsg()); return; }
+    if(er === 'service-not-allowed'){ vmOff(L('خدمة تحويل الكلام إلى نص غير متاحة على هذا الجهاز','Speech-to-text is not available on this device')); sayNote(L('المايك نفسه متاح، لكن محرك التعرف على الكلام غير مفعّل هنا. جرّب من المتصفح أو اكتب سؤالك.','The microphone works, but this device has no speech recognition engine. Try a browser, or type your question.')); return; }
     if(er === 'audio-capture'){ vmOff(L('ما لقيت مايك على هذا الجهاز','No microphone found')); return; }
     if(er === 'no-speech' || er === 'aborted'){ if(VM.on === true && VM.busy !== true) vmSchedule(450); return; }
     if(VM.on === true && VM.busy !== true){ vmPaint(L('أعيد المحاولة…','Listening again…'), 'on'); vmSchedule(850); }
@@ -9171,9 +9199,15 @@ function vmSpeak(text){
   catch(e){ vmSpeechFail(my, 'error'); return; }
   if(!ok) vmSpeechFail(my, 'no-tts');
 }
+function vmNoSRMsg(){
+  return isAppShell()
+    ? L('هذا الجهاز ما فيه محرك تحويل كلام داخل التطبيق — اكتب سؤالك، أو افتح الموقع من المتصفح واستخدم المايك',
+        'This device has no speech-to-text engine inside the app — type your question, or open the site in a browser to use the mic')
+    : L('المتصفح ما يدعم المايك — استخدم 🎙 أو اكتب سؤالك','This browser has no mic — use 🎙 or type');
+}
 function vmOn(){
   var SR = vmSR();
-  if(!SR){ vmPaint(L('المتصفح ما يدعم المايك — استخدم 🎙 أو اكتب سؤالك','This browser has no mic — use 🎙 or type'), 'bad'); return; }
+  if(!SR){ vmPaint(vmNoSRMsg(), 'bad'); return; }
   micDenied().then(function(denied){
     if(denied){ VM.on = false; vmPaint(L('المايك مرفوض من المتصفح','Microphone blocked'), 'bad'); sayNote(micHelpMsg()); return; }
     vmOnGo();
@@ -9192,17 +9226,45 @@ function vmOnGo(){
 }
 function vmToggle(){ if(VM.on === true) vmOff(); else vmOn(); }
 function micHelpMsg(){
+  if(isAppShell()){
+    return L('إذن المايك مقفول في التطبيق. افتح إعدادات الجوال › التطبيقات › infinity perfume › الأذونات › الميكروفون › «السماح»، ثم اضغط «محادثة مباشرة» من جديد.',
+             'Microphone access is blocked for the app. Open phone Settings › Apps › Infinity Perfume › Permissions › Microphone › Allow, then tap Live voice again.');
+  }
   return L('المتصفح رفض إذن المايك. اضغط أيقونة القفل جنب رابط الموقع، اختر «السماح» للمايك، ثم حدّث الصفحة وأعد المحاولة.',
            'The browser blocked the microphone. Open the lock icon next to the site address, allow the microphone, then reload and try again.');
 }
+function isAppShell(){
+  try{ return /PerfumeLabApp\//i.test(navigator.userAgent || ''); }catch(_e){ return false; }
+}
+/* v3.1: لا نحكم بالرفض من navigator.permissions وحدها (في WebView تُرجع «denied» لمجرد أن الإذن
+   لم يُطلب بعد، فيظهر «المايك مرفوض» حتى والإذن متاح). نفتح المايك فعليًا: هذا الطلب هو ما يُظهر
+   حوار إذن التطبيق الأصلي، ثم نُغلق المسار فورًا ونترك speech recognition يبدأ. */
 function micDenied(){
   return new Promise(function(res){
+    var done = false;
+    function finish(v){ if(done) return; done = true; res(!!v); }
+    function viaPermissions(){
+      try{
+        if(!navigator.permissions || !navigator.permissions.query) return finish(false);
+        var p = navigator.permissions.query({ name:'microphone' });
+        if(p && p.then) p.then(function(st){ finish(!!st && st.state === 'denied'); }).catch(function(){ finish(false); });
+        else finish(false);
+      }catch(_e){ finish(false); }
+    }
+    var md = null;
+    try{ md = navigator.mediaDevices; }catch(_e){ md = null; }
+    if(!md || !md.getUserMedia || window.isSecureContext === false){ viaPermissions(); return; }
+    setTimeout(function(){ finish(false); }, 12000); /* سقف أمان: حوار إذن مفتوح لا يُعلّق الزر */
     try{
-      if(!navigator.permissions || !navigator.permissions.query) return res(false);
-      var p = navigator.permissions.query({ name:'microphone' });
-      if(p && p.then) p.then(function(st){ res(!!st && st.state === 'denied'); }).catch(function(){ res(false); });
-      else res(false);
-    }catch(_e){ res(false); }
+      md.getUserMedia({ audio:true }).then(function(st){
+        try{ (st.getAudioTracks() || []).forEach(function(t){ try{ t.stop(); }catch(_e){} }); }catch(_e){}
+        setTimeout(function(){ finish(false); }, 220); /* نترك المسار يُحرَّر قبل بدء التعرف */
+      }).catch(function(err){
+        var n = String((err && err.name) || '');
+        if(n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError'){ finish(false); return; } /* ما فيه مايك: يتولّاه خطأ audio-capture برسالته */
+        finish(n === 'NotAllowedError' || n === 'PermissionDeniedError' || n === 'SecurityError');
+      });
+    }catch(_e){ viaPermissions(); }
   });
 }
 var MIC_REC = null;
@@ -9219,7 +9281,7 @@ function micBoot(){
   b.addEventListener('click', function(ev){
     ev.preventDefault();
     var inp = el('palIn');
-    if(!SR){ if(inp){ inp.focus(); } return; }
+    if(!SR){ if(inp){ inp.focus(); } sayNote(vmNoSRMsg()); return; }
     if(MIC_REC){ try{ MIC_REC.stop(); }catch(e){} MIC_REC = null; b.classList.remove('rec'); return; }
     micDenied().then(function(denied){
       if(denied){ sayNote(micHelpMsg()); return; }
@@ -9725,7 +9787,10 @@ window.AromaAI = {
   open: palOpen, close: palClose, ask: function(q){ return ask(q); },
   state: function(){ return { built:BUILT, chat:CHAT, mode:MODE, item:ITEM, ai:aiReady() }; },
   local: localAnswer, scope: scopeOf, html: msgHTML, plain: plainOf,
-  logoSVG: logoSVG
+  logoSVG: logoSVG,
+  /* v3.1: إفصاح للاختبار الآلي/الدعم — منطق إذن المايك */
+  micDenied: micDenied, micHelpMsg: micHelpMsg, micNoSRMsg: vmNoSRMsg,
+  isAppShell: isAppShell, micSR: vmSR, vmOn: vmOn, vmOff: vmOff
 };
 })();
 </script>

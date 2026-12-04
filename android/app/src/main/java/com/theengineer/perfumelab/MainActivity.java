@@ -1,8 +1,10 @@
 package com.theengineer.perfumelab;
 
 import android.annotation.SuppressLint;
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -13,6 +15,8 @@ import android.view.animation.AlphaAnimation;
 import android.view.animation.Animation;
 import android.view.animation.DecelerateInterpolator;
 import android.webkit.CookieManager;
+import android.webkit.PermissionRequest;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -33,7 +37,9 @@ public class MainActivity extends Activity {
 
     private static final String HOME = "https://engraymanfm-oss.github.io/infinity-perfume-lab/";
     private static final String SITE_HOST = "engraymanfm-oss.github.io";
-    private static final String UA_SUFFIX = " PerfumeLabApp/1.5";
+    private static final String UA_SUFFIX = " PerfumeLabApp/3.1";
+    /** رمز طلب إذن المايك من المستخدم (RECORD_AUDIO) قبل تمريره إلى الصفحة. */
+    private static final int REQ_MIC = 701;
     /** لون الإقلاع الداكن: خلفية شاشة البداية وشريط الحالة. */
     private static final String SPLASH_COLOR = "#030A18";
 
@@ -49,6 +55,8 @@ public class MainActivity extends Activity {
     private LinearLayout errorPanel;
     private View splash;
     private boolean firstPageShown = false;
+    /** طلب المايك المعلّق من WebView حتى يجيب المستخدم على حوار إذن الأندرويد. */
+    private PermissionRequest pendingMicRequest = null;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -118,11 +126,51 @@ public class MainActivity extends Activity {
             }
         });
 
-        web.setWebChromeClient(new android.webkit.WebChromeClient() {
+        web.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onProgressChanged(WebView view, int newProgress) {
                 progress.setProgress(newProgress);
                 progress.setVisibility(newProgress >= 100 ? View.GONE : View.VISIBLE);
+            }
+
+            /*
+             * v3.1: المحادثة المباشرة (getUserMedia / SpeechRecognition) لا تعمل في WebView
+             * إلا إذا مُنح طلب الإذن هذا؛ الافتراضي هو الرفض فيظهر «المايك مرفوض من المتصفح».
+             * نمنح المايك فقط، وبعد إذن الأندرويد RECORD_AUDIO الفعلي.
+             */
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                MainActivity.this.runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!askAudioOnly(request)) {
+                            denyQuietly(request);
+                            return;
+                        }
+                        if (MainActivity.this.checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+                                == PackageManager.PERMISSION_GRANTED) {
+                            grantAudio(request);
+                            return;
+                        }
+                        // أول استعمال: نُبقي الطلب معلّقًا ونطلب إذن الأندرويد من المستخدم.
+                        MainActivity.this.denyOldPending();
+                        pendingMicRequest = request;
+                        try {
+                            MainActivity.this.requestPermissions(
+                                    new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC);
+                        } catch (Exception e) {
+                            pendingMicRequest = null;
+                            denyQuietly(request);
+                        }
+                    }
+                });
+            }
+
+            @Override
+            public void onPermissionRequestCanceled(PermissionRequest request) {
+                if (pendingMicRequest == request) {
+                    pendingMicRequest = null;
+                }
             }
         });
 
@@ -134,6 +182,53 @@ public class MainActivity extends Activity {
         errorPanel.setVisibility(View.GONE);
         progress.setVisibility(View.VISIBLE);
         web.loadUrl(HOME);
+    }
+
+    /** هل يطلب الصفحة المايك ضمن موارد الطلب؟ (المصدر الوحيد الذي نمنحه) */
+    private static boolean askAudioOnly(PermissionRequest request) {
+        String[] res = request == null ? null : request.getResources();
+        if (res == null) return false;
+        for (String r : res) {
+            if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) return true;
+        }
+        return false;
+    }
+
+    private static void grantAudio(PermissionRequest request) {
+        try {
+            request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+        } catch (Exception ignored) {
+            // الطلب انتهى قبل المنح (تنقّل أو إغلاق الصفحة)
+        }
+    }
+
+    private static void denyQuietly(PermissionRequest request) {
+        try {
+            request.deny();
+        } catch (Exception ignored) {
+            // لا شيء
+        }
+    }
+
+    private void denyOldPending() {
+        if (pendingMicRequest != null) {
+            denyQuietly(pendingMicRequest);
+            pendingMicRequest = null;
+        }
+    }
+
+    /** نتيجة حوار إذن RECORD_AUDIO: نُكمل الطلب المعلّق أو نرفضه. */
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != REQ_MIC) return;
+        PermissionRequest req = pendingMicRequest;
+        pendingMicRequest = null;
+        if (req == null) return;
+        boolean granted = grantResults.length > 0
+                && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+        if (granted) grantAudio(req);
+        else denyQuietly(req);
     }
 
     /** شاشة البداية الأصلية تختفي مرة واحدة فقط، بعد أول رسم للصفحة، بتلاشٍ ناعم. */
@@ -217,6 +312,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        denyOldPending();
         if (web != null) {
             web.destroy();
         }
