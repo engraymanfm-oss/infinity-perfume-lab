@@ -10296,7 +10296,7 @@ window.AromaAI = {
     host.dataset.syncBuilt='1';
     var pw=''; try{ pw=localStorage.getItem(LS_PW)||''; }catch(e){}
     host.innerHTML =
-      '<h3>'+ (P==='inf' ? '🔗 مزامنة الإعدادات بين المنصات' : '🔗 استخدم مزامنة Infinity') +'</h3>'
+      '<h3>🔗 إعدادات المساعد الشخصي</h3>'
       + '<p>'+ (P==='inf'
           ? 'باسوورد واحد يكفي: إعدادات المساعد (المزوّد والمفتاح والموديل، الصوت، الترجمة، المحادثة المباشرة) تُشفَّر وتُرفع، وأي منصة ثانية بنفس الباسوورد تاخذ النسخة.'
           : 'اكتب باسوورد مزامنة Infinity مرة وحدة، تنزل الإعدادات المشفّرة وتُطبَّق هنا، وما تحتاج تعيد أي إعداد.')
@@ -10305,8 +10305,8 @@ window.AromaAI = {
       + '<input id="'+P+'SyncPw" type="password" dir="ltr" autocomplete="off" placeholder="8 أحرف على الأقل">'
       + '<div class="aiHint" id="'+P+'-syncStat">'+lastSync()+'</div>'
       + '<div class="row">'
-      + '<button class="save" id="'+P+'SyncPush" type="button">'+ (P==='inf'?'رفع الإعدادات':'حفظ الباسوورد والمزامنة') +'</button>'
-      + '<button class="ghost" id="'+P+'SyncPull" type="button">'+ (P==='inf'?'جلب من السحابة':'جلب الآن') +'</button>'
+      + '<button class="save" id="'+P+'SyncPull" type="button">تأكيد ومزامنة</button>'
+      + '<button class="ghost" id="'+P+'SyncPush" type="button">إرسال إعدادات هذا الجهاز</button>'
       + '<button class="danger" id="'+P+'SyncForget" type="button">نسيان الباسوورد</button>'
       + '</div>';
     var inEl=host.querySelector('#'+P+'SyncPw');
