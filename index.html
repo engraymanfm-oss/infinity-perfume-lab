@@ -9623,8 +9623,7 @@ function hubRender(){
   var secs = [
     { id:'api', ar:'الـ API والذكاء الحي', en:'API & live AI' },
     { id:'voice', ar:'المحادثة المباشرة', en:'Live voice' },
-    { id:'tts', ar:'الصوت (TTS)', en:'Voice (TTS)' },
-    { id:'tr', ar:'الترجمة بالذكاء الاصطناعي', en:'AI translation' }
+    { id:'tts', ar:'الصوت (TTS)', en:'Voice (TTS)' }
   ];
   nav.innerHTML = secs.map(function(s,i){
     return '<button type="button" data-s="' + s.id + '"' + (HUB_NAV === s.id ? ' class="on"' : '') + '>' + (i+1) + ' · ' + L(s.ar, s.en) + '</button>';
@@ -9684,14 +9683,6 @@ function hubRender(){
       + '<label for="hubRate">' + L('سرعة القراءة','Rate') + '</label><div class="aiRangeRow"><input id="hubRate" type="range" min="0.7" max="1.4" step="0.03" value="' + v.rate + '"><b id="hubRateV">' + v.rate.toFixed(2) + '×</b></div>'
       + '<div class="aiRow"><button class="gh" id="hubVoiceSave" type="button">' + L('حفظ الصوت','Save voice') + '</button><button class="gh" id="hubTtsTest" type="button">' + L('اختبر الصوت','Test voice') + '</button><button class="dg" id="hubTtsStop" type="button">' + L('أوقف النطق','Stop speaking') + '</button></div>'
       + '<span class="aiStat" id="hubTtsSt">' + voiceStatusText(v) + '</span>'
-    + '</section>'
-    /* 4 · الترجمة */
-    + '<section class="aiSec" id="hub-tr">'
-      + '<h4><span class="n">4</span>' + L('الترجمة بالذكاء الاصطناعي','AI translation') + '<span class="tag">I18N</span></h4>'
-      + '<p>' + L('يترجم النصوص العربية الجديدة التي لم يغطّها قاموس الواجهة عند التحويل إلى E، بالمفتاح نفسه، ويحفظها في متصفحك.','Translates new Arabic interface strings the built-in dictionary does not cover when switching to E, using the same key, and saves them in your browser.') + '</p>'
-      + '<label class="aiChk"><input type="checkbox" id="hubTrOn"' + (t.enabled ? ' checked' : '') + '> ' + L('استخدم مفتاح الذكاء لترجمة النصوص الجديدة في وضع E','Use the AI key to translate new strings in E mode') + '</label>'
-      + '<div class="aiRow"><button class="gh" id="hubTrNow" type="button">' + L('ترجم النصوص الناقصة الآن','Translate missing strings now') + '</button><button class="dg" id="hubTrClear" type="button">' + L('امسح ذاكرة الترجمة','Clear translation memory') + '</button></div>'
-      + '<span class="aiStat" id="hubTrSt">' + L('المخزّن: ','Saved: ') + Object.keys(transCache()).length + L(' نصًا',' strings') + (st ? '' : ' · ' + L('يحتاج مفتاحًا','needs a key')) + '</span>'
     + '</section>';
 
   var $ = function(id){ return document.getElementById(id); };
@@ -9792,13 +9783,13 @@ function hubRender(){
   $('hubVoiceSave').addEventListener('click', function(){ voiceUiSave(true); });
   $('hubTtsTest').addEventListener('click', function(){ voiceUiSave(false); voiceTest(); });
   $('hubTtsStop').addEventListener('click', function(){ try{ ttsStop(); }catch(e){} hubStatus('hubTtsSt', L('أوقفت النطق.','Speech stopped.')); });
-  /* Translation */
-  $('hubTrOn').addEventListener('change', function(){
+  /* Translation — الواجهة انتقلت إلى إعدادات المساعد في لوحة القيادة، والمفتاح يصل بالمزامنة */
+  if($('hubTrOn')) $('hubTrOn').addEventListener('change', function(){
     transSave({ enabled: $('hubTrOn').checked });
     if($('hubTrOn').checked) maybeAutoTrans();
   });
-  $('hubTrNow').addEventListener('click', function(){ runTrans(true); });
-  $('hubTrClear').addEventListener('click', function(){
+  if($('hubTrNow')) $('hubTrNow').addEventListener('click', function(){ runTrans(true); });
+  if($('hubTrClear')) $('hubTrClear').addEventListener('click', function(){
     var c = transCache();
     var D = (window.I18N && window.I18N.dict) || {};
     Object.keys(c).forEach(function(k){ try{ delete D[k]; }catch(e){} });
