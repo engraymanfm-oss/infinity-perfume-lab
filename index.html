@@ -10247,6 +10247,14 @@ window.AromaAI = {
       if(SUFFIXES.indexOf(s)<0) return;
       try{ if(obj.settings[s]){ localStorage.setItem(P+'_'+s, obj.settings[s]); n++; } }catch(e){}
     });
+    /* الترجمة الذكية: '1' تشغيل · '0' إيقاف — تُطبّق على مفتاح المختبر وعلي المربع الحيّ */
+    try{
+      var tr = localStorage.getItem(P+'_tr_ai_v1');
+      if(tr === '0' || tr === '1'){
+        localStorage.setItem('aroma_ai_translate', JSON.stringify({enabled: tr === '1'}));
+        var cb = document.getElementById('hubTrOn'); if(cb) cb.checked = (tr === '1');
+      }
+    }catch(e){}
     return n;
   }
   function sbFetch(path, opts){
