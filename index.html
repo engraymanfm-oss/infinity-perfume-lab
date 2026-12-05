@@ -2006,7 +2006,7 @@ body.trayOpen #aromaOrb{bottom:96px}
 .ifAcct{position:relative}
 .ifAcct .ifaAcctT{font-size:11px}
 .ifAcct.on{box-shadow:0 0 0 1px rgba(240,225,196,.5) inset}
-#ifAcctMenu{position:fixed;z-index:9999;display:none;min-width:212px;padding:12px;border-radius:18px;
+#ifAcctMenu{position:fixed;z-index:9999;display:none;min-width:212px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:12px;border-radius:18px;
   background:linear-gradient(180deg,rgba(9,28,54,.99),rgba(3,8,18,.99));
   border:1px solid rgba(127,178,229,.3);box-shadow:0 24px 60px rgba(0,0,0,.6);color:#EAF3FC;
   font-family:'STC Forward','IBM Plex Sans Arabic',system-ui,sans-serif;text-align:start}
@@ -2018,8 +2018,36 @@ body.trayOpen #aromaOrb{bottom:96px}
 #ifAcctMenu button{width:100%;margin-top:9px;padding:9px;border-radius:12px;border:1px solid rgba(224,74,74,.35);
   background:rgba(224,74,74,.10);color:#FFC9C9;font:inherit;font-size:11.5px;cursor:pointer}
 @media (max-width:600px){ .ifAcct .ifaAcctT{display:none} }
+/* ===== v3.3 · لا وميض للمنصة قبل شاشة الدخول، والمساعد الشخصي لا يظهر تحتها =====
+   auth-locked تُضاف من سكربت الرأس قبل أول رسم حين لا توجد جلسة ولا اختيار مشاهد،
+   وتُزال لحظة إتمام الدخول أو الضغط على «المتابعة كمشاهد». */
+html.auth-locked #aromaOrb,
+html.auth-locked #palWrap,
+html.auth-locked .aiHub,
+html.auth-locked .palWrap{display:none !important;visibility:hidden !important;pointer-events:none !important}
+html.auth-locked header.top,
+html.auth-locked main.wrap{visibility:hidden !important}
 
 </style>
+<script>
+/* تثبيت الحجب من أول إطار: لا تظهر المنصة ولا زر المساعد الشخصي قبل شاشة الدخول */
+(function(){
+  try{
+    var lock = true;
+    try{ var s = JSON.parse(localStorage.getItem('inf-sso-session') || 'null'); lock = !(s && s.email); }catch(e){ lock = true; }
+    try{ if(lock && sessionStorage.getItem('inf-sso-guest') === '1') lock = false; }catch(e){}
+    window.__ifAuthLock = lock;
+    if(lock){
+      document.documentElement.classList.add('auth-locked');
+      /* شبكة أمان: لو تعذّر فتح شاشة الدخول لأي سبب لا تبقى الصفحة مخفية */
+      setTimeout(function(){
+        var a = document.getElementById('ifAuth');
+        if(!(a && a.classList.contains('on'))) document.documentElement.classList.remove('auth-locked');
+      }, 20000);
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <!-- ===== v1.8.2 · الانترو الصوتي: #splash ثابت في رأس الصفحة، وعنصر الصوت
@@ -10669,6 +10697,7 @@ window.InfinitySSO = (function(){
   function open(){
     var b = $('#ifAuth'); if (!b) return;
     b.classList.add('on'); b.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('auth-locked');
     document.body.style.overflow = 'hidden';
     tab('in');
     initGoogle();
@@ -10676,6 +10705,7 @@ window.InfinitySSO = (function(){
   function close(){
     var b = $('#ifAuth'); if (!b) return;
     b.classList.remove('on'); b.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('auth-locked');
     document.body.style.overflow = '';
   }
   function inApp(){ try { return new RegExp(UA_MARK).test(navigator.userAgent || '') || typeof window.AndroidDownload !== 'undefined'; } catch(e){ return false; } }
@@ -10698,10 +10728,20 @@ window.InfinitySSO = (function(){
     paint();
     var m = $('#ifAcctMenu'), btn = $('#ifAcctBtn'); if (!m || !btn) return;
     m.classList.add('on');
+    /* القائمة تبقى داخل الشاشة دائمًا: عرض محدود ثم موضع أفقي محسوب فعليًا (RTL) */
+    var pad = 12, vw = window.innerWidth, vh = window.innerHeight;
+    m.style.maxWidth = Math.max(180, vw - pad * 2) + 'px';
+    m.style.left = '0px'; m.style.right = 'auto'; m.style.top = '0px';
     var r = btn.getBoundingClientRect();
-    m.style.top = (r.bottom + 8) + 'px';
-    m.style.insetInlineStart = 'auto';
-    m.style.insetInlineEnd = Math.max(10, (window.innerWidth - r.right)) + 'px';
+    var box = m.getBoundingClientRect();
+    var w = Math.min(box.width || 212, vw - pad * 2);
+    var h = box.height || 0;
+    var left = Math.min(Math.max(pad, r.right - w), Math.max(pad, vw - pad - w));
+    var top = r.bottom + 8;
+    if (h && top + h > vh - pad) top = Math.max(pad, r.top - 8 - h);
+    m.style.left = Math.round(left) + 'px';
+    m.style.right = 'auto';
+    m.style.top = Math.round(top) + 'px';
     btn.classList.add('on');
   }
   function closeMenu(){
