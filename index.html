@@ -10251,6 +10251,12 @@ window.AromaAI = {
       .then(function(rows){
         if(!rows || !rows.length || !rows[0].payload) throw new Error('لا توجد نسخة محفوظة بعد');
         return openBox(rows[0].payload, pw);
+      })
+      .then(function(obj){
+        /* المالك يختار المنصات المستفيدة: إن لم تكن هذه المنصة ضمنها لا نطبّق */
+        if(obj && obj.targets && obj.targets.length && obj.targets.indexOf(P) < 0)
+          throw new Error('المالك ما فعّل المزامنة لهذه المنصة');
+        return obj;
       });
   }
   window.__settingsSync={push:push, pull:pull, collect:collect, apply:apply, ROW:ROW};
