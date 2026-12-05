@@ -72,8 +72,9 @@ input{font-family:inherit}
 
 /* ---------- header ---------- */
 header.top{
-  position:sticky;top:0;z-index:60;
-  /* V18 · بلا backdrop-filter: الهيدر ثابت ويُعاد رسمه مع التمرير، والتمويه كان أثقل بند على الجوال */
+  position:static;
+  /* الهيدر في التدفّق الطبيعي (لا sticky/لا fixed): شريط الأقسام يبقى في أعلى الصفحة ولا يتبع التمرير */
+  /* V18 · بلا backdrop-filter: التمويه كان أثقل بند على الجوال */
   background:linear-gradient(180deg,rgba(5,5,6,.97),rgba(5,5,6,.88) 78%,rgba(5,5,6,.66));
   border-bottom:1px solid rgba(240,225,196,.10);
 }
@@ -1199,14 +1200,6 @@ header.top,.tabs,.seg,.ctrlCard,.fRow,.beakerStage,.actionBar,.dialWrap,.libTabs
 .switch.on i::after{background:#F0E1C4;transform:translateX(-16px)}
 .switch:focus-visible{outline:2px solid #7FB2E5;outline-offset:2px}
 
-/* ---- Ripple Pad خفيف على خلفية الصفحة (لا يعترض أي نقرة) ---- */
-#ripplePad{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#ripplePad b{position:absolute;width:var(--d,120px);height:var(--d,120px);margin:calc(var(--d,120px) / -2);
-  border:1px solid rgba(127,178,229,.28);border-radius:50%;opacity:0;
-  animation:ripOut 1.15s cubic-bezier(.2,.6,.35,1) forwards;will-change:transform,opacity}
-#ripplePad b.gold{border-color:rgba(240,225,196,.30)}
-@keyframes ripOut{0%{opacity:.8;transform:scale(.12)}100%{opacity:0;transform:scale(1)}}
-
 /* ---- Copy Button: نسخ وصفة الخلطة ---- */
 .copyBtn{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:7px 13px;border-radius:999px;
   border:1px solid var(--line-strong);background:rgba(11,60,122,.32);color:var(--gold);font-size:11.5px;
@@ -1218,7 +1211,6 @@ header.top,.tabs,.seg,.ctrlCard,.fRow,.beakerStage,.actionBar,.dialWrap,.libTabs
 .miniBtn.copied{color:#9FE3B4;border-color:rgba(159,227,180,.55)}
 /* أيقونة التطبيق في رأس الصفحة: مربّع مدوّر بدل الدائرة (المحتوى بهامش آمن) */
 .brandBadge{border-radius:13px;object-fit:cover;background:#00224B}
-@media (prefers-reduced-motion: reduce){#ripplePad{display:none}}
 /* ===== V6 END ===== */
 
 /* ===== V7 · v1.6 — ست ميزات تفاعلية (تشابه · مقارنة · ترشّي · مزاج · مكوّن مكمّل · محاكي الجو) ===== */
@@ -4731,30 +4723,6 @@ function splash(){
   if(window.__perfumeIntroDone) return; /* انتهى الانترو بالفعل: لا نعيده */
 }
 
-/* ===== v1.4 · Ripple Pad خفيف على خلفية الصفحة (تأثير ui-moments) ===== */
-function ripplePad(){
-  if(!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let layer = document.getElementById('ripplePad');
-  if(!layer){
-    layer = document.createElement('div');
-    layer.id = 'ripplePad';
-    layer.setAttribute('aria-hidden', 'true');
-    document.body.insertBefore(layer, document.body.firstChild);
-  }
-  addEventListener('pointerdown', (e)=>{
-    if(e.button !== 0 && e.pointerType === 'mouse') return;
-    const n = 2;
-    for(let i=0;i<n;i++){
-      const b = document.createElement('b');
-      const size = 74 + i*40 + Math.random()*26;
-      b.className = Math.random() > .72 ? 'gold' : '';
-      b.style.cssText = 'left:'+e.clientX+'px;top:'+e.clientY+'px;--d:'+size+'px;animation-delay:'+(i*110)+'ms';
-      layer.appendChild(b);
-      setTimeout(()=>b.remove(), 1400 + i*110);
-    }
-  }, {passive:true});
-}
-
 /* ===== v1.4 · Copy Button: نسخ وصفة الخلطة ===== */
 function copyText(t){
   const done = ok=>toast(ok ? "تم النسخ" : "تعذّر النسخ على هذا الجهاز");
@@ -4832,7 +4800,7 @@ document.addEventListener("click", e=>{
 
 /* ================= boot ================= */
 function boot(){
-  ripplePad(); splash();
+  splash();
   buildFacets();
   $("#catSub").textContent = fmt(DATA.length)+" عطرًا موثقًا بالهرم العطري وصورة الزجاجة — Fragrantica وParfumo وسيفورا السعودية.";
   $("#aboutCount").textContent = fmt(DATA.length);
