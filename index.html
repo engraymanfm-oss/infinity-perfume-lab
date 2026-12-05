@@ -1790,11 +1790,6 @@ body.trayOpen #aromaOrb{bottom:96px}
 #hubLang{width:auto;min-width:44px;padding:0 8px;height:30px;border-radius:99px;border:1px solid rgba(240,225,196,.22);
   background:rgba(5,5,6,.45);color:var(--gold);font-size:11px;cursor:pointer;white-space:nowrap;font-family:'Cairo','Tajawal',sans-serif;flex:0 0 auto}
 #hubLang:hover{border-color:var(--gold)}
-.aiHubNav{display:flex;gap:6px;overflow-x:auto;padding:9px 13px 0;scrollbar-width:none;flex:0 0 auto}
-.aiHubNav::-webkit-scrollbar{display:none}
-.aiHubNav button{flex:0 0 auto;background:rgba(8,59,113,.45);border:1px solid rgba(127,178,229,.3);color:var(--sky);
-  border-radius:99px;padding:5px 11px;font-size:10.5px;font-family:inherit;cursor:pointer;white-space:nowrap}
-.aiHubNav button:hover,.aiHubNav button.on{border-color:var(--gold);color:var(--gold)}
 .aiHubBody{overflow:auto;padding:10px 13px 16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 .aiSec{border:1px solid rgba(240,225,196,.14);border-radius:14px;background:rgba(8,59,113,.2);padding:11px 12px;scroll-margin-top:8px}
 .aiSec h4{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:12.5px;margin:0 0 3px;font-weight:600}
@@ -9548,12 +9543,6 @@ function hubOpen(section){
       try{ sec.scrollIntoView({ block:'start' }); }catch(e){}
     }
   }
-  setTimeout(function(){
-    var nav = document.getElementById('hubNav');
-    if(!nav) return;
-    var b = nav.querySelector('[data-s="' + HUB_NAV + '"]');
-    if(b) b.scrollIntoView({ block:'nearest', inline:'center' });
-  }, 40);
 }
 function hubClose(){ var h = hubEl(); if(h) h.classList.remove('on'); }
 function hubBuild(){
@@ -9569,7 +9558,6 @@ function hubBuild(){
         + '<button id="hubLang" type="button" title="' + esc0(L('التبديل إلى الإنجليزية','Switch to Arabic')) + '">' + (isEN() ? 'E/ع' : 'ع/E') + '</button>'
         + '<button class="aiHubX" id="aiHubX" type="button" title="' + esc0(L('إغلاق','Close')) + '" aria-label="' + esc0(L('إغلاق','Close')) + '">✕</button>'
       + '</div>'
-      + '<div class="aiHubNav" id="hubNav"></div>'
       + '<div class="aiHubBody" id="aiHubBody"></div>'
     + '</div>';
   document.body.appendChild(w);
@@ -9578,13 +9566,6 @@ function hubBuild(){
   document.getElementById('hubLang').addEventListener('click', function(){
     try{ window.I18N.apply(isEN() ? 'ar' : 'en'); }catch(e){}
     setTimeout(function(){ try{ refreshTexts(); hubRender(); }catch(e){} }, 70);
-  });
-  document.getElementById('hubNav').addEventListener('click', function(e){
-    var b = e.target.closest('button'); if(!b) return;
-    HUB_NAV = b.getAttribute('data-s');
-    var sec = document.getElementById('hub-' + HUB_NAV);
-    if(sec) sec.scrollIntoView({ behavior:'smooth', block:'start' });
-    Array.prototype.forEach.call(document.querySelectorAll('#hubNav button'), function(x){ x.classList.toggle('on', x === b); });
   });
   addEventListener('keydown', function(e){
     if(e.key === 'Escape' && hubEl() && hubEl().classList.contains('on')) hubClose();
@@ -9613,21 +9594,12 @@ function hubRender(){
   if(!body) return;
   var boxEl = document.querySelector('#aiHub .aiHubBox');
   if(boxEl) boxEl.setAttribute('aria-label', L('إعدادات المساعد','Assistant settings'));
-  var nav = document.getElementById('hubNav');
   var c = aiCfg();
   var P = PROVIDERS[0];
   for(var i=0;i<PROVIDERS.length;i++){ if(PROVIDERS[i].id === c.pid) P = PROVIDERS[i]; }
   var v = vcfg();
   var t = transCfg();
   var st = aiReady();
-  var secs = [
-    { id:'api', ar:'الـ API والذكاء الحي', en:'API & live AI' },
-    { id:'voice', ar:'المحادثة المباشرة', en:'Live voice' },
-    { id:'tts', ar:'الصوت (TTS)', en:'Voice (TTS)' }
-  ];
-  nav.innerHTML = secs.map(function(s,i){
-    return '<button type="button" data-s="' + s.id + '"' + (HUB_NAV === s.id ? ' class="on"' : '') + '>' + (i+1) + ' · ' + L(s.ar, s.en) + '</button>';
-  }).join('');
   var voiceSel = voiceOptions(v.voice);
   var elSel = elVoiceOptions(v.elVoice);
   body.innerHTML =
