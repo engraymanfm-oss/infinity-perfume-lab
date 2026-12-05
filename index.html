@@ -10422,7 +10422,7 @@ window.InfinitySSO = (function(){
     return p;
   }
   async function pull(){
-    var r = await req(SB + '/rest/v1/family_workspaces?workspace_key=eq.' + encodeURIComponent(WS) + '&select=id,payload,updated_at&limit=1', { headers: headers() });
+    var r = await req(SB + '/rest/v1/family_workspaces?workspace_key=eq.' + encodeURIComponent(WS) + '&select=id,payload,created_at&limit=1', { headers: headers() });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     var arr = await r.json();
     if (arr && arr.length) { rowId = arr[0].id; cache = norm(arr[0].payload); return cache; }
