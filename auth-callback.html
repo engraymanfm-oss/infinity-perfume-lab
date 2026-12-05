@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إتمام الدخول بحساب قوقل · Infinity Perfume</title>
+<style>
+  :root{--dark:#00224B; --cream:#DED6C2; --gold:#F0E1C4; --dim:#93A9C4}
+  *{box-sizing:border-box}
+  body{margin:0; min-height:100vh; display:grid; place-items:center; padding:22px 18px;
+    background:radial-gradient(120% 90% at 50% 0%, #0A2A52 0%, #00172F 55%, #000D1C 100%);
+    color:var(--cream); font:15px/1.75 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+  .card{width:100%; max-width:420px; padding:22px 18px 20px; border-radius:20px; text-align:center;
+    border:1px solid rgba(240,225,196,.26); background:linear-gradient(180deg, rgba(11,60,122,.55), rgba(2,14,28,.85));
+    box-shadow:0 18px 44px rgba(0,0,0,.45), 0 0 0 1px rgba(31,107,255,.14) inset}
+  .mark{width:66px; height:40px; margin:0 auto 6px; display:block; filter:drop-shadow(0 0 10px rgba(127,178,229,.55))}
+  h1{font-size:16.5px; margin:4px 0 6px; color:var(--gold)}
+  p{font-size:12.5px; color:var(--dim); margin:0 0 14px; line-height:1.85}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    padding:13px 16px; border-radius:999px; border:0; cursor:pointer; font:inherit; font-weight:700;
+    background:linear-gradient(180deg,#F3E6CC,#D9C49A); color:#20180A; text-decoration:none;
+    box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .btn.ghost{background:rgba(11,60,122,.5); color:var(--cream); border:1px solid rgba(127,178,229,.45);
+    box-shadow:none; margin-top:9px; font-weight:600; font-size:13px}
+  .state{font-size:12px; color:#C6D4E6; margin-top:12px; min-height:18px}
+  .state.ok{color:#9FD8B4}
+  .state.bad{color:#F0A8A8}
+  .spin{width:26px; height:26px; margin:2px auto 10px; border-radius:50%;
+    border:3px solid rgba(240,225,196,.22); border-top-color:var(--gold); animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hide{display:none !important}
+  .note{font-size:11px; color:#7D8FA8; margin-top:12px; line-height:1.8}
+</style>
+</head>
+<body>
+<main class="card">
+  <svg class="mark" viewBox="0 0 200 120" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9FCBFF"/><stop offset=".5" stop-color="#3875B0"/><stop offset="1" stop-color="#F0E1C4"/>
+    </linearGradient></defs>
+    <path d="M100 60 C100 18 160 18 160 60 C160 102 100 102 100 60 C100 18 40 18 40 60 C40 102 100 102 100 60 Z"
+          fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"/>
+  </svg>
+  <h1 id="title">إتمام الدخول بحساب قوقل</h1>
+  <p id="sub">نُعيدك إلى تطبيق Infinity Perfume مسجّلاً بحساب قوقل…</p>
+  <div class="spin" id="spin"></div>
+  <a class="btn hide" id="openApp" href="#">متابعة إلى التطبيق</a>
+  <a class="btn ghost hide" id="openSite" href="https://engraymanfm-oss.github.io/infinity-perfume-lab/">فتح الموقع في المتصفح</a>
+  <div class="state" id="state"></div>
+  <div class="note" id="note"></div>
+</main>
+<script>
+(function(){
+  const APP_SCHEME = 'infinityperfume://auth';
+  const SITE = 'https://engraymanfm-oss.github.io/infinity-perfume-lab/';
+  const $ = s => document.querySelector(s);
+  const elTitle = $('#title'), elSub = $('#sub'), elState = $('#state'),
+        elOpen = $('#openApp'), elSite = $('#openSite'), elSpin = $('#spin'), elNote = $('#note');
+  function params(){
+    const out = {};
+    const add = str => {
+      if(!str) return;
+      String(str).replace(/^[?#]/, '').split('&').forEach(kv => {
+        if(!kv) return;
+        const i = kv.indexOf('=');
+        const k = decodeURIComponent((i < 0 ? kv : kv.slice(0, i)).replace(/\+/g, ' '));
+        const v = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+        if(k && !(k in out)) out[k] = v;
+      });
+    };
+    add(location.hash); add(location.search);
+    return out;
+  }
+  const p = params();
+  const token = p.id_token || p.credential || '';
+  const error = p.error || '';
+  if(token){
+    const deep = APP_SCHEME + '?id_token=' + encodeURIComponent(token)
+      + (p.state ? '&state=' + encodeURIComponent(p.state) : '')
+      + (p.nonce ? '&nonce=' + encodeURIComponent(p.nonce) : '');
+    elOpen.setAttribute('href', deep);
+    elOpen.classList.remove('hide');
+    elSpin.classList.add('hide');
+    elTitle.textContent = 'تم التحقق من حساب قوقل';
+    elSub.textContent = 'اضغط «متابعة إلى التطبيق» للرجوع إلى Infinity Perfume مسجّلاً.';
+    elState.className = 'state ok';
+    setTimeout(() => { try { location.href = deep; } catch(e){} }, 250);
+    setTimeout(() => {
+      if(document.hidden) return;
+      elState.textContent = 'إن لم يرجعك التطبيق تلقائيًا، اضغط «متابعة إلى التطبيق».';
+      elNote.textContent = 'هذا الرابط يفتح تطبيق Infinity Perfume بعد تحديثه لدعم دخول قوقل. وإلا افتح الموقع في المتصفح وسجّل الدخول هناك.';
+    }, 1400);
+    try { window.__authDeepLink = deep; } catch(e){}
+    return;
+  }
+  if(error){
+    elSpin.classList.add('hide');
+    elTitle.textContent = 'ما تم الدخول بحساب قوقل';
+    elSub.textContent = error === 'access_denied' ? 'أُلغي الدخول من نافذة قوقل أو لم يُختر حساب.' : 'رفض قوقل إتمام الدخول لهذا الطلب.';
+    elState.className = 'state bad'; elState.textContent = error;
+    elSite.classList.remove('hide');
+    elNote.textContent = error === 'redirect_uri_mismatch'
+      ? 'يجب إضافة عنوان هذه الصفحة ضمن Authorized redirect URIs لمعرّف عميل قوقل.'
+      : '';
+    return;
+  }
+  elSpin.classList.add('hide');
+  elTitle.textContent = 'صفحة عودة دخول قوقل';
+  elSub.textContent = 'هذه الصفحة تُستخدم تلقائيًا بعد الموافقة على حساب قوقل من داخل التطبيق. لا يوجد رمز دخول الآن.';
+  elOpen.classList.add('hide');
+  elSite.classList.remove('hide');
+  elNote.textContent = 'إن وصلت هنا بعد موافقة قوقل ولم يرجعك التطبيق، أعد المحاولة من زر «الدخول بحساب قوقل» داخل التطبيق.';
+})();
+</script>
+</body>
+</html>

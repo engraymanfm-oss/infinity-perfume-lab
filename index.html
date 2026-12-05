@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <!-- v3.1 · سياسة أمان المحتوى: GitHub Pages لا يسمح بترويسات HTTP، فالقائمة المغلقة هنا تحمي مفاتيح المستخدم من الإرسال لنطاق غير معلن -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob: data:; connect-src 'self' https://gyufbddujnllmmahysdz.supabase.co https://ar.wikipedia.org https://en.wikipedia.org https://api.duckduckgo.com https://generativelanguage.googleapis.com https://api.groq.com https://api.elevenlabs.io https://openrouter.ai https://api.cohere.com https://api.cerebras.ai https://api.mistral.ai https://api.cloudflare.com https://models.github.ai https://open.bigmodel.cn https://api.axforge.ai https://proxy.gonkabroker.com https://integrate.api.nvidia.com https://api.kilo.ai https://oai.endpoints.kepler.ai.cloud.ovh.net https://api-inference.modelscope.cn https://api.runcrate.ai https://api.siliconflow.cn https://api.aionlabs.ai https://api.llm7.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob: data:; connect-src 'self' https://gyufbddujnllmmahysdz.supabase.co https://ar.wikipedia.org https://en.wikipedia.org https://api.duckduckgo.com https://generativelanguage.googleapis.com https://api.groq.com https://api.elevenlabs.io https://openrouter.ai https://api.cohere.com https://api.cerebras.ai https://api.mistral.ai https://api.cloudflare.com https://models.github.ai https://open.bigmodel.cn https://api.axforge.ai https://proxy.gonkabroker.com https://integrate.api.nvidia.com https://api.kilo.ai https://oai.endpoints.kepler.ai.cloud.ovh.net https://api-inference.modelscope.cn https://api.runcrate.ai https://api.siliconflow.cn https://api.aionlabs.ai https://api.llm7.io https://accounts.google.com https://oauth2.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* v2.0 · يطبّق اللغة المحفوظة قبل الرسم لمنع وميض الاتجاه */
 try{if(localStorage.getItem('aroma_lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
@@ -1915,6 +1915,108 @@ body.trayOpen #aromaOrb{bottom:96px}
   .labGrid > .panel:nth-child(3){order:3}
 }
 </style>
+
+<!-- ===== Infinity SSO · القالب الموحّد (CSS) ===== -->
+<style id="ifAuthCss">
+/* ===== Infinity SSO · القالب الموحّد لواجهة الدخول — نفس الشكل في المنصات الأربع =====
+   الجذر: .ifAuth — وكل ما داخله بأسماء ifa* حتى لا يتعارض مع أنماط أي منصة. */
+.ifAuth{position:fixed;inset:0;z-index:9996;display:none;place-items:center;padding:16px;overflow:auto;
+  background:radial-gradient(120% 90% at 50% -12%,rgba(56,117,176,.46),transparent 62%),
+             radial-gradient(90% 70% at 82% 110%,rgba(240,225,196,.10),transparent 66%),
+             linear-gradient(165deg,#00224B 0%,#050506 54%,#083B71 100%)}
+.ifAuth.on{display:grid}
+.ifAuth .ifaCard{position:relative;width:min(420px,100%);margin:auto;padding:22px 20px 14px;border-radius:26px;
+  background:linear-gradient(180deg,rgba(8,26,50,.95),rgba(3,8,18,.98));
+  border:1px solid rgba(127,178,229,.24);
+  box-shadow:0 34px 90px rgba(0,0,0,.62),inset 0 1px 0 rgba(240,225,196,.10);
+  color:#EAF3FC;text-align:center;
+  font-family:'STC Forward','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+.ifAuth .ifaMark{width:86px;height:86px;margin:0 auto 6px;position:relative;display:grid;place-items:center}
+.ifAuth .ifaMark .ifaRing{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ifAuth .ifaMark .rA{fill:none;stroke:rgba(159,203,255,.30);stroke-width:1.2;stroke-dasharray:2 6;animation:ifaSpin 26s linear infinite;transform-origin:50% 50%}
+.ifAuth .ifaMark .rB{fill:none;stroke:rgba(240,225,196,.34);stroke-width:.9;stroke-dasharray:1 4;animation:ifaSpin 18s linear infinite reverse;transform-origin:50% 50%}
+@keyframes ifaSpin{to{transform:rotate(360deg)}}
+.ifAuth .ifaMark .ifaLogo{width:60px;height:60px;display:grid;place-items:center;filter:drop-shadow(0 0 13px rgba(127,178,229,.55))}
+.ifAuth .ifaMark .ifaLogo svg,.ifAuth .ifaMark .ifaLogo img{max-width:100%;max-height:100%;display:block}
+.ifAuth .ifaName{font-size:11.5px;letter-spacing:.14em;color:#F0E1C4;opacity:.92;margin-bottom:7px}
+.ifAuth .ifaTitle{margin:0 0 5px;font-size:19px;font-weight:600;color:#fff;font-family:inherit}
+.ifAuth .ifaSub{margin:0 0 12px;font-size:11.8px;line-height:1.85;color:#9FB6D2}
+.ifAuth .ifaErr{display:none;margin:0 0 10px;padding:9px 11px;border-radius:12px;text-align:start;
+  background:rgba(224,74,74,.12);border:1px solid rgba(224,74,74,.38);color:#FFC9C9;font-size:11.5px;line-height:1.7}
+.ifAuth .ifaErr.on{display:block}
+.ifAuth .ifaTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 12px;border-radius:999px;
+  background:rgba(4,14,28,.7);border:1px solid rgba(127,178,229,.18)}
+.ifAuth .ifaTabs button{border:0;background:transparent;color:#9FB6D2;font:inherit;font-size:12px;padding:8px 6px;border-radius:999px;cursor:pointer}
+.ifAuth .ifaTabs button.on{background:linear-gradient(180deg,rgba(240,225,196,.96),rgba(217,196,154,.96));color:#20180A;font-weight:700}
+.ifAuth .ifaField{display:block;text-align:start;margin:0 0 9px}
+.ifAuth .ifaField>span{display:block;font-size:11px;color:#9FB6D2;margin:0 3px 5px}
+.ifAuth input{width:100%;box-sizing:border-box;padding:12px 13px;border-radius:14px;border:1px solid rgba(127,178,229,.26);
+  background:rgba(4,14,28,.72);color:#EAF3FC;font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.ifAuth input::placeholder{color:#5E7591}
+.ifAuth input:focus{border-color:rgba(240,225,196,.65);box-shadow:0 0 0 3px rgba(240,225,196,.10)}
+.ifAuth .ifaBtn{width:100%;margin-top:2px;padding:13px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:700;font-size:14px;
+  background:linear-gradient(180deg,#F3E6CC,#D9C49A);color:#20180A;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.ifAuth .ifaBtn:disabled{opacity:.62;cursor:default}
+.ifAuth .ifaRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 2px 9px;font-size:10.5px;color:#9FB6D2}
+.ifAuth .ifaRow label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ifAuth .ifaRow input[type=checkbox]{width:13px;height:13px;accent-color:#D9C49A}
+.ifAuth .ifaPass{position:relative}
+.ifAuth .ifaPass input{padding-inline-end:42px}
+.ifAuth .ifaEye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:grid;place-items:center;
+  border:0;background:transparent;color:#9FB6D2;cursor:pointer;border-radius:10px}
+.ifAuth .ifaEye svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.ifAuth .ifaHint{margin:4px 3px 0;font-size:10px;line-height:1.7;color:#7F96B2}
+.ifAuth .ifaOr{display:flex;align-items:center;gap:10px;margin:13px 0 10px;color:#6F86A3;font-size:10.5px}
+.ifAuth .ifaOr::before,.ifAuth .ifaOr::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(127,178,229,.3),transparent)}
+.ifAuth .ifaGHost{display:none;justify-content:center}
+.ifAuth .ifaGBtn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.96);color:#1F2937;border:1px solid rgba(127,178,229,.3);font:inherit;font-size:13px;font-weight:600}
+.ifAuth .ifaGBtn svg{width:17px;height:17px;flex:none}
+.ifAuth .ifaNote{margin:8px 0 0;font-size:10.5px;line-height:1.8;color:#8FA6C2}
+.ifAuth .ifaGuest{width:100%;margin-top:12px;padding:10px;border:0;border-top:1px solid rgba(127,178,229,.14);
+  background:transparent;color:#9FB6D2;font:inherit;font-size:11.5px;cursor:pointer}
+.ifAuth .ifaGuest:hover{color:#F0E1C4}
+.ifAuth .ifaAlt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin-top:6px}
+.ifAuth .ifaAlt button{border:0;background:transparent;color:#8FA6C2;font:inherit;font-size:10.8px;cursor:pointer;padding:4px 2px}
+.ifAuth .ifaAlt button:hover{color:#F0E1C4}
+.ifAuth .ifaFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;
+  border-top:1px solid rgba(127,178,229,.12);font-size:9.5px;color:#5E7591;letter-spacing:.05em}
+.ifAuth .ifaFoot b{color:#8FA6C2;font-weight:600;letter-spacing:.06em}
+.ifAuth .ifaSync{display:flex;align-items:center;gap:6px;justify-content:center;font-size:9.5px;color:#6F86A3;margin-top:6px}
+.ifAuth .ifaSync i{width:6px;height:6px;border-radius:50%;background:#3FBF7F;box-shadow:0 0 8px rgba(63,191,127,.7)}
+.ifAuth .ifaSync.bad i{background:#E04A4A;box-shadow:0 0 8px rgba(224,74,74,.7)}
+.ifAuth .ifaSync.run i{background:#F0E1C4;box-shadow:0 0 8px rgba(240,225,196,.7)}
+/* أكواد التحقق (6 خانات) — تبقى بنفس القالب */
+.ifAuth .ifaCells{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.ifAuth .ifaCells input{text-align:center;padding:10px 0;font-size:16px;letter-spacing:0;border-radius:12px}
+.ifAuth .ifaBox{margin-top:10px;padding:12px;border-radius:16px;text-align:start;
+  background:rgba(4,14,28,.6);border:1px solid rgba(127,178,229,.18)}
+.ifAuth .ifaWho{font-size:11px;line-height:1.8;color:#B9CBE2}
+.ifAuth .ifaOk{margin:6px 0 10px;padding:9px 11px;border-radius:12px;text-align:start;font-size:11px;
+  background:rgba(63,191,127,.10);border:1px solid rgba(63,191,127,.35);color:#BFEBD2}
+@media (max-width:600px){
+  .ifAuth .ifaCard{padding:18px 15px 12px;border-radius:22px}
+  .ifAuth .ifaMark{width:74px;height:74px}
+  .ifAuth .ifaMark .ifaLogo{width:52px;height:52px}
+}
+/* زر الحساب في الهيدر */
+.ifAcct{position:relative}
+.ifAcct .ifaAcctT{font-size:11px}
+.ifAcct.on{box-shadow:0 0 0 1px rgba(240,225,196,.5) inset}
+#ifAcctMenu{position:fixed;z-index:9999;display:none;min-width:212px;padding:12px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(9,28,54,.99),rgba(3,8,18,.99));
+  border:1px solid rgba(127,178,229,.3);box-shadow:0 24px 60px rgba(0,0,0,.6);color:#EAF3FC;
+  font-family:'STC Forward','IBM Plex Sans Arabic',system-ui,sans-serif;text-align:start}
+#ifAcctMenu.on{display:block}
+#ifAcctMenu .ifaWho{display:grid;gap:3px;padding:2px 4px 10px;border-bottom:1px solid rgba(127,178,229,.16)}
+#ifAcctMenu .ifaWho b{font-size:13px;font-weight:600}
+#ifAcctMenu .ifaWho span{font-size:10.5px;color:#8FA6C2;word-break:break-all}
+#ifAcctMenu .ifaWho i{font-style:normal;font-size:9.5px;color:#F0E1C4;letter-spacing:.04em}
+#ifAcctMenu button{width:100%;margin-top:9px;padding:9px;border-radius:12px;border:1px solid rgba(224,74,74,.35);
+  background:rgba(224,74,74,.10);color:#FFC9C9;font:inherit;font-size:11.5px;cursor:pointer}
+@media (max-width:600px){ .ifAcct .ifaAcctT{display:none} }
+
+</style>
 </head>
 <body>
 <!-- ===== v1.8.2 · الانترو الصوتي: #splash ثابت في رأس الصفحة، وعنصر الصوت
@@ -2097,6 +2199,65 @@ body.trayOpen #aromaOrb{bottom:96px}
   </div>
 </aside>
 <div class="appMain">
+<!-- ===== Infinity SSO · واجهة الدخول الموحّدة (نفس القالب في المنصات الأربع) ===== -->
+<div class="ifAuth" id="ifAuth" role="dialog" aria-modal="true" aria-labelledby="ifAuthTitle" aria-hidden="true">
+  <div class="ifaCard">
+    <div class="ifaMark" aria-hidden="true">
+      <svg class="ifaRing" viewBox="0 0 120 120"><circle class="rA" cx="60" cy="60" r="52"/><circle class="rB" cx="60" cy="60" r="41"/></svg>
+      <span class="ifaLogo"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="ifaGradF" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#EAF3FC"/><stop offset=".55" stop-color="#BFDFFB"/><stop offset="1" stop-color="#7FB2E5"/></linearGradient><linearGradient id="ifaGradI" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0E1C4"/><stop offset=".45" stop-color="#BFDFFB"/><stop offset="1" stop-color="#3875B0"/></linearGradient></defs><path d="M80 30 H120 V38 H116 V76 C116 88 122 96 130 106 L154 160 Q159 172 146 172 H54 Q41 172 46 160 L70 106 C78 96 84 88 84 76 V38 H80 Z" fill="none" stroke="url(#ifaGradF)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 111 C63 111 63 142 78 142 C93 142 107 111 122 111 C137 111 137 142 122 142 C107 142 93 111 78 111 Z" fill="none" stroke="url(#ifaGradI)" stroke-width="8" stroke-linecap="round"/></svg></span>
+    </div>
+    <div class="ifaName">The ∞ Engineer</div>
+    <h2 class="ifaTitle" id="ifAuthTitle">أهلاً بعودتك</h2>
+    <p class="ifaSub" id="ifAuthSub">سجّل الدخول بحسابك لمتابعة مختبر العطور — نفس الحساب يعمل في منصاتك الأربع.</p>
+    <div class="ifaErr" id="ifErr" role="alert"></div>
+    <div class="ifaTabs" role="tablist" aria-label="تسجيل الدخول أو إنشاء حساب">
+      <button type="button" role="tab" id="ifTabIn" aria-selected="true" class="on">تسجيل الدخول</button>
+      <button type="button" role="tab" id="ifTabUp" aria-selected="false">إنشاء حساب</button>
+    </div>
+    <div id="ifPaneIn" role="tabpanel" aria-labelledby="ifTabIn">
+      <div class="ifaField"><span>البريد أو اسم الحساب</span>
+        <input id="ifLoginId" dir="ltr" autocomplete="username" spellcheck="false" inputmode="email" placeholder="name@example.com">
+      </div>
+      <div class="ifaField"><span>كلمة المرور</span>
+        <span class="ifaPass"><input id="ifLoginPw" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="ifaEye" id="ifEye" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24"><path d="M2.6 12s3.5-6 9.4-6 9.4 6 9.4 6-3.5 6-9.4 6S2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button></span>
+      </div>
+      <div class="ifaRow"><label><input type="checkbox" id="ifShowPw"> إظهار كلمة المرور</label></div>
+      <button type="button" class="ifaBtn" id="ifLoginGo">تسجيل الدخول</button>
+    </div>
+    <div id="ifPaneUp" role="tabpanel" aria-labelledby="ifTabUp" hidden>
+      <div class="ifaField"><span>الاسم</span>
+        <input id="ifUpName" autocomplete="name" maxlength="40" placeholder="اسمك">
+      </div>
+      <div class="ifaField"><span>البريد الإلكتروني</span>
+        <input id="ifUpMail" type="email" dir="ltr" autocomplete="email" spellcheck="false" inputmode="email" placeholder="name@example.com">
+      </div>
+      <div class="ifaField"><span>كلمة المرور</span>
+        <span class="ifaPass"><input id="ifUpPw" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل"><button type="button" class="ifaEye" id="ifEye2" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24"><path d="M2.6 12s3.5-6 9.4-6 9.4 6 9.4 6-3.5 6-9.4 6S2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button></span>
+      </div>
+      <button type="button" class="ifaBtn" id="ifUpGo">إنشاء الحساب</button>
+      <div class="ifaHint">حساب واحد يعمل في المنصات الأربع. الصلاحية هنا «مشاهد · قراءة فقط» حتى يمنحها المالك.</div>
+    </div>
+    <div class="ifaOr"><span>أو</span></div>
+    <div class="ifaGHost" id="ifGHost"></div>
+    <button type="button" class="ifaGBtn" id="ifGoogle">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.6 30.2.5 24 .5 14.6.5 6.5 5.9 2.6 13.7l7.8 6.1C12.3 13.6 17.6 9.5 24 9.5Z"/>
+        <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-2.8-.4-4.1H24v8.3h12.7c-.3 2.1-1.6 5.2-4.5 7.3l7.6 5.9c4.5-4.1 6.7-10.2 6.7-17.4Z"/>
+        <path fill="#34A853" d="M10.4 28.2A14.6 14.6 0 0 1 9.6 24c0-1.5.3-2.9.7-4.2l-7.8-6.1A23.9 23.9 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.8-6.5Z"/>
+        <path fill="#FBBC05" d="M24 47.5c6.2 0 11.5-2 15.3-5.6l-7.6-5.9c-2 1.4-4.7 2.4-7.7 2.4-6.4 0-11.7-4.1-13.6-9.9l-7.8 6.5C6.5 42.1 14.6 47.5 24 47.5Z"/>
+      </svg>
+      <span>الدخول بحساب قوقل</span>
+    </button>
+    <div class="ifaNote" id="ifGNote"></div>
+    <button type="button" class="ifaGuest" id="ifGuest">المتابعة كمشاهد · قراءة فقط</button>
+    <div class="ifaFoot"><span>Infinity Perfume</span><b>The ∞ Engineer</b></div>
+  </div>
+</div>
+<div id="ifAcctMenu" role="menu" aria-hidden="true">
+  <div class="ifaWho"><b id="ifAmName">—</b><span id="ifAmMail" dir="ltr">—</span><i id="ifAmBadge">مشاهد</i></div>
+  <button type="button" id="ifAmOut" role="menuitem">تسجيل الخروج</button>
+</div>
+
 <header class="top">
   <div class="wrap topIn">
     <button class="tbMenu" id="tbMenu" type="button" aria-label="القائمة" aria-controls="side" aria-expanded="false">
@@ -2115,6 +2276,9 @@ body.trayOpen #aromaOrb{bottom:96px}
       <button role="tab" id="tabLab" aria-selected="false" data-view="lab">اصنع عطرك</button>
     </div>
     <div class="tools">
+      <button class="icobtn ifAcct" id="ifAcctBtn" type="button" aria-haspopup="menu" aria-expanded="false" title="تسجيل الدخول" aria-label="تسجيل الدخول">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c.7-3.4 3.6-5.3 7-5.3s6.3 1.9 7 5.3"/></svg>
+      </button>
       <button class="langBtn" id="btnLang" type="button" data-notr title="Switch to English" aria-label="Switch to English" aria-pressed="false"><span class="lA">ع</span><span class="lS">/</span><span class="lE">E</span></button>
       <button class="icobtn" id="btnCmp" title="قارن عطرين" aria-label="مقارنة العطور">
         <svg viewBox="0 0 24 24"><path d="M12 3v18M7 6h10M5 6l-2 5a3 3 0 0 0 6 0L7 6M17 6l-2 5a3 3 0 0 0 6 0l-2-5"/><path d="M8 21h8"/></svg>
@@ -10186,6 +10350,556 @@ window.AromaAI = {
       }catch(e){}
     }, 1200);
   }
+})();
+
+</script>
+
+<!-- ===== Infinity SSO · سجل الحسابات الموحّد + تشغيل واجهة الدخول ===== -->
+<script id="ifSsoCore">
+/* ================= Infinity SSO v1 — سجل حسابات موحّد على Supabase =================
+   جدول family_workspaces · صف واحد بمعرّف workspace_key = 'infinity-sso-accounts'
+   صيغة الحساب: { id, name, email, passHash:'sha256:<salt>:<hex>', alg, provider, isOwner, createdAt, updatedAt }
+   - أي حساب يُنشأ في أي منصة يُحفظ هنا ويدخل به في المنصات الأربع.
+   - الحسابات القديمة تُرحَّل كما هي (alg: idb | ft-pbkdf2 | ft-sha256 | ft-fnv) فلا تُفقد كلمات مرورها.
+   - بلا مكتبات خارجية، ويعمل داخل WebView. */
+window.InfinitySSO = (function(){
+  var SB = 'https://gyufbddujnllmmahysdz.supabase.co';
+  var KEY = 'sb_publishable_8s14niKbonh-czes1Ey4tQ_Cbyg4x5d';
+  var WS = 'infinity-sso-accounts';
+  var OWNER = 'engr.ayman.f.m@gmail.com';
+  var SKEY = 'inf-sso-session';
+  var GKEY = 'inf-sso-guest';
+  var GCID = '247122116492-v49j2bg8f6mfqdmk1l5dgps7gs4v7m6a.apps.googleusercontent.com';
+  var cache = null, rowId = null, inflight = null, lastErr = '';
+
+  function normMail(s){ return String(s == null ? '' : s).trim().toLowerCase(); }
+  function nowIso(){ return new Date().toISOString(); }
+  function mkId(){ return 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function hexOf(u8){ var s = ''; for (var i = 0; i < u8.length; i++) s += ('0' + u8[i].toString(16)).slice(-2); return s; }
+  function mkSalt(){
+    var b = new Uint8Array(16);
+    try { crypto.getRandomValues(b); } catch(e){ for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256); }
+    return hexOf(b);
+  }
+  function canSubtle(){ return !!(window.crypto && crypto.subtle && crypto.subtle.digest); }
+  async function sha256Hex(t){
+    if (canSubtle()) {
+      try { var d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return hexOf(new Uint8Array(d)); } catch(e){}
+    }
+    var a = 0x811c9dc5, b = 0x1000193;
+    for (var i = 0; i < t.length; i++) {
+      a = Math.imul(a ^ t.charCodeAt(i), 16777619) >>> 0;
+      b = Math.imul(b ^ t.charCodeAt(i), 2246822519) >>> 0;
+    }
+    return a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0');
+  }
+  async function hashPw(pw, salt){ return (canSubtle() ? 'sha256' : 'alt') + ':' + salt + ':' + await sha256Hex('sso-pass:' + salt + ':' + String(pw || '')); }
+  function same(a, b){
+    a = String(a || ''); b = String(b || '');
+    if (a.length !== b.length) return false;
+    var d = 0;
+    for (var i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return d === 0;
+  }
+  function headers(extra){
+    var h = { apikey: KEY, Authorization: 'Bearer ' + KEY, Accept: 'application/json', 'Content-Type': 'application/json' };
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+  async function req(url, opt, ms){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function(){ try { if (ctl) ctl.abort(); } catch(e){} }, ms || 12000);
+    try {
+      var o = Object.assign({ cache: 'no-store' }, opt || {});
+      if (ctl) o.signal = ctl.signal;
+      return await fetch(url, o);
+    } finally { clearTimeout(t); }
+  }
+  function norm(p){
+    p = (p && typeof p === 'object') ? p : {};
+    if (!Array.isArray(p.accounts)) p.accounts = [];
+    p.v = p.v || 1;
+    return p;
+  }
+  async function pull(){
+    var r = await req(SB + '/rest/v1/family_workspaces?workspace_key=eq.' + encodeURIComponent(WS) + '&select=id,payload,updated_at&limit=1', { headers: headers() });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    var arr = await r.json();
+    if (arr && arr.length) { rowId = arr[0].id; cache = norm(arr[0].payload); return cache; }
+    rowId = null; cache = norm({ accounts: [] }); return cache;
+  }
+  async function load(force){
+    if (cache && !force) return cache;
+    if (inflight) return inflight;
+    inflight = pull().then(function(p){ inflight = null; return p; }, function(e){ inflight = null; lastErr = String((e && e.message) || e); throw e; });
+    return inflight;
+  }
+  async function push(p){
+    p = norm(p); p.updatedAt = nowIso();
+    if (!rowId) { try { await pull(); } catch(e){} }
+    var body = JSON.stringify({ payload: p });
+    if (rowId) {
+      var r = await req(SB + '/rest/v1/family_workspaces?id=eq.' + rowId, { method: 'PATCH', headers: headers({ Prefer: 'return=minimal' }), body: body });
+      if (r.ok) { cache = p; return p; }
+    }
+    var c = await req(SB + '/rest/v1/family_workspaces', { method: 'POST', headers: headers({ Prefer: 'return=representation' }), body: JSON.stringify({ workspace_key: WS, payload: p }) });
+    if (c.ok) {
+      try { var rows = await c.json(); if (rows && rows.length) rowId = rows[0].id; } catch(e){}
+      cache = p; return p;
+    }
+    if (c.status === 409 || c.status === 400) {
+      await pull();
+      if (rowId) {
+        var r2 = await req(SB + '/rest/v1/family_workspaces?id=eq.' + rowId, { method: 'PATCH', headers: headers({ Prefer: 'return=minimal' }), body: body });
+        if (r2.ok) { cache = p; return p; }
+      }
+    }
+    throw new Error('تعذّر الحفظ في Supabase (HTTP ' + c.status + ')');
+  }
+  function byId(p, id){ for (var i = 0; i < p.accounts.length; i++) if (p.accounts[i].id === id) return p.accounts[i]; return null; }
+  function findIn(p, q){
+    q = normMail(q);
+    if (!q) return null;
+    var i, a;
+    for (i = 0; i < p.accounts.length; i++) { a = p.accounts[i]; if (normMail(a.email) === q) return a; }
+    for (i = 0; i < p.accounts.length; i++) { a = p.accounts[i]; if (String(a.name || '').trim().toLowerCase() === String(q).trim().toLowerCase()) return a; }
+    return null;
+  }
+  async function verify(acc, pw){
+    if (!acc || !pw || !acc.passHash) return false;
+    var ph = String(acc.passHash), pa = ph.split(':'), alg = String(acc.alg || 'sso');
+    try {
+      if (ph.indexOf('alt:') === 0) {
+        var sa = acc.legacySalt || pa[1] || '';
+        return same('alt:' + sa + ':' + await sha256Hex('sso-pass:' + sa + ':' + String(pw)), ph);
+      }
+      if (alg === 'ft-pbkdf2' || ph.indexOf('pbkdf2:') === 0) {
+        var it = parseInt(pa[1], 10) || 150000, want = pa.slice(2).join(':');
+        if (!(window.crypto && crypto.subtle && crypto.subtle.deriveBits)) return false;
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(pw)), 'PBKDF2', false, ['deriveBits']);
+        var bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode('ft-pass:' + (acc.legacySalt || '')), iterations: it, hash: 'SHA-256' }, base, 256);
+        return same(hexOf(new Uint8Array(bits)), want);
+      }
+      if (alg === 'ft-fnv' || ph.indexOf('fnv:') === 0) {
+        var data = new TextEncoder().encode('ft-pass:' + (acc.legacySalt || '') + ':' + String(pw)), hv = 0x811c9dc5;
+        for (var i = 0; i < data.length; i++) { hv ^= data[i]; hv = Math.imul(hv, 0x01000193) >>> 0; }
+        return same('fnv:' + hv.toString(16).padStart(8, '0'), ph);
+      }
+      var salt = acc.legacySalt || pa[1] || '';
+      var pre = alg === 'idb' ? 'idb-pass:' : (alg === 'ft-sha256' ? 'ft-pass:' : 'sso-pass:');
+      return same('sha256:' + salt + ':' + await sha256Hex(pre + salt + ':' + String(pw)), ph);
+    } catch(e) { return false; }
+  }
+  async function login(id, pw){
+    var p;
+    try { p = await load(); } catch(e){ return { ok: false, net: true, msg: 'تعذّر الوصول لسجل الحسابات — تحقق من الإنترنت وأعد المحاولة.' }; }
+    var acc = findIn(p, id);
+    if (!acc) return { ok: false, msg: 'ما فيه حساب بهذا البريد أو الاسم — أنشئ حسابًا جديدًا.' };
+    if (acc.disabled) return { ok: false, msg: 'هذا الحساب موقوف — راجع مالك الحساب.' };
+    if (!await verify(acc, pw)) return { ok: false, msg: 'كلمة المرور غير صحيحة.' };
+    acc.lastLogin = nowIso(); acc.updatedAt = acc.lastLogin;
+    try { await push(p); } catch(e){}
+    return { ok: true, acc: acc };
+  }
+  async function register(o){
+    var p;
+    try { p = await load(true); } catch(e){ return { ok: false, msg: 'تعذّر الوصول لسجل الحسابات — تحقق من الإنترنت وأعد المحاولة.' }; }
+    var mail = normMail(o.email);
+    if (findIn(p, mail)) return { ok: false, msg: 'هذا البريد مسجّل مسبقًا — سجّل الدخول به.' };
+    var acc = {
+      id: mkId(), name: String(o.name || '').trim() || mail.split('@')[0], email: mail,
+      passHash: await hashPw(o.password, mkSalt()), alg: 'sso', provider: o.provider || 'local',
+      isOwner: mail === OWNER, createdAt: nowIso(), updatedAt: nowIso()
+    };
+    p.accounts.push(acc);
+    try { await push(p); } catch(e){ return { ok: false, msg: 'تعذّر حفظ الحساب في السحابة — أعد المحاولة.' }; }
+    return { ok: true, acc: acc };
+  }
+  async function add(o){
+    var p;
+    try { p = await load(true); } catch(e){ return { ok: false, msg: 'تعذّر الوصول لسجل الحسابات.' }; }
+    var mail = normMail(o.email);
+    if (findIn(p, mail)) return { ok: false, msg: 'هذا البريد مسجّل مسبقًا.' };
+    var acc = {
+      id: mkId(), name: String(o.name || '').trim() || mail.split('@')[0], email: mail,
+      passHash: o.password ? await hashPw(o.password, mkSalt()) : '', alg: 'sso',
+      provider: o.provider || 'local', isOwner: mail === OWNER, createdAt: nowIso(), updatedAt: nowIso()
+    };
+    p.accounts.push(acc);
+    await push(p);
+    return { ok: true, acc: acc };
+  }
+  async function setPassword(id, pw){
+    var p = await load(true);
+    var acc = byId(p, id);
+    if (!acc) return { ok: false };
+    acc.passHash = await hashPw(pw, mkSalt()); acc.alg = 'sso'; acc.updatedAt = nowIso();
+    await push(p);
+    return { ok: true, acc: acc };
+  }
+  async function remove(id){
+    var p = await load(true);
+    var n = p.accounts.length;
+    p.accounts = p.accounts.filter(function(a){ return a.id !== id; });
+    if (p.accounts.length === n) return { ok: false };
+    await push(p);
+    return { ok: true };
+  }
+  async function migrate(list){
+    var p;
+    try { p = await load(true); } catch(e){ return 0; }
+    var added = 0;
+    (list || []).forEach(function(r){
+      if (!r || !r.email || !r.passHash) return;
+      var mail = normMail(r.email);
+      if (findIn(p, mail)) return;
+      p.accounts.push({
+        id: mkId(), name: String(r.name || mail), email: mail, passHash: String(r.passHash),
+        alg: r.alg || 'idb', legacySalt: r.salt || '', provider: r.provider || 'local',
+        isOwner: mail === OWNER, createdAt: r.createdAt || nowIso(), updatedAt: nowIso(), migratedFrom: r.from || ''
+      });
+      added++;
+    });
+    if (added) { try { await push(p); } catch(e){ return 0; } }
+    return added;
+  }
+  /* ---------- قوقل ---------- */
+  function b64urlDecode(str){
+    var s = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    try { return new TextDecoder('utf-8').decode(bytes); } catch(e){ return bin; }
+  }
+  async function verifyGoogle(idToken){
+    if (!idToken) return { ok: false, msg: 'لم يصل رمز من قوقل — أعد المحاولة.' };
+    var p = null;
+    try { p = JSON.parse(b64urlDecode(String(idToken).split('.')[1])); } catch(e){}
+    try {
+      var r = await req('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(idToken), {}, 8000);
+      if (r.ok) { var j = await r.json(); if (j && j.email) p = j; }
+    } catch(e){}
+    if (!p || !p.email) return { ok: false, msg: 'تعذّر التحقق من حساب قوقل — تحقق من الاتصال.' };
+    if (p.aud && p.aud !== GCID) return { ok: false, msg: 'رمز قوقل لا يخص هذه المنصة.' };
+    if (String(p.email_verified) === 'false') return { ok: false, msg: 'بريد قوقل غير موثّق.' };
+    if (p.exp && (+p.exp) * 1000 < Date.now()) return { ok: false, msg: 'انتهت صلاحية رمز قوقل — أعد المحاولة.' };
+    return { ok: true, email: normMail(p.email), name: p.name || p.email };
+  }
+  async function googleLogin(cred){
+    var v = await verifyGoogle(cred);
+    if (!v.ok) return v;
+    var p;
+    try { p = await load(true); } catch(e){ return { ok: false, msg: 'تعذّر الوصول لسجل الحسابات.' }; }
+    var acc = findIn(p, v.email);
+    if (!acc) {
+      acc = { id: mkId(), name: v.name, email: v.email, passHash: '', alg: 'sso', provider: 'google', isOwner: v.email === OWNER, createdAt: nowIso(), updatedAt: nowIso() };
+      p.accounts.push(acc);
+      try { await push(p); } catch(e){}
+    }
+    acc.lastLogin = nowIso(); acc.updatedAt = acc.lastLogin;
+    try { await push(p); } catch(e){}
+    return { ok: true, acc: acc };
+  }
+  /* ---------- الجلسة ---------- */
+  function session(){
+    try {
+      var s = JSON.parse(localStorage.getItem(SKEY) || 'null');
+      if (!s || !s.email) return null;
+      s.isOwner = normMail(s.email) === OWNER;
+      return s;
+    } catch(e){ return null; }
+  }
+  function setSession(acc){
+    var s = { id: acc.id, name: acc.name, email: normMail(acc.email), provider: acc.provider || 'local', isOwner: normMail(acc.email) === OWNER, at: Date.now() };
+    try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch(e){}
+    try { sessionStorage.removeItem(GKEY); } catch(e){}
+    return s;
+  }
+  function clearSession(){ try { localStorage.removeItem(SKEY); } catch(e){} }
+  function isGuest(){ try { return sessionStorage.getItem(GKEY) === '1'; } catch(e){ return false; } }
+  function setGuest(v){ try { v ? sessionStorage.setItem(GKEY, '1') : sessionStorage.removeItem(GKEY); } catch(e){} }
+
+  return {
+    OWNER: OWNER, GCID: GCID, WS: WS, SB: SB,
+    normMail: normMail, nowIso: nowIso, hashPw: hashPw, verify: verify,
+    load: load, pull: pull, push: push, all: function(){ return cache ? cache.accounts : []; },
+    find: function(q){ return cache ? findIn(cache, q) : null; },
+    login: login, register: register, add: add, setPassword: setPassword, remove: remove, migrate: migrate,
+    googleLogin: googleLogin, verifyGoogle: verifyGoogle, b64urlDecode: b64urlDecode,
+    session: session, setSession: setSession, clearSession: clearSession,
+    isGuest: isGuest, setGuest: setGuest,
+    lastError: function(){ return lastErr; }
+  };
+})();
+
+</script>
+<script id="ifSsoBoot">
+/* ===== Infinity SSO · تشغيل واجهة الدخول الموحّدة (Platform / Perfume) =====
+   تعتمد على window.InfinitySSO. القالب نفسه في المنصات الأربع؛ يتغيّر الشعار واسم المنصة فقط. */
+(function(){
+  var SSO = window.InfinitySSO;
+  if (!SSO) return;
+  var BRAND = 'Infinity Perfume';
+  var REDIRECT = 'https://engraymanfm-oss.github.io/infinity-perfume-lab/auth-callback.html';
+  var UA_MARK = 'PerfumeLabApp/';
+  var GSI_SRC = 'https://accounts.google.com/gsi/client';
+  var gsiP = null, gsiKey = '', bound = false;
+
+  function $(s){ return document.querySelector(s); }
+  function err(msg){ var b = $('#ifErr'); if (!b) return; b.textContent = msg || ''; b.classList.toggle('on', !!msg); return false; }
+  function tab(which){
+    var up = which === 'up';
+    $('#ifTabIn').classList.toggle('on', !up);
+    $('#ifTabUp').classList.toggle('on', up);
+    $('#ifTabIn').setAttribute('aria-selected', up ? 'false' : 'true');
+    $('#ifTabUp').setAttribute('aria-selected', up ? 'true' : 'false');
+    $('#ifPaneIn').hidden = up;
+    $('#ifPaneUp').hidden = !up;
+    err('');
+    setTimeout(function(){ var f = up ? $('#ifUpName') : $('#ifLoginId'); if (f && $('#ifAuth').classList.contains('on')) { try { f.focus(); } catch(e){} } }, 60);
+  }
+  function open(){
+    var b = $('#ifAuth'); if (!b) return;
+    b.classList.add('on'); b.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    tab('in');
+    initGoogle();
+  }
+  function close(){
+    var b = $('#ifAuth'); if (!b) return;
+    b.classList.remove('on'); b.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  function inApp(){ try { return new RegExp(UA_MARK).test(navigator.userAgent || '') || typeof window.AndroidDownload !== 'undefined'; } catch(e){ return false; } }
+
+  /* ---- جلسة الهيدر ---- */
+  function paint(){
+    var s = SSO.session();
+    var t = $('#ifAcctTxt');
+    if (t) t.textContent = s ? (s.name || 'حسابي') : 'دخول';
+    var btn = $('#ifAcctBtn');
+    if (btn) btn.title = s ? ((s.name || '') + ' — حسابي') : 'تسجيل الدخول';
+    var nm = $('#ifAmName'), ml = $('#ifAmMail'), bd = $('#ifAmBadge');
+    if (nm) nm.textContent = s ? (s.name || '—') : 'زائر';
+    if (ml) ml.textContent = s ? (s.email || '') : 'لم تسجّل الدخول';
+    if (bd) bd.textContent = s ? (s.isOwner ? 'المالك' : 'مشاهد · قراءة فقط') : 'مشاهد';
+    closeMenu();
+  }
+  function openMenu(){
+    var s = SSO.session(); if (!s) { open(); return; }
+    paint();
+    var m = $('#ifAcctMenu'), btn = $('#ifAcctBtn'); if (!m || !btn) return;
+    m.classList.add('on');
+    var r = btn.getBoundingClientRect();
+    m.style.top = (r.bottom + 8) + 'px';
+    m.style.insetInlineStart = 'auto';
+    m.style.insetInlineEnd = Math.max(10, (window.innerWidth - r.right)) + 'px';
+    btn.classList.add('on');
+  }
+  function closeMenu(){
+    var m = $('#ifAcctMenu'); if (m) m.classList.remove('on');
+    var b = $('#ifAcctBtn'); if (b) b.classList.remove('on');
+  }
+  function enter(acc){
+    var s = SSO.setSession(acc);
+    close();
+    paint();
+    var t = document.querySelector('.ifaToast');
+    if (!t) {
+      t = document.createElement('div'); t.className = 'ifaToast';
+      t.style.cssText = 'position:fixed;inset-inline:0;bottom:26px;margin:auto;width:max-content;max-width:88vw;z-index:9999;padding:11px 18px;border-radius:999px;background:rgba(8,26,50,.96);border:1px solid rgba(240,225,196,.35);color:#F0E1C4;font:12px \'STC Forward\',system-ui,sans-serif;box-shadow:0 16px 40px rgba(0,0,0,.5)';
+      document.body.appendChild(t);
+    }
+    t.textContent = 'أهلاً ' + (s.name || 'بك') + (s.isOwner ? ' · المالك' : ' · مشاهد');
+    clearTimeout(t.__t); t.__t = setTimeout(function(){ try { t.remove(); } catch(e){} }, 2600);
+  }
+  function logout(){
+    SSO.clearSession(); SSO.setGuest(false); paint();
+    closeMenu();
+    open();
+  }
+
+  /* ---- قوقل: نفس طريقة Infinity Family ---- */
+  function rnd(n){
+    var b = new Uint8Array(n || 16); try { crypto.getRandomValues(b); } catch(e){ for (var i = 0; i < b.length; i++) b[i] = Math.floor(Math.random() * 256); }
+    var s = ''; for (var j = 0; j < b.length; j++) s += String.fromCharCode(b[j]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function oauthUrl(){
+    var state = rnd(16), nonce = rnd(16);
+    try { sessionStorage.setItem('if:goauth', JSON.stringify({ state: state, nonce: nonce, at: Date.now() })); } catch(e){}
+    return 'https://accounts.google.com/o/oauth2/v2/auth'
+      + '?client_id=' + encodeURIComponent(SSO.GCID)
+      + '&redirect_uri=' + encodeURIComponent(REDIRECT)
+      + '&response_type=id_token&scope=' + encodeURIComponent('openid email profile')
+      + '&nonce=' + nonce + '&state=' + state + '&prompt=select_account';
+  }
+  function openGoogleTab(){
+    try {
+      var a = document.createElement('a');
+      a.href = oauthUrl(); a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try { a.remove(); } catch(e){} }, 1500);
+      return true;
+    } catch(e){ try { location.href = oauthUrl(); } catch(e2){} return true; }
+  }
+  function loadGsi(){
+    if (window.google && google.accounts && google.accounts.id) return Promise.resolve(true);
+    if (gsiP) return gsiP;
+    gsiP = new Promise(function(res){
+      var done = false, fin = function(ok){ if (done) return; done = true; res(ok); };
+      try {
+        var s = document.createElement('script'); s.src = GSI_SRC; s.async = true; s.defer = true;
+        s.onload = function(){ fin(!!(window.google && google.accounts && google.accounts.id)); };
+        s.onerror = function(){ fin(false); };
+        document.head.appendChild(s);
+      } catch(e){ fin(false); }
+      setTimeout(function(){ fin(!!(window.google && google.accounts && google.accounts.id)); }, 9000);
+    }).then(function(ok){ if (!ok) gsiP = null; return ok; });
+    return gsiP;
+  }
+  async function onCredential(resp){
+    err('');
+    var note = $('#ifGNote');
+    if (note) note.textContent = 'جارٍ التحقق من حساب قوقل…';
+    var r = await SSO.googleLogin(resp && resp.credential);
+    if (note) note.textContent = '';
+    if (!r.ok) { err(r.msg); return; }
+    if (r.acc.provider === 'google' && !r.acc.passHash) { /* حساب قوقل بلا كلمة مرور */ }
+    enter(r.acc);
+  }
+  async function initGoogle(){
+    var host = $('#ifGHost'), fb = $('#ifGoogle'), note = $('#ifGNote');
+    if (!host || !fb) return;
+    if (inApp()) {
+      host.style.display = 'none';
+      fb.style.display = '';
+      if (note) note.textContent = 'دخول قوقل يفتح نافذة آمنة (Chrome) ويرجعك للتطبيق مسجّلاً.';
+      return;
+    }
+    if (gsiKey === 'ready' && host.childElementCount) { host.style.display = 'flex'; fb.style.display = 'none'; if (note) note.textContent = ''; return; }
+    fb.style.display = '';
+    var ok = await loadGsi();
+    if (!ok) { if (note) note.textContent = 'تعذّر تحميل خدمة قوقل — سجّل بالبريد وكلمة المرور.'; return; }
+    try {
+      google.accounts.id.initialize({ client_id: SSO.GCID, callback: onCredential, ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true, itp_support: true });
+      host.innerHTML = '';
+      var w = Math.max(220, Math.min(330, (($('.ifaCard') || {}).clientWidth || 380) - 44));
+      google.accounts.id.renderButton(host, { type: 'standard', theme: 'filled_black', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left', locale: 'ar', width: w });
+      gsiKey = 'ready';
+      host.style.display = 'flex'; fb.style.display = 'none';
+      if (note) note.textContent = '';
+    } catch(e){ gsiKey = ''; if (note) note.textContent = 'تعذّر تجهيز زر قوقل — سجّل بالبريد وكلمة المرور.'; }
+  }
+  /* العودة من النافذة الآمنة (Custom Tab) إلى التطبيق */
+  window.__onNativeGoogleToken = async function(idToken){
+    try {
+      if (!idToken) return;
+      var saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem('if:goauth') || 'null'); } catch(e){}
+      var parts = String(idToken).split('.');
+      if (parts.length === 3 && saved && saved.nonce) {
+        var pl = null;
+        try { pl = JSON.parse(SSO.b64urlDecode(parts[1])); } catch(e){}
+        if (pl && pl.nonce && pl.nonce !== saved.nonce) { err('رمز قوقل لا يطابق طلب الدخول هذا — أعد المحاولة.'); return; }
+      }
+      err('');
+      var r = await SSO.googleLogin(String(idToken));
+      if (!r.ok) { err(r.msg); return; }
+      enter(r.acc);
+    } catch(e){ err('تعذّر إكمال دخول قوقل — جرّب مرة أخرى.'); }
+  };
+
+  /* ---- ربط الأحداث ---- */
+  function bind(){
+    if (bound) return; bound = true;
+    $('#ifTabIn').onclick = function(){ tab('in'); };
+    $('#ifTabUp').onclick = function(){ tab('up'); };
+    $('#ifLoginGo').onclick = doLogin;
+    $('#ifUpGo').onclick = doSignup;
+    $('#ifLoginPw').onkeydown = function(e){ if (e.key === 'Enter') doLogin(); };
+    $('#ifUpPw').onkeydown = function(e){ if (e.key === 'Enter') doSignup(); };
+    var showEl = $('#ifShowPw');
+    if (showEl) showEl.onchange = function(){ $('#ifLoginPw').type = showEl.checked ? 'text' : 'password'; };
+    var eye = $('#ifEye'); if (eye) eye.onclick = function(){ var i = $('#ifLoginPw'); i.type = i.type === 'password' ? 'text' : 'password'; };
+    var eye2 = $('#ifEye2'); if (eye2) eye2.onclick = function(){ var i = $('#ifUpPw'); i.type = i.type === 'password' ? 'text' : 'password'; };
+    $('#ifGuest').onclick = function(){ SSO.setGuest(true); close(); paint(); };
+    $('#ifGoogle').onclick = async function(){
+      err('');
+      if (inApp()) {
+        if (openGoogleTab()) {
+          var n = $('#ifGNote'); if (n) n.textContent = 'جارٍ فتح نافذة قوقل… بعد الموافقة ترجع للتطبيق مسجّلاً.';
+          setTimeout(function(){ if (n && n.textContent.indexOf('جارٍ') === 0) n.textContent = 'لم يرجعك التطبيق؟ أكمل الدخول بالبريد وكلمة المرور.'; }, 14000);
+        }
+        return;
+      }
+      var ok = await loadGsi();
+      if (ok && window.google && google.accounts && google.accounts.id) {
+        try { google.accounts.id.prompt(); return; } catch(e){}
+      }
+      err('تعذّر فتح نافذة قوقل — سجّل بالبريد وكلمة المرور.');
+    };
+    var ab = $('#ifAcctBtn');
+    if (ab) ab.onclick = function(ev){ ev.stopPropagation(); if ($('#ifAcctMenu') && $('#ifAcctMenu').classList.contains('on')) closeMenu(); else openMenu(); };
+    var out = $('#ifAmOut'); if (out) out.onclick = logout;
+    document.addEventListener('click', function(ev){
+      if (!ev.target.closest || !ev.target.closest('#ifAcctMenu')) closeMenu();
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeMenu(); } });
+  }
+  async function doLogin(){
+    var idv = ($('#ifLoginId').value || '').trim(), pw = $('#ifLoginPw').value || '';
+    err('');
+    if (!idv || !pw) return err('اكتب البريد (أو اسم الحساب) وكلمة المرور.');
+    var b = $('#ifLoginGo'), old = b.textContent;
+    b.disabled = true; b.textContent = 'جارٍ الدخول…';
+    try {
+      var r = await SSO.login(idv, pw);
+      if (!r.ok) return err(r.msg);
+      enter(r.acc);
+    } finally { b.disabled = false; b.textContent = old; }
+  }
+  async function doSignup(){
+    var name = ($('#ifUpName').value || '').trim();
+    var mail = ($('#ifUpMail').value || '').trim();
+    var pw = $('#ifUpPw').value || '';
+    err('');
+    if (!name || !mail || !pw) return err('اكمل الاسم والبريد وكلمة المرور.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return err('البريد الإلكتروني غير صحيح.');
+    if (pw.length < 8) return err('كلمة المرور 8 أحرف على الأقل.');
+    var b = $('#ifUpGo'), old = b.textContent;
+    b.disabled = true; b.textContent = 'جارٍ الإنشاء…';
+    try {
+      var r = await SSO.register({ name: name, email: mail, password: pw });
+      if (!r.ok) return err(r.msg);
+      enter(r.acc);
+    } finally { b.disabled = false; b.textContent = old; }
+  }
+
+  /* ---- الإقلاع: بعد الانترو، ولا يظهر لو فيه جلسة أو اختير المشاهد ---- */
+  var shown = false;
+  function wantAuth(){
+    try { return /[?&]auth=1/.test(location.search); } catch(e){ return false; }
+  }
+  function boot(){
+    bind(); paint();
+    if (wantAuth()) { open(); return; }
+    if (SSO.session() || SSO.isGuest()) return;
+    var tries = 0;
+    (function waitSplash(){
+      var el = document.getElementById('splash');
+      var fading = el && el.classList.contains('gone');
+      if ((el && !document.body.contains(el)) || fading) {
+        setTimeout(function(){ if (!shown && !SSO.session() && !SSO.isGuest()) { shown = true; open(); } }, fading ? 480 : 60);
+        return;
+      }
+      if (++tries > 900) { if (!shown) { shown = true; open(); } return; }
+      setTimeout(waitSplash, 180);
+    })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  window.InfinityAuth = { open: open, close: close, paint: paint };
 })();
 
 </script>
