@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <!-- v3.1 · سياسة أمان المحتوى: GitHub Pages لا يسمح بترويسات HTTP، فالقائمة المغلقة هنا تحمي مفاتيح المستخدم من الإرسال لنطاق غير معلن -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob: data:; connect-src 'self' https://ar.wikipedia.org https://en.wikipedia.org https://api.duckduckgo.com https://generativelanguage.googleapis.com https://api.groq.com https://api.elevenlabs.io https://openrouter.ai https://api.cohere.com https://api.cerebras.ai https://api.mistral.ai https://api.cloudflare.com https://models.github.ai https://open.bigmodel.cn https://api.axforge.ai https://proxy.gonkabroker.com https://integrate.api.nvidia.com https://api.kilo.ai https://oai.endpoints.kepler.ai.cloud.ovh.net https://api-inference.modelscope.cn https://api.runcrate.ai https://api.siliconflow.cn https://api.aionlabs.ai https://api.llm7.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob: data:; connect-src 'self' https://gyufbddujnllmmahysdz.supabase.co https://ar.wikipedia.org https://en.wikipedia.org https://api.duckduckgo.com https://generativelanguage.googleapis.com https://api.groq.com https://api.elevenlabs.io https://openrouter.ai https://api.cohere.com https://api.cerebras.ai https://api.mistral.ai https://api.cloudflare.com https://models.github.ai https://open.bigmodel.cn https://api.axforge.ai https://proxy.gonkabroker.com https://integrate.api.nvidia.com https://api.kilo.ai https://oai.endpoints.kepler.ai.cloud.ovh.net https://api-inference.modelscope.cn https://api.runcrate.ai https://api.siliconflow.cn https://api.aionlabs.ai https://api.llm7.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* v2.0 · يطبّق اللغة المحفوظة قبل الرسم لمنع وميض الاتجاه */
 try{if(localStorage.getItem('aroma_lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
@@ -9990,6 +9990,194 @@ window.AromaAI = {
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();
 })();
+</script>
+
+<script>
+/* ===== مزامنة إعدادات المساعد (مشفّرة) — Infinity ↔ Aroma Lab =====
+   الباسوورد يولّد مفتاحًا (PBKDF2-SHA256، 250 ألف تكرار) ثم تشفير AES-GCM.
+   ما يُرفع للسحابة نص مشفّر فقط؛ المفاتيح لا تُقرأ من السيرفر.
+   ================================================================= */
+(function(){
+  var SB_URL='https://gyufbddujnllmmahysdz.supabase.co';
+  var SB_KEY='sb_publishable_8s14niKbonh-czes1Ey4tQ_Cbyg4x5d';
+  var ROW='settings:assistant';
+  var P='aroma';
+  var LS_PW=P+'_sync_pw', LS_ON=P+'_sync_on', LS_AT=P+'_sync_at';
+  var SUFFIXES=['ai_cfg','voice_cfg'];
+
+  function b64(buf){ var b=new Uint8Array(buf), s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
+  function unb64(str){ var s=atob(str), b=new Uint8Array(s.length); for(var i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
+  function rnd(n){ var b=new Uint8Array(n); crypto.getRandomValues(b); return b; }
+
+  function keyFrom(pw, saltB64){
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), {name:'PBKDF2'}, false, ['deriveKey'])
+      .then(function(k){
+        return crypto.subtle.deriveKey(
+          {name:'PBKDF2', salt:unb64(saltB64), iterations:250000, hash:'SHA-256'},
+          k, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+      });
+  }
+  function seal(obj, pw){
+    var salt=b64(rnd(16)), iv=rnd(12);
+    return keyFrom(pw, salt).then(function(key){
+      return crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, key, new TextEncoder().encode(JSON.stringify(obj)));
+    }).then(function(ct){
+      return {v:1, enc:'1', savedAt:new Date().toISOString(),
+        kdf:{alg:'PBKDF2-SHA256', it:250000, salt:salt}, iv:b64(iv), ct:b64(ct)};
+    });
+  }
+  function openBox(payload, pw){
+    if(!payload || payload.enc!=='1' || !payload.kdf || !payload.ct) return Promise.reject(new Error('النسخة السحابية غير مشفّرة أو تالفة'));
+    return keyFrom(pw, payload.kdf.salt).then(function(key){
+      return crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(payload.iv)}, key, unb64(payload.ct));
+    }).then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function collect(){
+    var out={};
+    SUFFIXES.forEach(function(s){ try{ out[s]=localStorage.getItem(P+'_'+s)||''; }catch(e){ out[s]=''; } });
+    return {src:P, savedAt:new Date().toISOString(), settings:out};
+  }
+  function apply(obj){
+    var n=0; ((obj&&obj.settings)||{});
+    Object.keys((obj&&obj.settings)||{}).forEach(function(s){
+      if(SUFFIXES.indexOf(s)<0) return;
+      try{ if(obj.settings[s]){ localStorage.setItem(P+'_'+s, obj.settings[s]); n++; } }catch(e){}
+    });
+    return n;
+  }
+  function sbFetch(path, opts){
+    opts=opts||{};
+    var h={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
+    Object.assign(h, opts.headers||{});
+    return fetch(SB_URL+'/rest/v1/family_workspaces'+path, Object.assign({}, opts, {headers:h}));
+  }
+  function push(pw){
+    var payload=null;
+    return seal(collect(), pw).then(function(p){
+      payload=p;
+      return sbFetch('?workspace_key=eq.'+encodeURIComponent(ROW), {
+        method:'PATCH', headers:{'Prefer':'return=representation'},
+        body:JSON.stringify({payload:payload})
+      });
+    }).then(function(r){
+      if(!r.ok) throw new Error('فشل الرفع ('+r.status+')');
+      return r.json();
+    }).then(function(rows){
+      if(rows && rows.length) return true;
+      return sbFetch('', {method:'POST', headers:{'Prefer':'return=minimal'},
+        body:JSON.stringify({workspace_key:ROW, payload:payload})}).then(function(r){
+        if(!r.ok) throw new Error('فشل الإنشاء ('+r.status+')');
+        return true;
+      });
+    });
+  }
+  function pull(pw){
+    return sbFetch('?workspace_key=eq.'+encodeURIComponent(ROW)+'&select=payload&order=created_at.desc&limit=1')
+      .then(function(r){ if(!r.ok) throw new Error('فشل الجلب ('+r.status+')'); return r.json(); })
+      .then(function(rows){
+        if(!rows || !rows.length || !rows[0].payload) throw new Error('لا توجد نسخة محفوظة بعد');
+        return openBox(rows[0].payload, pw);
+      });
+  }
+  window.__settingsSync={push:push, pull:pull, collect:collect, apply:apply, ROW:ROW};
+
+  function el(tag, attrs, html){ var e=document.createElement(tag); if(attrs) Object.keys(attrs).forEach(function(k){ e.setAttribute(k, attrs[k]); }); if(html!=null) e.innerHTML=html; return e; }
+  function stat(msg, kind){ var s=document.getElementById(P+'-syncStat'); if(!s) return; s.textContent=msg; s.className=(P==='inf'?'aiHint':'aiNote')+(kind?' '+kind:''); }
+  function lastSync(){ try{ var t=localStorage.getItem(LS_AT); return t? ('آخر مزامنة: '+new Date(t).toLocaleString('ar-SA')) : 'لم تتم مزامنة بعد'; }catch(e){ return ''; } }
+
+  /* يجيب حاوية القسم: في Infinity قسم داخل #aiSet + تبويب، وفي المختبر قسم داخل .aiHubBody */
+  function ensureHost(){
+    if(P==='inf'){
+      var box=document.getElementById('aiSet'); if(!box) return null;
+      var host=document.getElementById('infSec-sync');
+      if(!host){
+        host=el('div', {class:'infSec', id:'infSec-sync'});
+        box.appendChild(host);
+      }
+      var tabs=document.getElementById('infTabs');
+      if(tabs && !tabs.querySelector('[data-k="sync"]')){
+        var b=el('button', {type:'button', 'data-k':'sync'}, 'المزامنة');
+        b.addEventListener('click', function(){
+          document.querySelectorAll('#infTabs button').forEach(function(x){ x.classList.toggle('on', x.dataset.k==='sync'); });
+          try{ host.scrollIntoView({block:'start', behavior:'smooth'}); }catch(e){}
+        });
+        tabs.appendChild(b);
+      }
+      return host;
+    }
+    var body=document.querySelector('.aiHubBody'); if(!body) return null;
+    var h=document.getElementById('aromaSyncSec');
+    if(!h){ h=el('div', {class:'aiSec', id:'aromaSyncSec'}); body.appendChild(h); }
+    return h;
+  }
+
+  function build(){
+    var host=ensureHost(); if(!host || host.dataset.syncBuilt) return;
+    host.dataset.syncBuilt='1';
+    var pw=''; try{ pw=localStorage.getItem(LS_PW)||''; }catch(e){}
+    host.innerHTML =
+      '<h3>'+ (P==='inf' ? '🔗 مزامنة الإعدادات بين المنصات' : '🔗 استخدم مزامنة Infinity') +'</h3>'
+      + '<p>'+ (P==='inf'
+          ? 'باسوورد واحد يكفي: إعدادات المساعد (المزوّد والمفتاح والموديل، الصوت، الترجمة، المحادثة المباشرة) تُشفَّر وتُرفع، وأي منصة ثانية بنفس الباسوورد تاخذ النسخة.'
+          : 'اكتب باسوورد مزامنة Infinity مرة وحدة، تنزل الإعدادات المشفّرة وتُطبَّق هنا، وما تحتاج تعيد أي إعداد.')
+        + '</p>'
+      + '<label for="'+P+'SyncPw">باسوورد المزامنة</label>'
+      + '<input id="'+P+'SyncPw" type="password" dir="ltr" autocomplete="off" placeholder="8 أحرف على الأقل">'
+      + '<div class="aiHint" id="'+P+'-syncStat">'+lastSync()+'</div>'
+      + '<div class="row">'
+      + '<button class="save" id="'+P+'SyncPush" type="button">'+ (P==='inf'?'رفع الإعدادات':'حفظ الباسوورد والمزامنة') +'</button>'
+      + '<button class="ghost" id="'+P+'SyncPull" type="button">'+ (P==='inf'?'جلب من السحابة':'جلب الآن') +'</button>'
+      + '<button class="danger" id="'+P+'SyncForget" type="button">نسيان الباسوورد</button>'
+      + '</div>';
+    var inEl=host.querySelector('#'+P+'SyncPw');
+    if(pw) inEl.value=pw;
+    function getPw(){
+      var v=inEl.value.trim();
+      if(v.length<8){ stat('الباسوورد لازم 8 أحرف على الأقل','bad'); return ''; }
+      return v;
+    }
+    function remember(v){ try{ localStorage.setItem(LS_PW, v); localStorage.setItem(LS_ON,'1'); localStorage.setItem(LS_AT, new Date().toISOString()); }catch(e){} }
+    host.querySelector('#'+P+'SyncPush').addEventListener('click', function(){
+      var v=getPw(); if(!v) return;
+      stat('... جاري الرفع');
+      push(v).then(function(){ remember(v); stat('تم الرفع ✓ — '+lastSync(),'ok'); })
+        .catch(function(e){ stat('ما قدرنا نرفع: '+e.message,'bad'); });
+    });
+    host.querySelector('#'+P+'SyncPull').addEventListener('click', function(){
+      var v=getPw(); if(!v) return;
+      stat('... جاري الجلب');
+      pull(v).then(function(obj){
+        var n=apply(obj); remember(v);
+        stat('تم التطبيق ✓ — '+n+' إعداد · '+lastSync(),'ok');
+        setTimeout(function(){ try{ location.reload(); }catch(e){} }, 900);
+      }).catch(function(e){
+        stat(/operation failed|decrypt|tag/i.test(e.message) ? 'الباسوورد غير صحيح' : ('ما قدرنا نجلب: '+e.message),'bad');
+      });
+    });
+    host.querySelector('#'+P+'SyncForget').addEventListener('click', function(){
+      try{ localStorage.removeItem(LS_PW); localStorage.removeItem(LS_ON); }catch(e){}
+      inEl.value=''; stat('انمسح الباسوورد من هذا الجهاز — النسخة المشفّرة باقية في السحابة','');
+    });
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', build); else build();
+  setInterval(build, 1500);
+
+  /* المختبر: جلب تلقائي عند الفتح إذا المزامنة مفعّلة */
+  if(P!=='inf'){
+    setTimeout(function(){
+      try{
+        var on=localStorage.getItem(LS_ON)==='1', pwS=localStorage.getItem(LS_PW)||'';
+        if(!on || !pwS) return;
+        pull(pwS).then(function(obj){
+          var n=apply(obj);
+          if(n){ try{ localStorage.setItem(LS_AT,new Date().toISOString()); }catch(e){} }
+        }).catch(function(){});
+      }catch(e){}
+    }, 1200);
+  }
+})();
+
 </script>
 </body>
 </html>
