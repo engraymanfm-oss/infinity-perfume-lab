@@ -1959,7 +1959,10 @@ body.trayOpen #aromaOrb{bottom:96px}
 .ifAuth .ifaBtn:disabled{opacity:.62;cursor:default}
 .ifAuth .ifaRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 2px 9px;font-size:10.5px;color:#9FB6D2}
 .ifAuth .ifaRow label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-.ifAuth .ifaRow input[type=checkbox]{width:13px;height:13px;accent-color:#D9C49A}
+.ifAuth .ifaRow input[type=checkbox]{appearance:none;-webkit-appearance:none;width:15px;height:15px;border-radius:5px;cursor:pointer;
+  border:1px solid rgba(127,178,229,.5);background:rgba(4,14,28,.7);position:relative;margin:0}
+.ifAuth .ifaRow input[type=checkbox]:checked{background:linear-gradient(180deg,#F3E6CC,#D9C49A);border-color:transparent}
+.ifAuth .ifaRow input[type=checkbox]:checked::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#20180A;font-size:11px;font-weight:800}
 .ifAuth .ifaPass{position:relative}
 .ifAuth .ifaPass input{padding-inline-end:42px}
 .ifAuth .ifaEye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:grid;place-items:center;
@@ -10791,7 +10794,7 @@ window.InfinitySSO = (function(){
       google.accounts.id.initialize({ client_id: SSO.GCID, callback: onCredential, ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true, itp_support: true });
       host.innerHTML = '';
       var w = Math.max(220, Math.min(330, (($('.ifaCard') || {}).clientWidth || 380) - 44));
-      google.accounts.id.renderButton(host, { type: 'standard', theme: 'filled_black', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left', locale: 'ar', width: w });
+      google.accounts.id.renderButton(host, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left', locale: 'ar', width: w });
       gsiKey = 'ready';
       host.style.display = 'flex'; fb.style.display = 'none';
       if (note) note.textContent = '';
@@ -10887,10 +10890,19 @@ window.InfinitySSO = (function(){
   function wantAuth(){
     try { return /[?&]auth=1/.test(location.search); } catch(e){ return false; }
   }
+  /* حساب محذوف من السجل الموحّد لا تبقى جلسته مفتوحة */
+  function validateSession(){
+    var s = SSO.session(); if (!s) return;
+    SSO.load().then(function(){
+      var acc = SSO.find(s.email);
+      if (!acc || acc.disabled) { SSO.clearSession(); paint(); open(); }
+    }).catch(function(){});
+  }
   function boot(){
     bind(); paint();
     if (wantAuth()) { open(); return; }
-    if (SSO.session() || SSO.isGuest()) return;
+    if (SSO.session()) { validateSession(); return; }
+    if (SSO.isGuest()) return;
     var tries = 0;
     (function waitSplash(){
       var el = document.getElementById('splash');
