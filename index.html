@@ -10402,6 +10402,8 @@ window.InfinitySSO = (function(){
   var KEY = 'sb_publishable_8s14niKbonh-czes1Ey4tQ_Cbyg4x5d';
   var WS = 'infinity-sso-accounts';
   var OWNER = 'engr.ayman.f.m@gmail.com';
+  /* اسم المالك المعروض في كل المنصات — لا يُؤخذ من اسم حساب قوقل ولا من أي اسم آخر */
+  var OWNER_NAME = 'The ∞ Engineer';
   var SKEY = 'inf-sso-session';
   var GKEY = 'inf-sso-guest';
   var GCID = '247122116492-v49j2bg8f6mfqdmk1l5dgps7gs4v7m6a.apps.googleusercontent.com';
@@ -10454,6 +10456,11 @@ window.InfinitySSO = (function(){
     p = (p && typeof p === 'object') ? p : {};
     if (!Array.isArray(p.accounts)) p.accounts = [];
     p.v = p.v || 1;
+    /* حساب المالك يبقى اسمه «The ∞ Engineer» مهما كان الاسم المحفوظ أو الوارد من قوقل */
+    for (var i = 0; i < p.accounts.length; i++) {
+      var a = p.accounts[i];
+      if (a && normMail(a.email) === OWNER) { a.isOwner = true; a.name = OWNER_NAME; }
+    }
     return p;
   }
   async function pull(){
@@ -10542,7 +10549,7 @@ window.InfinitySSO = (function(){
     var mail = normMail(o.email);
     if (findIn(p, mail)) return { ok: false, msg: 'هذا البريد مسجّل مسبقًا — سجّل الدخول به.' };
     var acc = {
-      id: mkId(), name: String(o.name || '').trim() || mail.split('@')[0], email: mail,
+      id: mkId(), name: mail === OWNER ? OWNER_NAME : (String(o.name || '').trim() || mail.split('@')[0]), email: mail,
       passHash: await hashPw(o.password, mkSalt()), alg: 'sso', provider: o.provider || 'local',
       isOwner: mail === OWNER, createdAt: nowIso(), updatedAt: nowIso()
     };
@@ -10556,7 +10563,7 @@ window.InfinitySSO = (function(){
     var mail = normMail(o.email);
     if (findIn(p, mail)) return { ok: false, msg: 'هذا البريد مسجّل مسبقًا.' };
     var acc = {
-      id: mkId(), name: String(o.name || '').trim() || mail.split('@')[0], email: mail,
+      id: mkId(), name: mail === OWNER ? OWNER_NAME : (String(o.name || '').trim() || mail.split('@')[0]), email: mail,
       passHash: o.password ? await hashPw(o.password, mkSalt()) : '', alg: 'sso',
       provider: o.provider || 'local', isOwner: mail === OWNER, createdAt: nowIso(), updatedAt: nowIso()
     };
@@ -10626,8 +10633,9 @@ window.InfinitySSO = (function(){
     var p;
     try { p = await load(true); } catch(e){ return { ok: false, msg: 'تعذّر الوصول لسجل الحسابات.' }; }
     var acc = findIn(p, v.email);
+    if (acc && normMail(acc.email) === OWNER) acc.name = OWNER_NAME;
     if (!acc) {
-      acc = { id: mkId(), name: v.name, email: v.email, passHash: '', alg: 'sso', provider: 'google', isOwner: v.email === OWNER, createdAt: nowIso(), updatedAt: nowIso() };
+      acc = { id: mkId(), name: v.email === OWNER ? OWNER_NAME : v.name, email: v.email, passHash: '', alg: 'sso', provider: 'google', isOwner: v.email === OWNER, createdAt: nowIso(), updatedAt: nowIso() };
       p.accounts.push(acc);
       try { await push(p); } catch(e){}
     }
@@ -10641,11 +10649,13 @@ window.InfinitySSO = (function(){
       var s = JSON.parse(localStorage.getItem(SKEY) || 'null');
       if (!s || !s.email) return null;
       s.isOwner = normMail(s.email) === OWNER;
+      if (s.isOwner) s.name = OWNER_NAME;
       return s;
     } catch(e){ return null; }
   }
   function setSession(acc){
-    var s = { id: acc.id, name: acc.name, email: normMail(acc.email), provider: acc.provider || 'local', isOwner: normMail(acc.email) === OWNER, at: Date.now() };
+    var own = normMail(acc.email) === OWNER;
+    var s = { id: acc.id, name: own ? OWNER_NAME : acc.name, email: normMail(acc.email), provider: acc.provider || 'local', isOwner: own, at: Date.now() };
     try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch(e){}
     try { sessionStorage.removeItem(GKEY); } catch(e){}
     return s;
@@ -10655,7 +10665,7 @@ window.InfinitySSO = (function(){
   function setGuest(v){ try { v ? sessionStorage.setItem(GKEY, '1') : sessionStorage.removeItem(GKEY); } catch(e){} }
 
   return {
-    OWNER: OWNER, GCID: GCID, WS: WS, SB: SB,
+    OWNER: OWNER, OWNER_NAME: OWNER_NAME, GCID: GCID, WS: WS, SB: SB,
     normMail: normMail, nowIso: nowIso, hashPw: hashPw, verify: verify,
     load: load, pull: pull, push: push, all: function(){ return cache ? cache.accounts : []; },
     find: function(q){ return cache ? findIn(cache, q) : null; },
@@ -10666,7 +10676,6 @@ window.InfinitySSO = (function(){
     lastError: function(){ return lastErr; }
   };
 })();
-
 </script>
 <script id="ifSsoBoot">
 /* ===== Infinity SSO · تشغيل واجهة الدخول الموحّدة (Platform / Perfume) =====
