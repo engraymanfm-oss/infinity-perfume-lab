@@ -10909,5 +10909,35 @@ window.InfinitySSO = (function(){
 })();
 
 </script>
+<script>
+/* v45 · نبضة حضور مجهولة: رقم جلسة عشوائي لهذا التبويب فقط، بلا كوكيز تعريف ولا IP.
+   تُكتب في صف يومي لكل منصة وتُقرأ من لوحة القيادة. */
+(function(){
+  var SB='https://gyufbddujnllmmahysdz.supabase.co', K='sb_publishable_8s14niKbonh-czes1Ey4tQ_Cbyg4x5d';
+  var P=window.__PRESENCE_KEY||'aroma';
+  var day=new Date().toISOString().slice(0,10), ROW='presence:'+P+':'+day;
+  var sid;
+  try{ sid=sessionStorage.getItem('pr_sid'); if(!sid){ sid=Math.random().toString(36).slice(2)+Date.now().toString(36); sessionStorage.setItem('pr_sid',sid); } }catch(e){ sid=Math.random().toString(36).slice(2); }
+  var H={'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'};
+  function ping(){
+    if(document.hidden) return;
+    fetch(SB+'/rest/v1/family_workspaces?workspace_key=eq.'+encodeURIComponent(ROW)+'&select=payload',{headers:H,cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(rows){
+        var now=Date.now(), p=(rows && rows[0] && rows[0].payload) || {v:1,list:{}};
+        p.v=1; p.list=p.list||{};
+        Object.keys(p.list).forEach(function(k){ if(now-p.list[k]>86400000) delete p.list[k]; });
+        p.list[sid]=now;
+        if(rows && rows.length)
+          return fetch(SB+'/rest/v1/family_workspaces?workspace_key=eq.'+encodeURIComponent(ROW),{method:'PATCH',headers:H,body:JSON.stringify({payload:p})});
+        return fetch(SB+'/rest/v1/family_workspaces',{method:'POST',headers:H,body:JSON.stringify({workspace_key:ROW,payload:p})});
+      }).catch(function(){});
+  }
+  ping();
+  setInterval(ping, 60000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) ping(); });
+})();
+</script>
+
 </body>
 </html>
