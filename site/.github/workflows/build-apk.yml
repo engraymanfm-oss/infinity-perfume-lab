@@ -1,0 +1,45 @@
+name: Build Perfume Lab APK
+
+on:
+  # v3.1: البناء التلقائي معطّل. كان أي تعديل تحت android/** يشغّل هذا الـworkflow فيبني APK
+  # بمفتاح debug مختلف عن مفتاح الإصدارات ويرفعه إلى release v1.0 بـ--clobber.
+  # الإصدارات تُبنى محليًا بـ build-apk-local.sh بنفس مفتاح التوقيع وتُرفع إلى release خاص بها.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          sudo unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
+      - run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SM" ]; then SM=$(ls -1 "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1); fi
+          yes | "$SM" --licenses > /dev/null 2>&1 || true
+          "$SM" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+      - working-directory: android
+        run: gradle --no-daemon --stacktrace assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Infinity-Perfume-Lab.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Infinity-Perfume-Lab-apk
+          path: Infinity-Perfume-Lab.apk
+          if-no-files-found: error
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0 > /dev/null 2>&1 || \
+            gh release create v1.0 --title "Infinity Perfume Lab 1.0" \
+              --notes "Infinity Perfume Lab v1.0 — تطبيق مختبر العطور: كتالوج العطور وبيكر الخلط، يعرض الموقع الحيّ مباشرة."
+          gh release upload v1.0 Infinity-Perfume-Lab.apk --clobber
