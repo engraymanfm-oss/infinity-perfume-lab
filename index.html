@@ -7783,7 +7783,7 @@ function logoSVG(size){
    القائمة كاملة كما في منصة Infinity، وكل مزوّد يذكر حالته: هل يصلح للاتصال من الصفحة أم يحتاج خادمًا.
    كل الإعدادات تبقى في localStorage على جهاز المستخدم فقط. */
 var PROVIDERS = [
-  { id:'gemini', n:'Google Gemini', kind:'gemini', base:'https://generativelanguage.googleapis.com/v1beta', model:'gemini-2.5-flash', key:'https://aistudio.google.com/apikey',
+  { id:'gemini', n:'Google Gemini', kind:'gemini', base:'https://generativelanguage.googleapis.com/v1beta', model:'gemini-3.5-flash', key:'https://aistudio.google.com/apikey',
     freeAr:'مفتاح مجاني بلا بطاقة', freeEn:'Free key, no card', noteAr:'API أصلي · يقرأ موديلات مفتاحك تلقائيًا.', noteEn:'Native API · discovers your key’s models automatically.' },
   { id:'groq', n:'Groq', kind:'openai', base:'https://api.groq.com/openai/v1', model:'openai/gpt-oss-120b', key:'https://console.groq.com/keys',
     freeAr:'طبقة مجانية بلا بطاقة', freeEn:'Free tier, no card', noteAr:'استدلال فائق السرعة (LPU).', noteEn:'Very fast inference (LPU).' },
@@ -7928,7 +7928,16 @@ function geminiModels(key){
       var list = (d.models || []).filter(function(m){ return (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0; })
         .map(function(m){ return String(m.name || '').replace('models/',''); })
         .filter(function(n){ return /^gemini/.test(n); });
-      var score = function(n){ return /2\.5-flash(?!-lite)/.test(n) ? 0 : (/2\.0-flash(?!-lite)/.test(n) ? 1 : (/flash-lite/.test(n) ? 2 : (/2\.5-pro/.test(n) ? 3 : (/flash/.test(n) ? 4 : 5)))); };
+      /* Flash العادي الأحدث أولًا؛ المتقاعد (2.x) وTTS/الصور آخرًا — Google تقاعد 2.x للمفاتيح الجديدة */
+      var score = function(n){
+        var s = String(n);
+        if(/tts|image|audio|omni|transcribe|lyria|robotics|computer-use|antigravity|deep-research|embed/i.test(s)) return 99;
+        var v; if(/^gemini-flash-latest$/.test(s)) v = 0; else { var m = s.match(/^gemini-(\d+(?:\.\d+)?)-/); v = m ? 20 - (parseFloat(m[1]) * 2) : (/^gemini-\d/.test(s) ? 40 : 60); }
+        if(/-lite/.test(s)) v += 5;
+        if(/preview|exp/.test(s)) v += 8;
+        if(/-pro/.test(s)) v += 15;
+        return v;
+      };
       list.sort(function(a,b){ return score(a) - score(b) || a.length - b.length; });
       if(list.length) GEM_CACHE = { key:key, list:list };
       return list;
@@ -7992,7 +8001,7 @@ function gemNative(q, c, sys, hist){
   return geminiModels(c.key).then(function(live){
     var models = [c.model].filter(Boolean);
     (live || []).forEach(function(m){ if(models.indexOf(m) < 0 && models.length < 5) models.push(m); });
-    if(!models.length) models = ['gemini-2.5-flash'];
+    if(!models.length) models = ['gemini-3.5-flash','gemini-flash-latest'];
     var lastErr = null;
     var once = function(model, grounding){
       var body = { contents:contents, systemInstruction:{ parts:[{ text:sys }] }, generationConfig:{ temperature:0.45, maxOutputTokens:1100 } };
@@ -8010,7 +8019,8 @@ function gemNative(q, c, sys, hist){
           var msg = (d && d.error && d.error.message) || ('HTTP ' + r.status);
           var err = new Error(msg + ' [' + r.status + ']');
           err.status = r.status;
-          err.toolsIssue = !!(grounding && /tool|google_search|grounding|unsupported|invalid/i.test(msg));
+          /* البحث من Google خارج الطبقة المجانية عند أكثر المفاتيح: 429 على مفتاح جديد = أوقف الأدوات وأعد */
+          err.toolsIssue = !!(grounding && (r.status === 429 || /tool|google_search|grounding|unsupported|invalid/i.test(msg)));
           throw err;
         });
       });
