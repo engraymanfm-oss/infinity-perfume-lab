@@ -10207,7 +10207,7 @@ window.AromaAI = {
   var ROW='settings:assistant';
   var P='aroma';
   var LS_PW=P+'_sync_pw', LS_ON=P+'_sync_on', LS_AT=P+'_sync_at';
-  var SUFFIXES=['ai_cfg','voice_cfg'];
+  var SUFFIXES=['ai_cfg','voice_cfg','tr_ai_v1'];
 
   function b64(buf){ var b=new Uint8Array(buf), s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
   function unb64(str){ var s=atob(str), b=new Uint8Array(s.length); for(var i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
